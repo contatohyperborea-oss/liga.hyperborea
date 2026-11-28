@@ -6,11 +6,20 @@
   <meta name="theme-color" content="#000000">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Conheça a história da HYPERBOREA e nossos serviços de design, criação de sites e produção de vídeos comerciais.">
+
   <title>Sobre a HYPERBOREA — Agência Criativa</title>
+
   <link rel="icon" href="/assets/img/monograma-h.svg" type="image/svg+xml">
+
   <style>
+
+    /* ========================================
+       HYPERBOREA — PALETA DE CORES
+       ======================================== */
+
     :root {
       --institucional:#000000;
+      --marmore-grego:#F5EFE4;
       --vinho:#810123;
       --azul-boreal:#002161;
       --verde:#005B33;
@@ -18,143 +27,1026 @@
       --marfim:#FEF7EE;
       --dourado-solar:#F7AE08;
       --dourado-radar:#C68301;
+      --dourado-contraste:#805400;
+
+      --texto:#000000;
+      --suave:rgba(0,0,0,.78);
+      --linha:rgba(0,0,0,.18);
+      --linha-solar:rgba(198,131,1,.35);
+    }
+
+    /* ========================================
+       CONFIGURAÇÕES GERAIS
+       ======================================== */
+
+    *,*::before,*::after {
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:95px;
+    }
+
+    body {
+      margin:0;
+      background:var(--marmore-grego);
+      color:var(--texto);
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+      line-height:1.75;
+    }
+
+    img {
+      max-width:100%;
+      display:block;
+    }
+
+    a {
+      color:inherit;
+      text-decoration:none;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline:2px solid var(--dourado-contraste);
+      outline-offset:5px;
+    }
+
+    h1,h2,h3,p,figure {
+      margin:0;
+    }
+
+    h1,h2,h3 {
+      font-family:Georgia,"Times New Roman",serif;
+      font-weight:500;
+      color:var(--texto);
+      line-height:1.08;
+    }
+
+    .container {
+      width:min(1160px,calc(100% - 40px));
+      margin-inline:auto;
+    }
+
+    .eyebrow {
+      font-size:.69rem;
+      font-weight:750;
+      letter-spacing:.25em;
+      text-transform:uppercase;
+      color:var(--dourado-contraste);
+    }
+
+    .gold {
+      color:var(--dourado-contraste);
+    }
+
+    /* ÁREAS ESCURAS — CONTRASTE */
+
+    .site-header,
+    .area,
+    .footer {
       --texto:var(--branco-polar);
-      --suave:rgba(254,249,239,.78);
+      --suave:rgba(254,249,239,.80);
       --linha:rgba(254,249,239,.22);
       --linha-solar:rgba(247,174,8,.35);
+      color:var(--texto);
     }
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:95px}
-    body{margin:0;background:var(--institucional);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.75}
-    img{max-width:100%;display:block}
-    a{color:inherit;text-decoration:none}
-    a:focus-visible,summary:focus-visible{outline:2px solid var(--dourado-solar);outline-offset:5px}
-    h1,h2,h3,p,figure{margin:0}
-    h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;color:var(--marfim);line-height:1.08}
-    .container{width:min(1160px,calc(100% - 40px));margin-inline:auto}
-    .eyebrow{font-size:.69rem;font-weight:750;letter-spacing:.25em;text-transform:uppercase;color:var(--dourado-solar)}
-    .gold{color:var(--dourado-solar)}
-    .site-header{position:sticky;top:0;z-index:20;min-height:75px;border-bottom:1px solid var(--linha-solar);background:rgba(0,0,0,.94);backdrop-filter:blur(12px)}
-    .nav-row{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:inline-flex;align-items:center;gap:12px;min-width:0;color:var(--marfim)}
-    .brand-mark{position:relative;width:43px;height:48px;display:grid;place-items:center;flex:none}
-    .brand-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-    .brand-mark b{font:500 2.7rem Georgia,serif;color:var(--marfim)}
-    .brand-text{font:600 clamp(.99rem,2vw,1.45rem)/1.1 Georgia,serif;letter-spacing:.16em;white-space:nowrap}
-    .brand-text small{display:block;font:600 .55rem/1.5 system-ui,sans-serif;letter-spacing:.35em;color:var(--dourado-solar);margin-top:5px}
-    .nav-links{display:flex;align-items:center;gap:22px;font-size:.86rem}
-    .nav-links a:hover,.nav-links a[aria-current],.mobile-menu a[aria-current]{color:var(--dourado-solar)}
-    .nav-cta{padding:10px 15px;border:1px solid var(--dourado-radar)}
-    .mobile-menu{display:none;position:relative}
-    .mobile-menu summary{cursor:pointer;list-style:none;border:1px solid var(--marfim);padding:9px 13px;font-size:.85rem;font-weight:700;white-space:nowrap}
-    .mobile-menu summary::-webkit-details-marker{display:none}
-    .mobile-menu nav{position:absolute;right:0;top:calc(100% + 12px);min-width:202px;padding:12px;background:#000;border:1px solid var(--dourado-radar);box-shadow:0 18px 40px #000a;display:grid;gap:8px}
-    .mobile-menu nav a{display:block;padding:10px 14px;border:1px solid var(--linha);text-align:center;font-size:.88rem}
-    .skip{position:absolute;left:15px;top:-100px;background:var(--marfim);color:#000;padding:10px;z-index:40}
-    .skip:focus{top:8px}
-    main{padding:clamp(28px,5vw,56px) 0 40px}
-    .intro{text-align:center;margin-bottom:24px}
-    .intro h1{font-size:clamp(1.85rem,5.3vw,4rem);letter-spacing:-.025em;margin:10px 0 0;overflow-wrap:anywhere}
-    .story{max-width:900px;margin-inline:auto;border:1px solid var(--linha-solar);padding:clamp(18px,3.5vw,36px);background:#080808}
-    .story h2{font-size:clamp(1.55rem,3vw,2.4rem);margin:9px 0 14px}
-    .story p:not(.eyebrow){color:var(--suave);font-size:.96rem;line-height:1.65;margin-top:10px}
-    .story .slogan{color:var(--marfim)!important;font-weight:600}
-    .areas{margin-top:30px}
-    .areas h2{text-align:center;font-size:clamp(1.6rem,3.4vw,2.6rem);margin-bottom:18px}
-    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px;margin-inline:auto}
-    .area{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(16px,2.5vw,26px);background:var(--area);border:1px solid var(--linha-solar)}
-    .area .eyebrow{font-size:.65rem;letter-spacing:.12em;color:var(--branco-polar);opacity:.88}
-    .area h3{font-size:clamp(1.3rem,2.6vw,2rem);margin:9px 0 10px;overflow-wrap:break-word}
-    .area p:not(.eyebrow){font-size:.91rem;line-height:1.55;margin:0 0 13px;color:var(--branco-polar)}
-    .area a{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;padding:5px 10px;border:1px solid var(--dourado-solar);font-size:.8rem;font-weight:650;background:#0003}
-    .area a:hover{background:var(--marfim);color:#000}
-    .footer{border-top:1px solid var(--linha);padding:25px 0 85px;text-align:center;color:var(--suave);font-size:.78rem;letter-spacing:.06em}
-    .whatsapp-float{position:fixed;z-index:30;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:calc(20px + env(safe-area-inset-right,0px));width:70px;height:70px;padding:6px;border:2px solid var(--dourado-radar);border-radius:50%;background:#000;box-shadow:0 7px 24px #0008,0 0 0 3px #F7AE0817;display:grid;place-items:center}
-    .whatsapp-float img{width:100%;height:100%;object-fit:contain}
-    .whatsapp-float .wa-fallback{font-weight:700;color:var(--marfim)}
-    .whatsapp-float:has(img:not([hidden])) .wa-fallback{display:none}
-    img[hidden]{display:none!important}
-    @media(max-width:850px){.nav-links{display:none}.mobile-menu{display:block}}
-    @media(max-width:570px){
-      .container{width:calc(100% - 28px)}.nav-row{gap:10px}.brand{gap:8px}.brand-mark{width:34px;height:40px}.brand-text{font-size:.88rem;letter-spacing:.10em}.brand-text small{font-size:.47rem;letter-spacing:.24em}
-      .cards{gap:10px}.area{padding:14px 11px}.area h3{font-size:1.18rem;line-height:1.17}.area p:not(.eyebrow){font-size:.84rem;line-height:1.48}.area .eyebrow{font-size:.6rem}.area a{font-size:.74rem;padding:5px 7px}.story p:not(.eyebrow){font-size:.91rem}.whatsapp-float{width:60px;height:60px;right:14px}
+
+    .site-header .gold,
+    .area .gold {
+      color:var(--dourado-solar);
     }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+    .site-header a:focus-visible,
+    .site-header summary:focus-visible,
+    .area a:focus-visible,
+    .whatsapp-float:focus-visible {
+      outline-color:var(--dourado-solar);
+    }
+
+    /* ACESSIBILIDADE */
+
+    .skip {
+      position:absolute;
+      left:15px;
+      top:-100px;
+      background:var(--marfim);
+      color:#000000;
+      padding:10px;
+      z-index:100;
+    }
+
+    .skip:focus {
+      top:8px;
+    }
+
+    /* ========================================
+       CABEÇALHO — PRETO INSTITUCIONAL
+       ======================================== */
+
+    .site-header {
+      position:sticky;
+      top:0;
+      z-index:20;
+      min-height:75px;
+      border-bottom:1px solid var(--linha-solar);
+      background:var(--institucional);
+      backdrop-filter:blur(12px);
+    }
+
+    .nav-row {
+      min-height:75px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand {
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+      color:var(--marfim);
+    }
+
+    .brand-mark {
+      position:relative;
+      width:43px;
+      height:48px;
+      display:grid;
+      place-items:center;
+      flex:none;
+    }
+
+    .brand-mark img {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      background:#000000;
+    }
+
+    .brand-mark b {
+      font:500 2.7rem Georgia,serif;
+      color:var(--marfim);
+    }
+
+    .brand-text {
+      font:600 clamp(.99rem,2vw,1.45rem)/1.1 Georgia,serif;
+      letter-spacing:.16em;
+      white-space:nowrap;
+    }
+
+    .brand-text small {
+      display:block;
+      font:600 .55rem/1.5 system-ui,sans-serif;
+      letter-spacing:.35em;
+      color:var(--dourado-solar);
+      margin-top:5px;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:22px;
+      font-size:.86rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current],
+    .mobile-menu a[aria-current] {
+      color:var(--dourado-solar);
+    }
+
+    .nav-cta {
+      padding:10px 15px;
+      border:1px solid var(--dourado-radar);
+    }
+
+    /* ========================================
+       MENU MOBILE
+       ======================================== */
+
+    .mobile-menu {
+      display:none;
+      position:relative;
+    }
+
+    .mobile-menu summary {
+      cursor:pointer;
+      list-style:none;
+      border:1px solid var(--marfim);
+      padding:9px 13px;
+      color:var(--marfim);
+      font-size:.85rem;
+      font-weight:700;
+      white-space:nowrap;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+      display:none;
+    }
+
+    .mobile-menu nav {
+      position:absolute;
+      right:0;
+      top:calc(100% + 12px);
+      min-width:202px;
+      padding:12px;
+      max-height:75vh;
+      overflow-y:auto;
+      background:var(--institucional);
+      border:1px solid var(--dourado-radar);
+      box-shadow:0 18px 40px #000A;
+      display:grid;
+      gap:8px;
+    }
+
+    .mobile-menu:not([open]) nav {
+      display:none;
+    }
+
+    .mobile-menu nav a {
+      display:block;
+      padding:10px 14px;
+      border:1px solid var(--linha);
+      text-align:center;
+      white-space:nowrap;
+      font-size:.88rem;
+    }
+
+    .mobile-menu nav a:hover {
+      border-color:var(--dourado-solar);
+      background:#FEF9EF12;
+    }
+
+    /* ========================================
+       CONTEÚDO — MÁRMORE GREGO
+       ======================================== */
+
+    main {
+      padding:clamp(28px,5vw,56px) 0 60px;
+    }
+
+    .intro {
+      text-align:center;
+      margin-bottom:24px;
+    }
+
+    .intro h1 {
+      font-size:clamp(1.85rem,5.3vw,4rem);
+      letter-spacing:-.025em;
+      margin:10px 0 0;
+      overflow-wrap:anywhere;
+    }
+
+    /* ========================================
+       NOSSA HISTÓRIA
+       ======================================== */
+
+    .story {
+      max-width:900px;
+      margin-inline:auto;
+      padding:clamp(18px,3.5vw,36px);
+      background:var(--branco-polar);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .story h2 {
+      font-size:clamp(1.55rem,3vw,2.4rem);
+      margin:9px 0 14px;
+    }
+
+    .story p:not(.eyebrow) {
+      color:var(--suave);
+      font-size:.96rem;
+      line-height:1.75;
+      margin-top:10px;
+    }
+
+    .story .slogan {
+      color:var(--dourado-contraste)!important;
+      font-weight:600;
+      border-top:1px solid var(--linha-solar);
+      padding-top:17px;
+      margin-top:22px!important;
+    }
+
+    /* ========================================
+       NOSSAS CORES, NOSSO TRABALHO
+       ======================================== */
+
+    .areas {
+      margin-top:36px;
+    }
+
+    .areas h2 {
+      text-align:center;
+      font-size:clamp(1.6rem,3.4vw,2.6rem);
+      margin-bottom:22px;
+    }
+
+    .cards {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      max-width:900px;
+      margin-inline:auto;
+    }
+
+    .area {
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      padding:clamp(16px,2.5vw,26px);
+      background:var(--area);
+      border:1px solid var(--dourado-radar);
+      transition:transform .25s,border-color .25s;
+    }
+
+    .area:hover {
+      transform:translateY(-3px);
+      border-color:var(--dourado-solar);
+    }
+
+    .area .eyebrow {
+      font-size:.65rem;
+      letter-spacing:.12em;
+      color:var(--dourado-solar);
+    }
+
+    .area h3 {
+      font-size:clamp(1.3rem,2.6vw,2rem);
+      margin:9px 0 10px;
+      overflow-wrap:break-word;
+      color:var(--marfim);
+    }
+
+    .area p:not(.eyebrow) {
+      font-size:.91rem;
+      line-height:1.65;
+      margin:0 0 13px;
+      color:var(--branco-polar);
+    }
+
+    .area a {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:44px;
+      margin-top:auto;
+      padding:8px 14px;
+      border:1px solid var(--dourado-solar);
+      font-size:.8rem;
+      font-weight:650;
+      color:var(--branco-polar);
+      background:#00000033;
+      transition:background .2s,color .2s;
+    }
+
+    .area a:hover {
+      background:var(--branco-polar);
+      color:var(--area);
+      border-color:var(--branco-polar);
+    }
+
+    /* ========================================
+       RODAPÉ — PRETO INSTITUCIONAL
+       ======================================== */
+
+    .footer {
+      border-top:1px solid var(--linha-solar);
+      padding:25px 0 85px;
+      text-align:center;
+      background:var(--institucional);
+      color:var(--suave);
+      font-size:.78rem;
+      letter-spacing:.06em;
+    }
+
+    /* ========================================
+       WHATSAPP FLUTUANTE
+       ======================================== */
+
+    .whatsapp-float {
+      position:fixed;
+      z-index:30;
+      bottom:calc(20px + env(safe-area-inset-bottom,0px));
+      right:calc(20px + env(safe-area-inset-right,0px));
+      width:66px;
+      height:66px;
+      padding:6px;
+      border:2px solid var(--dourado-radar);
+      border-radius:50%;
+      background:var(--institucional);
+      box-shadow:
+        0 7px 24px #0008,
+        0 0 0 3px #F7AE0817;
+      display:grid;
+      place-items:center;
+      transition:transform .2s;
+    }
+
+    .whatsapp-float:hover {
+      transform:translateY(-3px);
+    }
+
+    .whatsapp-float img {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+    }
+
+    .whatsapp-float .wa-fallback {
+      font-weight:700;
+      color:var(--marfim);
+    }
+
+    .whatsapp-float:has(img:not([hidden])) .wa-fallback {
+      display:none;
+    }
+
+    img[hidden] {
+      display:none!important;
+    }
+
+    /* ========================================
+       RESPONSIVIDADE — TABLET
+       ======================================== */
+
+    @media(max-width:850px) {
+
+      .nav-links {
+        display:none;
+      }
+
+      .mobile-menu {
+        display:block;
+      }
+
+    }
+
+    /* ========================================
+       RESPONSIVIDADE — CELULAR
+       ======================================== */
+
+    @media(max-width:570px) {
+
+      html {
+        scroll-padding-top:80px;
+      }
+
+      .container {
+        width:calc(100% - 28px);
+      }
+
+      .site-header,
+      .nav-row {
+        min-height:66px;
+      }
+
+      .nav-row {
+        gap:10px;
+      }
+
+      .brand {
+        gap:8px;
+      }
+
+      .brand-mark {
+        width:35px;
+        height:42px;
+      }
+
+      .brand-text {
+        font-size:1.02rem;
+        letter-spacing:.13em;
+      }
+
+      .brand-text small {
+        font-size:.48rem;
+        letter-spacing:.24em;
+      }
+
+      main {
+        padding-top:25px;
+        padding-bottom:40px;
+      }
+
+      .intro {
+        margin-bottom:22px;
+      }
+
+      .story {
+        padding:20px 17px;
+      }
+
+      .story p:not(.eyebrow) {
+        font-size:.91rem;
+        line-height:1.75;
+      }
+
+      .areas {
+        margin-top:30px;
+      }
+
+      .cards {
+        gap:10px;
+      }
+
+      .area {
+        padding:16px 12px;
+      }
+
+      .area h3 {
+        font-size:1.18rem;
+        line-height:1.17;
+      }
+
+      .area p:not(.eyebrow) {
+        font-size:.84rem;
+        line-height:1.55;
+      }
+
+      .area .eyebrow {
+        font-size:.59rem;
+        letter-spacing:.06em;
+      }
+
+      .area a {
+        font-size:.74rem;
+        padding:5px 7px;
+        width:100%;
+        text-align:center;
+      }
+
+      .whatsapp-float {
+        width:60px;
+        height:60px;
+        right:14px;
+        bottom:14px;
+      }
+
+    }
+
+    @media(max-width:340px) {
+
+      .brand {
+        gap:7px;
+      }
+
+      .brand-text {
+        font-size:.88rem;
+      }
+
+      .brand-text small {
+        font-size:.42rem;
+      }
+
+      .mobile-menu summary {
+        padding:9px;
+      }
+
+      .cards {
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    /* ACESSIBILIDADE — MOVIMENTO REDUZIDO */
+
+    @media(prefers-reduced-motion:reduce) {
+
+      html {
+        scroll-behavior:auto;
+      }
+
+      *,*::before,*::after {
+        transition-duration:.01ms!important;
+        animation-duration:.01ms!important;
+      }
+
+    }
+
   </style>
+
 </head>
+
 <body id="inicio">
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <a class="skip" href="#conteudo">
+    Ir para o conteúdo
+  </a>
+
+  <!-- ======================================
+       CABEÇALHO
+       ====================================== -->
+
   <header class="site-header">
+
     <div class="container nav-row">
-      <a class="brand" href="/" aria-label="HYPERBOREA — início">
-        <span class="brand-mark"><b aria-hidden="true">H</b><img src="/assets/img/monograma-h.svg" alt="" width="43" height="48"></span>
-        <span class="brand-text">HYPERBOREA<small>AGÊNCIA CRIATIVA</small></span>
+
+      <a class="brand" href="/"
+         aria-label="HYPERBOREA — início">
+
+        <span class="brand-mark">
+
+          <b aria-hidden="true">H</b>
+
+          <img src="/assets/img/monograma-h.svg"
+               alt=""
+               width="43"
+               height="48">
+
+        </span>
+
+        <span class="brand-text">
+
+          HYPERBOREA
+
+          <small>AGÊNCIA CRIATIVA</small>
+
+        </span>
+
       </a>
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="/">Início</a><a href="/#servicos">Serviços</a><a href="/#realizacoes">Realizações</a><a href="/sobre.html" aria-current="page">Sobre</a><a class="nav-cta" href="/#contato">Contato</a>
+
+      <nav class="nav-links"
+           aria-label="Navegação principal">
+
+        <a href="/">Início</a>
+
+        <a href="/#servicos">Serviços</a>
+
+        <a href="/#realizacoes">Realizações</a>
+
+        <a href="/sobre.html"
+           aria-current="page">
+          Sobre
+        </a>
+
+        <a class="nav-cta"
+           href="/#contato">
+          Contato
+        </a>
+
       </nav>
+
+      <!-- MENU MOBILE -->
+
       <details class="mobile-menu">
+
         <summary>☰ Menu</summary>
-        <nav aria-label="Navegação móvel"><a href="/">Início</a><a href="/#servicos">Serviços</a><a href="/#realizacoes">Realizações</a><a href="/sobre.html" aria-current="page">Sobre</a><a href="/#contato">Contato</a></nav>
+
+        <nav aria-label="Navegação móvel">
+
+          <a href="/">Início</a>
+
+          <a href="/#servicos">Serviços</a>
+
+          <a href="/#realizacoes">Realizações</a>
+
+          <a href="/sobre.html"
+             aria-current="page">
+            Sobre
+          </a>
+
+          <a href="/#contato">Contato</a>
+
+        </nav>
+
       </details>
+
     </div>
+
   </header>
+
+  <!-- ======================================
+       CONTEÚDO INSTITUCIONAL
+       ====================================== -->
+
   <main id="conteudo">
+
     <div class="container">
+
+      <!-- APRESENTAÇÃO -->
+
       <div class="intro">
-        <p class="eyebrow">Agência Criativa</p>
-        <h1>Sobre a <span class="gold">HYPERBOREA</span></h1>
+
+        <p class="eyebrow">
+          Agência Criativa
+        </p>
+
+        <h1>
+
+          Sobre a
+          <span class="gold">HYPERBOREA</span>
+
+        </h1>
+
       </div>
-      <section class="story" id="quem-somos" aria-labelledby="titulo-historia">
-        <p class="eyebrow">Quem somos</p>
-        <h2 id="titulo-historia">Além dos ventos <span class="gold">do Norte</span></h2>
-        <p>Há milênios, os antigos gregos imaginavam uma terra lendária situada além dos ventos do Norte, onde a arte e a música floresciam sob a inspiração de Apolo. Chamavam-na Hiperbórea.</p>
-        <p>Inspirada nessa história, nasce a HYPERBOREA, uma agência criativa que une tradição, arte e tecnologia para transformar ideias em identidade visual, presença digital e experiências audiovisuais.</p>
-        <p class="slogan">Um norte para a identidade visual da sua marca.</p>
+
+      <!-- ====================================
+           NOSSA HISTÓRIA
+           ==================================== -->
+
+      <section class="story"
+               id="quem-somos"
+               aria-labelledby="titulo-historia">
+
+        <p class="eyebrow">
+          Quem somos
+        </p>
+
+        <h2 id="titulo-historia">
+
+          Além dos ventos
+          <span class="gold">do Norte</span>
+
+        </h2>
+
+        <p>
+
+          Há milênios, os antigos gregos imaginavam
+          uma terra lendária situada além dos ventos
+          do Norte, onde a arte e a música floresciam
+          sob a inspiração de Apolo.
+          Chamavam-na Hiperbórea.
+
+        </p>
+
+        <p>
+
+          Inspirada nessa história, nasce a HYPERBOREA,
+          uma agência criativa que une tradição,
+          arte e tecnologia para transformar ideias
+          em identidade visual, presença digital
+          e experiências audiovisuais.
+
+        </p>
+
+        <p class="slogan">
+
+          Um norte para a identidade visual da sua marca.
+
+        </p>
+
       </section>
-      <section class="areas" aria-labelledby="titulo-areas">
-        <h2 id="titulo-areas">Nossas cores, <span class="gold">nosso trabalho</span></h2>
+
+      <!-- ====================================
+           NOSSAS CORES, NOSSO TRABALHO
+           ==================================== -->
+
+      <section class="areas"
+               aria-labelledby="titulo-areas">
+
+        <h2 id="titulo-areas">
+
+          Nossas cores,
+          <span class="gold">nosso trabalho</span>
+
+        </h2>
+
         <div class="cards">
-          <article class="area" style="--area:var(--institucional)">
-            <p class="eyebrow">Preto · Institucional</p>
+
+          <!-- ================================
+               PRETO — INSTITUCIONAL
+               ================================ -->
+
+          <article class="area"
+                   style="--area:var(--institucional)">
+
+            <p class="eyebrow">
+              Preto · Institucional
+            </p>
+
             <h3>Confiança</h3>
-            <p>Responsabilidade, transparência, preços acessíveis e respeito aos prazos combinados. Cuidado com cada projeto.</p>
+
+            <p>
+
+              Responsabilidade, transparência,
+              preços acessíveis e respeito
+              aos prazos combinados.
+              Cuidado com cada projeto.
+
+            </p>
+
           </article>
-          <article class="area" style="--area:var(--vinho)">
-            <p class="eyebrow">Vinho · Design</p>
-            <h3>Design e identidade visual</h3>
-            <p>Logotipos, banners, posts, cartões de visita e materiais gráficos para fortalecer sua marca.</p>
-            <a href="/design.html">Conhecer design ↗</a>
+
+          <!-- ================================
+               VINHO — DESIGN
+               ================================ -->
+
+          <article class="area"
+                   style="--area:var(--vinho)">
+
+            <p class="eyebrow">
+              Vinho · Design
+            </p>
+
+            <h3>
+              Design e identidade visual
+            </h3>
+
+            <p>
+
+              Logotipos, banners, posts,
+              cartões de visita e materiais gráficos
+              para fortalecer sua marca.
+
+            </p>
+
+            <a href="/design.html">
+
+              Conhecer design ↗
+
+            </a>
+
           </article>
-          <article class="area" style="--area:var(--azul-boreal)">
-            <p class="eyebrow">Azul Boreal · Sites</p>
-            <h3>Sites e Web Design</h3>
-            <p>Sites profissionais e responsivos, páginas de apresentação e catálogos digitais.</p>
-            <a href="/sites.html">Conhecer sites ↗</a>
+
+          <!-- ================================
+               AZUL BOREAL — SITES
+               ================================ -->
+
+          <article class="area"
+                   style="--area:var(--azul-boreal)">
+
+            <p class="eyebrow">
+              Azul Boreal · Sites
+            </p>
+
+            <h3>
+              Sites e Web Design
+            </h3>
+
+            <p>
+
+              Sites profissionais e responsivos,
+              páginas de apresentação
+              e catálogos digitais.
+
+            </p>
+
+            <a href="/sites.html">
+
+              Conhecer sites ↗
+
+            </a>
+
           </article>
-          <article class="area" style="--area:var(--verde)">
-            <p class="eyebrow">Verde · Vídeos</p>
-            <h3>Vídeos comerciais</h3>
-            <p>Vídeos de produtos, campanhas e apresentações institucionais para valorizar seu negócio.</p>
-            <a href="/videos.html">Conhecer vídeos ↗</a>
+
+          <!-- ================================
+               VERDE — VÍDEOS
+               ================================ -->
+
+          <article class="area"
+                   style="--area:var(--verde)">
+
+            <p class="eyebrow">
+              Verde · Vídeos
+            </p>
+
+            <h3>
+              Vídeos comerciais
+            </h3>
+
+            <p>
+
+              Vídeos de produtos, campanhas
+              e apresentações institucionais
+              para valorizar seu negócio.
+
+            </p>
+
+            <a href="/videos.html">
+
+              Conhecer vídeos ↗
+
+            </a>
+
           </article>
+
         </div>
+
       </section>
+
     </div>
+
   </main>
-  <footer class="footer"><div class="container">© <span id="anoAtual">2026</span> HYPERBOREA · Identidade, criatividade e futuro.</div></footer>
-  <a class="whatsapp-float" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Conversar com a HYPERBOREA pelo WhatsApp"><span class="wa-fallback" aria-hidden="true">WA</span><img src="/assets/img/whats-icon.svg" alt="" aria-hidden="true"></a>
+
+  <!-- ======================================
+       RODAPÉ
+       ====================================== -->
+
+  <footer class="footer">
+
+    <div class="container">
+
+      © <span id="anoAtual">2026</span>
+      HYPERBOREA · Identidade, criatividade e futuro.
+
+    </div>
+
+  </footer>
+
+  <!-- ======================================
+       WHATSAPP FLUTUANTE
+       ====================================== -->
+
+  <a class="whatsapp-float"
+     href="https://wa.me/message/FHWOVDSQ3AKCO1"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Conversar com a HYPERBOREA pelo WhatsApp">
+
+    <span class="wa-fallback"
+          aria-hidden="true">
+      WA
+    </span>
+
+    <img src="/assets/img/whats-icon.svg"
+         alt=""
+         aria-hidden="true">
+
+  </a>
+
+  <!-- ======================================
+       JAVASCRIPT
+       ====================================== -->
+
   <script>
-    (()=>{
-      'use strict';
-      document.getElementById('anoAtual').textContent=new Date().getFullYear();
-      document.querySelectorAll('img').forEach(img=>{
-        const fallback=()=>{img.hidden=true;};
-        img.addEventListener('error',fallback,{once:true});
-        if(img.complete&&!img.naturalWidth)fallback();
+
+    (() => {
+
+      "use strict";
+
+      /* ANO AUTOMÁTICO */
+
+      document.getElementById("anoAtual").textContent =
+        new Date().getFullYear();
+
+      /* FALLBACK DAS IMAGENS */
+
+      document.querySelectorAll("img")
+        .forEach(img => {
+
+          const fallback = () => {
+            img.hidden = true;
+          };
+
+          img.addEventListener(
+            "error",
+            fallback,
+            {once:true}
+          );
+
+          if(img.complete && !img.naturalWidth) {
+            fallback();
+          }
+
+        });
+
+      /* MENU MOBILE */
+
+      const menu =
+        document.querySelector(".mobile-menu");
+
+      menu.querySelectorAll("nav a")
+        .forEach(link => {
+
+          link.addEventListener("click",() => {
+
+            menu.open = false;
+
+          });
+
+        });
+
+      document.addEventListener("keydown",event => {
+
+        if(event.key === "Escape") {
+
+          menu.open = false;
+
+        }
+
       });
-      document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{a.closest('details').open=false;}));
+
+      document.addEventListener("click",event => {
+
+        if(menu.open && !menu.contains(event.target)) {
+
+          menu.open = false;
+
+        }
+
+      });
+
     })();
+
   </script>
+
 </body>
 </html>
