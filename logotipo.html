@@ -1,37 +1,30 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Criação de logotipo profissional 2D vetorizado por R$ 50,00. Entrega em SVG e PNG transparente, com duas rodadas de revisão. Conheça a HYPERBOREA.">
 
-  <meta name="description" content="Logotipos profissionais 2D vetorizados por R$ 50,00. SVG e PNG transparentes. Criação personalizada HYPERBOREA.">
+  <title>Criação de Logotipo Profissional | HYPERBOREA</title>
 
-  <title>Logotipo Profissional | HYPERBOREA</title>
-
-  <link rel="icon"
-        href="/assets/img/monograma-h.svg"
-        type="image/svg+xml">
+  <link rel="icon" href="/assets/img/monograma-h.svg" type="image/svg+xml">
 
   <style>
-
-    /* ========================================
-       HYPERBOREA — IDENTIDADE CROMÁTICA
-       ======================================== */
+    /* HYPERBOREA — IDENTIDADE CROMÁTICA */
 
     :root {
-      --vinho:#810123;
-      --azul-boreal:#002161;
-      --verde:#005B33;
-      --preto:#000000;
+      --marmore-grego:#F5EFE4;
       --branco-polar:#FEF9EF;
       --marfim:#FEF7EE;
+      --preto:#000000;
+      --vinho:#810123;
+      --vinho-profundo:#3C0F1E;
       --dourado-solar:#F7AE08;
       --dourado-radar:#C68301;
-      --suave:rgba(254,249,239,.82);
-      --linha:rgba(254,249,239,.20);
+      --dourado-contraste:#805400;
+      --suave:#000000C7;
+      --linha:#81012326;
     }
 
     /* CONFIGURAÇÕES GERAIS */
@@ -40,325 +33,562 @@
       box-sizing:border-box;
     }
 
-    body {
-      margin:0;
-      background:var(--preto);
-      color:var(--branco-polar);
-      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-      line-height:1.5;
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:90px;
     }
 
-    h1,h2,h3,p,figure {
+    body {
       margin:0;
+      background:var(--marmore-grego);
+      color:var(--preto);
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+      line-height:1.7;
     }
+
+    h1,h2,h3,p,figure {margin:0}
 
     h1,h2,h3 {
       font-family:Georgia,"Times New Roman",serif;
       font-weight:500;
-      line-height:1.2;
+      line-height:1.15;
     }
 
-    a {
-      color:inherit;
-      text-decoration:none;
-    }
+    img {display:block;max-width:100%}
+    a {color:inherit;text-decoration:none}
+    summary {cursor:pointer}
 
-    img {
-      display:block;
-      max-width:100%;
-    }
-
-    a:focus-visible,
-    summary:focus-visible {
-      outline:2px solid var(--dourado-solar);
-      outline-offset:3px;
+    a:focus-visible,summary:focus-visible {
+      outline:3px solid var(--dourado-contraste);
+      outline-offset:4px;
     }
 
     .container {
-      width:min(1000px,calc(100% - 28px));
+      width:min(1160px,calc(100% - 40px));
       margin-inline:auto;
     }
 
-    .gold {
-      color:var(--dourado-solar);
+    .eyebrow {
+      font-size:.69rem;
+      font-weight:750;
+      letter-spacing:.18em;
+      color:var(--dourado-contraste);
+      text-transform:uppercase;
     }
 
-    /* ========================================
-       CABEÇALHO
-       ======================================== */
+    .gold {color:var(--dourado-solar)}
+
+    .skip {
+      position:absolute;
+      left:15px;
+      top:-100px;
+      z-index:100;
+      padding:10px;
+      background:var(--marfim);
+      color:var(--preto);
+    }
+
+    .skip:focus {top:10px}
+
+    /* CABEÇALHO */
 
     .site-header {
-      padding:14px 0;
+      position:sticky;
+      top:0;
+      z-index:30;
+      background:var(--preto);
+      color:var(--branco-polar);
       border-bottom:1px solid var(--dourado-radar);
+    }
+
+    .nav-row {
+      min-height:75px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
     }
 
     .brand {
       display:flex;
-      justify-content:center;
       align-items:center;
       gap:12px;
     }
 
     .brand img {
-      width:40px;
-      height:46px;
+      width:43px;
+      height:48px;
       object-fit:contain;
     }
 
     .brand strong {
       display:block;
-      font:600 clamp(1rem,4vw,1.5rem) Georgia,serif;
-      letter-spacing:.14em;
+      font:600 1.3rem Georgia,serif;
+      letter-spacing:.16em;
     }
 
     .brand small {
       display:block;
-      margin-top:3px;
-      font-size:.61rem;
-      letter-spacing:.13em;
+      font-size:.55rem;
+      letter-spacing:.30em;
       color:var(--dourado-solar);
     }
 
-    /* ========================================
-       ESTRUTURA DA PÁGINA
-       ======================================== */
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:20px;
+      font-size:.83rem;
+    }
 
-    main {
+    .nav-links a:hover {
+      color:var(--dourado-solar);
+    }
+
+    .nav-cta {
+      padding:8px 13px;
+      border:1px solid var(--dourado-radar);
+    }
+
+    .mobile-menu {
+      display:none;
+      position:relative;
+    }
+
+    .mobile-menu summary {
+      list-style:none;
+      border:1px solid var(--marfim);
+      padding:8px 12px;
+      font-size:.8rem;
+      font-weight:700;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+      display:none;
+    }
+
+    .mobile-menu nav {
+      position:absolute;
+      right:0;
+      top:calc(100% + 12px);
+      min-width:190px;
+      padding:12px;
+      background:var(--preto);
+      border:1px solid var(--dourado-radar);
       display:grid;
-      gap:14px;
-      padding-top:14px;
-      padding-bottom:20px;
+      gap:8px;
+      box-shadow:0 15px 35px #0008;
+    }
+
+    .mobile-menu:not([open]) nav {
+      display:none;
+    }
+
+    .mobile-menu nav a {
+      padding:10px;
+      border:1px solid #FEF9EF33;
+      text-align:center;
+      font-size:.8rem;
+    }
+
+    .mobile-menu nav a:hover {
+      background:var(--vinho);
+    }
+
+    /* ESTRUTURA DA PÁGINA */
+
+    .page-content {
+      display:grid;
+      gap:24px;
+      padding-top:28px;
+      padding-bottom:55px;
     }
 
     .panel {
       min-width:0;
-      padding:clamp(16px,3vw,25px);
+      padding:clamp(20px,4vw,38px);
+      background:var(--branco-polar);
       border:1px solid var(--dourado-radar);
     }
 
-    .panel h2 {
-      font-size:clamp(1.4rem,4vw,2rem);
-      margin-bottom:12px;
-      text-align:center;
+    .panel-heading {
+      margin-bottom:24px;
     }
 
-    /* ========================================
-       APRESENTAÇÃO COMERCIAL
-       ======================================== */
+    .panel-heading h2 {
+      font-size:clamp(1.6rem,3.6vw,2.65rem);
+      margin:8px 0 12px;
+    }
+
+    .panel-heading p:not(.eyebrow) {
+      color:var(--suave);
+      font-size:.9rem;
+    }
+
+    /* ABERTURA — LOGOTIPO */
 
     .hero {
-      text-align:center;
-      padding:24px 16px;
-      background:linear-gradient(
-        135deg,var(--vinho),#34000E
+      display:grid;
+      grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+      align-items:center;
+      gap:32px;
+      padding:clamp(25px,5vw,52px);
+      background:linear-gradient(135deg,
+        var(--vinho),
+        var(--vinho-profundo)
       );
+      border:1px solid var(--dourado-radar);
+      color:var(--branco-polar);
     }
 
-    .eyebrow {
+    .hero .eyebrow {
       color:var(--dourado-solar);
-      font-size:.67rem;
-      font-weight:700;
-      letter-spacing:.15em;
     }
 
     .hero h1 {
-      font-size:clamp(2rem,6vw,3.5rem);
-      margin:8px 0;
+      font-size:clamp(2.3rem,5vw,4.4rem);
+      letter-spacing:-.025em;
+      margin:17px 0;
     }
 
-    .hero-description {
-      max-width:550px;
-      margin:0 auto;
-      font-size:.94rem;
-      color:var(--suave);
+    .hero .lead {
+      max-width:600px;
+      font-size:.96rem;
+      color:var(--branco-polar);
+      line-height:1.8;
+    }
+
+    .hero-art {
+      display:grid;
+      justify-items:center;
+      gap:16px;
+    }
+
+    .logo-stage {
+      position:relative;
+      width:min(100%,270px);
+      aspect-ratio:1;
+      display:grid;
+      place-items:center;
+      background:#00000022;
+      border:1px solid #F7AE0855;
+    }
+
+    .construction-grid {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      color:var(--dourado-solar);
+      opacity:.38;
+    }
+
+    .logo-stage img {
+      width:52%;
+      height:64%;
+      object-fit:contain;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero-art figcaption {
+      color:var(--marfim);
+      font-size:.7rem;
+      text-align:center;
+      letter-spacing:.08em;
+    }
+
+    /* PREÇO E CONTRATAÇÃO */
+
+    .offer {
+      margin-top:25px;
+      padding-top:20px;
+      border-top:1px solid #F7AE0866;
     }
 
     .price {
-      font-size:clamp(2.4rem,7vw,3.4rem);
+      font-size:clamp(2.8rem,6vw,4.5rem);
       font-weight:750;
-      letter-spacing:-.05em;
+      letter-spacing:-.06em;
       line-height:1.2;
-      margin-top:14px;
+      color:var(--branco-polar);
     }
 
     .payment {
-      font-size:.8rem;
-      color:var(--suave);
+      font-size:.86rem;
+      margin:6px 0 20px;
     }
-
-    .delivery {
-      margin-top:9px;
-      font-size:.76rem;
-      color:var(--suave);
-    }
-
-    /* ========================================
-       BOTÕES DE CONTRATAÇÃO
-       ======================================== */
 
     .btn {
       display:inline-flex;
-      justify-content:center;
       align-items:center;
-      gap:9px;
-      min-height:46px;
-      padding:11px 18px;
-      margin-top:13px;
+      justify-content:center;
+      gap:10px;
+      padding:14px 22px;
+      border:1px solid var(--branco-polar);
       background:var(--branco-polar);
       color:var(--vinho);
-      border:1px solid var(--branco-polar);
-      font-size:.9rem;
+      font-size:.86rem;
       font-weight:750;
       text-align:center;
-      transition:background .2s,color .2s;
+      transition:background .2s,transform .2s;
     }
 
     .btn:hover {
       background:var(--dourado-solar);
       border-color:var(--dourado-solar);
       color:var(--preto);
+      transform:translateY(-2px);
     }
 
     .btn img {
-      width:23px;
-      height:23px;
-    }
-
-    /* ========================================
-       PORTFÓLIO DE LOGOTIPOS
-       ======================================== */
-
-    .portfolio {
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:10px;
-    }
-
-    .work {
-      min-width:0;
-      overflow:hidden;
-      border:1px solid var(--linha);
-      background:#81012326;
-    }
-
-    .work-image {
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      aspect-ratio:1;
-      padding:8px;
-      background:#FFFFFF;
-    }
-
-    .work-image img {
-      width:100%;
-      height:100%;
+      width:25px;
+      height:25px;
       object-fit:contain;
     }
 
-    .work figcaption {
-      padding:9px 4px;
-      font-size:clamp(.7rem,2vw,.9rem);
-      text-align:center;
-      overflow-wrap:anywhere;
+    .hero-info {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:20px;
     }
 
-    /* ========================================
-       BENEFÍCIOS
-       ======================================== */
+    .hero-info span {
+      padding:6px 10px;
+      border:1px solid #FEF9EF33;
+      font-size:.68rem;
+    }
 
-    .included {
+    /* O QUE ESTÁ INCLUSO */
+
+    .included-grid {
       display:grid;
       grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:8px;
-      padding:0;
-      margin:0;
-      list-style:none;
+      gap:12px;
     }
 
-    .included li {
+    .included-item {
       display:flex;
       align-items:flex-start;
-      gap:7px;
-      padding:10px;
-      background:#81012326;
+      gap:12px;
+      padding:20px;
+      background:#81012309;
       border:1px solid var(--linha);
-      font-size:.84rem;
     }
 
     .check {
-      flex:none;
-      color:var(--dourado-solar);
+      color:var(--vinho);
       font-weight:750;
+      font-size:1.25rem;
+      line-height:1.2;
     }
 
-    .note {
-      margin-top:10px;
-      font-size:.78rem;
+    .included-item h3 {
+      color:var(--vinho);
+      font-size:1.2rem;
+      margin-bottom:7px;
+    }
+
+    .included-item p {
       color:var(--suave);
+      font-size:.84rem;
+      line-height:1.65;
+    }
+
+    /* DIFERENCIAL VETORIAL */
+
+    .vector-demo {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    .vector-card {
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-end;
+      gap:12px;
+      padding:18px 10px;
+      background:var(--marmore-grego);
+      border:1px solid var(--linha);
+    }
+
+    .vector-art {
+      height:145px;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .vector-art svg {
+      width:var(--size);
+      max-width:100%;
+      height:auto;
+      fill:var(--vinho);
+    }
+
+    .vector-card figcaption {
+      color:var(--vinho);
+      font-size:.75rem;
+      font-weight:650;
       text-align:center;
     }
 
-    /* ========================================
-       COMO CONTRATAR
-       ======================================== */
+    .vector-note {
+      color:var(--suave);
+      font-size:.88rem;
+      text-align:center;
+    }
+
+    /* FORMATOS DE ENTREGA */
+
+    .formats {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      margin-top:23px;
+    }
+
+    .format-card {
+      padding:22px;
+      background:var(--vinho);
+      color:var(--branco-polar);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .format-card strong {
+      display:block;
+      font:500 2.1rem Georgia,serif;
+      color:var(--dourado-solar);
+      margin-bottom:10px;
+    }
+
+    .format-card p {
+      font-size:.84rem;
+      line-height:1.65;
+    }
+
+    /* EXEMPLO — MARCA PRÓPRIA */
+
+    .portfolio-card {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .portfolio-art {
+      min-height:230px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:30px;
+      background:var(--preto);
+      color:var(--marfim);
+    }
+
+    .portfolio-art img {
+      width:92px;
+      height:110px;
+      object-fit:contain;
+    }
+
+    .portfolio-art strong {
+      font:500 clamp(1rem,2.5vw,1.65rem) Georgia,serif;
+      letter-spacing:.12em;
+    }
+
+    .portfolio-art small {
+      color:var(--dourado-solar);
+      font-size:.57rem;
+      letter-spacing:.25em;
+    }
+
+    .portfolio-copy {
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:12px;
+      padding:25px;
+      background:var(--marmore-grego);
+    }
+
+    .portfolio-copy h3 {
+      color:var(--vinho);
+      font-size:1.6rem;
+    }
+
+    .portfolio-copy p {
+      color:var(--suave);
+      font-size:.86rem;
+    }
+
+    /* COMO FUNCIONA */
 
     .steps {
       display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:8px;
-      padding:0;
-      margin:0;
-      list-style:none;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:12px;
     }
 
     .step {
-      display:flex;
-      align-items:center;
-      gap:10px;
-      padding:11px;
-      background:#81012326;
+      padding:20px;
+      background:#81012309;
       border:1px solid var(--linha);
-      font-size:.84rem;
     }
 
     .step-number {
+      width:38px;
+      height:38px;
       display:grid;
       place-items:center;
-      flex:none;
-      width:32px;
-      height:32px;
       background:var(--vinho);
-      border:1px solid var(--dourado-radar);
       color:var(--dourado-solar);
-      font-family:Georgia,serif;
+      border:1px solid var(--dourado-radar);
+      font:500 1.2rem Georgia,serif;
+      margin-bottom:15px;
     }
 
-    /* ========================================
-       PERGUNTAS FREQUENTES
-       ======================================== */
+    .step h3 {
+      color:var(--vinho);
+      font-size:1.15rem;
+      margin-bottom:9px;
+    }
+
+    .step p {
+      color:var(--suave);
+      font-size:.82rem;
+      line-height:1.65;
+    }
+
+    /* ESCLARECIMENTOS */
 
     .faq {
       display:grid;
-      gap:7px;
+      gap:9px;
     }
 
     .faq details {
-      background:#81012326;
       border:1px solid var(--linha);
+      background:#81012309;
     }
 
     .faq summary {
       display:flex;
-      justify-content:space-between;
       align-items:center;
-      gap:10px;
-      min-height:44px;
-      padding:12px;
+      justify-content:space-between;
+      gap:15px;
+      padding:17px;
       list-style:none;
-      cursor:pointer;
-      font-size:.85rem;
+      color:var(--vinho);
       font-weight:650;
+      font-size:.88rem;
     }
 
     .faq summary::-webkit-details-marker {
@@ -367,9 +597,9 @@
 
     .faq summary::after {
       content:"+";
-      color:var(--dourado-solar);
-      font-size:1.2rem;
-      flex:none;
+      color:var(--dourado-contraste);
+      font-size:1.4rem;
+      font-weight:400;
     }
 
     .faq details[open] {
@@ -381,616 +611,839 @@
     }
 
     .faq details p {
-      padding:0 12px 13px;
+      padding:0 17px 19px;
+      font-size:.85rem;
       color:var(--suave);
-      font-size:.83rem;
-      line-height:1.65;
+      line-height:1.75;
     }
 
-    /* ========================================
-       CONTRATAÇÃO FINAL
-       ======================================== */
+    /* CONTRATAÇÃO FINAL */
 
     .contact {
-      background:linear-gradient(
-        135deg,var(--vinho),#34000E
-      );
+      padding:clamp(28px,5vw,48px);
       text-align:center;
+      background:linear-gradient(135deg,
+        var(--vinho),
+        var(--vinho-profundo)
+      );
+      color:var(--branco-polar);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .contact .eyebrow {
+      color:var(--dourado-solar);
     }
 
     .contact h2 {
-      margin-bottom:6px;
+      font-size:clamp(1.8rem,4vw,3rem);
+      margin:12px 0 15px;
     }
 
-    .contact p {
-      font-size:.85rem;
-      color:var(--suave);
+    .contact p:not(.eyebrow) {
+      max-width:630px;
+      margin:0 auto 20px;
+      font-size:.9rem;
     }
 
-    /* ========================================
-       RODAPÉ
-       ======================================== */
+    .contact .price {
+      margin:10px 0 5px;
+    }
 
-    footer {
-      padding:20px 15px 28px;
-      border-top:1px solid var(--dourado-radar);
+    .contact .btn {
+      min-width:min(100%,320px);
+    }
+
+    .back-design {
       text-align:center;
+      color:var(--vinho);
+      font-size:.83rem;
+      font-weight:650;
     }
 
-    .footer-brand {
-      font:600 1.1rem Georgia,serif;
-      letter-spacing:.14em;
+    .back-design a {
+      border-bottom:1px solid var(--dourado-radar);
+      padding-bottom:4px;
     }
 
-    .footer-slogan {
-      margin-top:5px;
+    /* RODAPÉ */
+
+    .footer {
+      background:var(--preto);
+      color:var(--branco-polar);
+      padding:30px 0 85px;
+      text-align:center;
+      border-top:1px solid var(--dourado-radar);
+    }
+
+    .footer strong {
+      font:500 1.3rem Georgia,serif;
+      letter-spacing:.16em;
+    }
+
+    .footer .slogan {
       color:var(--dourado-solar);
-      font-size:.75rem;
+      font-size:.8rem;
+      margin:8px 0 17px;
     }
 
-    .copyright {
-      margin-top:10px;
-      color:var(--suave);
-      font-size:.7rem;
+    .footer .copyright {
+      font-size:.73rem;
+      color:#FEF9EFBB;
     }
 
-    .back-link {
-      display:inline-block;
-      padding:10px 5px;
-      margin-top:5px;
-      font-size:.76rem;
-      text-decoration:underline;
-      text-underline-offset:4px;
-    }
-
-    /* ========================================
-       WHATSAPP FLUTUANTE
-       ======================================== */
+    /* WHATSAPP FLUTUANTE */
 
     .whatsapp {
       position:fixed;
-      right:15px;
-      bottom:15px;
-      bottom:max(15px,env(safe-area-inset-bottom));
-      z-index:50;
-      display:grid;
-      place-items:center;
-      width:52px;
-      height:52px;
+      right:calc(20px + env(safe-area-inset-right,0px));
+      bottom:calc(20px + env(safe-area-inset-bottom,0px));
+      z-index:40;
+      width:66px;
+      height:66px;
+      padding:6px;
       border-radius:50%;
-      background:#25D366;
-      border:1px solid #FFFFFF55;
-      box-shadow:0 4px 15px #0008;
+      background:var(--preto);
+      border:2px solid var(--dourado-radar);
+      box-shadow:0 7px 24px #0007;
     }
 
     .whatsapp img {
-      width:34px;
-      height:34px;
+      width:100%;
+      height:100%;
+      object-fit:contain;
     }
 
-    /* ========================================
-       RESPONSIVIDADE MOBILE
-       ======================================== */
+    /* RESPONSIVIDADE */
 
-    @media(max-width:600px) {
-
-      .container {
-        width:calc(100% - 22px);
-      }
-
-      main {
-        gap:10px;
-        padding-top:10px;
-      }
-
-      .panel {
-        padding:14px 12px;
-      }
+    @media(max-width:850px) {
+      .nav-links {display:none}
+      .mobile-menu {display:block}
 
       .hero {
-        padding:22px 14px;
+        grid-template-columns:1fr;
+        text-align:center;
       }
 
-      .hero h1 {
-        font-size:2rem;
-      }
-
-      .panel h2 {
-        font-size:1.45rem;
-        margin-bottom:10px;
-      }
-
-      .portfolio {
-        gap:6px;
-      }
-
-      .work-image {
-        padding:3px;
-      }
-
-      .work figcaption {
-        font-size:.69rem;
-      }
-
-      .included {
-        gap:6px;
-      }
-
-      .included li {
-        font-size:.79rem;
-        padding:9px 7px;
-      }
+      .hero-art {grid-row:1}
+      .hero .lead {margin-inline:auto}
+      .hero-info {justify-content:center}
 
       .steps {
-        grid-template-columns:1fr;
-        gap:6px;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+    }
+
+    @media(max-width:570px) {
+      html {scroll-padding-top:80px}
+      .container {width:calc(100% - 28px)}
+      .nav-row {min-height:66px;gap:10px}
+      .brand {gap:8px}
+      .brand img {width:35px;height:42px}
+
+      .brand strong {
+        font-size:1rem;
+        letter-spacing:.12em;
       }
 
-      .step {
-        padding:8px 10px;
-      }
-
-      .faq summary {
-        padding:10px;
-        font-size:.82rem;
-      }
-
-      .contact {
-        padding:18px 12px;
-      }
+      .brand small {font-size:.47rem}
+      .page-content {padding-top:18px;gap:18px}
+      .panel {padding:19px 14px}
+      .hero {padding:25px 17px;gap:24px}
+      .hero h1 {font-size:clamp(2rem,8vw,2.7rem)}
+      .hero .lead {font-size:.87rem}
+      .logo-stage {width:170px}
+      .hero-art figcaption {font-size:.62rem}
+      .hero .btn,.contact .btn {width:100%}
+      .hero-info span {font-size:.61rem}
+      .included-grid {grid-template-columns:1fr}
+      .included-item {padding:15px}
+      .vector-demo {gap:7px}
+      .vector-card {padding:10px 5px}
+      .vector-art {height:100px}
+      .vector-card figcaption {font-size:.65rem}
+      .formats {gap:9px}
+      .format-card {padding:15px 12px}
+      .format-card strong {font-size:1.6rem}
+      .format-card p {font-size:.77rem}
+      .portfolio-card {grid-template-columns:1fr}
+      .portfolio-art {min-height:200px}
+      .portfolio-copy {padding:20px}
+      .steps {gap:9px}
+      .step {padding:15px 12px}
+      .step h3 {font-size:1.05rem}
+      .step p {font-size:.77rem}
+      .faq summary {padding:14px}
+      .contact {padding:28px 16px}
 
       .whatsapp {
-        width:48px;
-        height:48px;
-        right:10px;
+        width:60px;
+        height:60px;
+        right:14px;
+        bottom:14px;
       }
-
-      footer {
-        padding-bottom:65px;
-      }
-
     }
 
     @media(max-width:340px) {
-
-      .included {
-        grid-template-columns:1fr;
-      }
-
-      .hero h1 {
-        font-size:1.75rem;
-      }
-
+      .brand strong {font-size:.85rem}
+      .brand small {font-size:.41rem}
+      .brand {gap:6px}
+      .mobile-menu summary {padding:7px}
+      .formats {grid-template-columns:1fr}
     }
 
+    @media(prefers-reduced-motion:reduce) {
+      html {scroll-behavior:auto}
+      *,*::before,*::after {
+        transition-duration:.01ms!important;
+        animation-duration:.01ms!important;
+      }
+    }
   </style>
-
 </head>
 
 <body>
 
-  <!-- ======================================
-       CABEÇALHO
-       ====================================== -->
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <!-- CABEÇALHO -->
 
   <header class="site-header">
+    <div class="container nav-row">
 
-    <div class="container">
-
-      <div class="brand">
+      <a class="brand" href="/index.html"
+         aria-label="HYPERBOREA — início">
 
         <img src="/assets/img/monograma-h.svg"
-             alt=""
-             width="40"
-             height="46">
+             alt="" width="43" height="48">
 
-        <div>
-
+        <span>
           <strong>HYPERBOREA</strong>
+          <small>AGÊNCIA CRIATIVA</small>
+        </span>
 
-          <small>
-            DESIGN &amp; IDENTIDADE VISUAL
-          </small>
+      </a>
 
+      <nav class="nav-links" aria-label="Menu principal">
+        <a href="/index.html">Início</a>
+        <a href="/design.html">Design</a>
+        <a href="#incluso">O que está incluso</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a class="nav-cta" href="#contratar">Contratar</a>
+      </nav>
+
+      <details class="mobile-menu">
+        <summary>☰ Menu</summary>
+        <nav aria-label="Navegação móvel">
+          <a href="/index.html">Início</a>
+          <a href="/design.html">Design</a>
+          <a href="#incluso">O que está incluso</a>
+          <a href="#vetorizacao">Vetorização</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#processo">Como funciona</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a href="#contratar">Contratar</a>
+        </nav>
+      </details>
+
+    </div>
+  </header>
+
+  <main class="container page-content" id="conteudo">
+
+    <!-- 01 — APRESENTAÇÃO E OFERTA -->
+
+    <section class="hero" aria-labelledby="heroTitle">
+
+      <div class="hero-copy">
+
+        <p class="eyebrow">HYPERBOREA · DESIGN &amp; IDENTIDADE VISUAL</p>
+
+        <h1 id="heroTitle">
+          Sua marca começa com uma
+          <span class="gold">identidade.</span>
+        </h1>
+
+        <p class="lead">
+          Desenvolvemos logotipos profissionais 2D
+          vetorizados, personalizados para representar
+          sua empresa, seus valores e sua identidade visual.
+        </p>
+
+        <div class="offer">
+
+          <p class="eyebrow">Criação de logotipo profissional</p>
+
+          <p class="price">R$ 50,00</p>
+          <p class="payment">Pagamento único por logotipo.</p>
+
+          <a class="btn"
+             href="https://wa.me/message/FHWOVDSQ3AKCO1"
+             target="_blank" rel="noopener noreferrer">
+
+            <img src="/assets/img/whats-icon.svg" alt="">
+            Contratar meu logotipo ↗
+
+          </a>
+
+        </div>
+
+        <div class="hero-info">
+          <span>2D VETORIZADO</span>
+          <span>SVG + PNG</span>
+          <span>2 RODADAS DE REVISÃO</span>
+          <span>1 A 3 DIAS ÚTEIS</span>
         </div>
 
       </div>
 
-    </div>
+      <figure class="hero-art">
 
-  </header>
+        <div class="logo-stage">
 
-  <main class="container">
+          <svg class="construction-grid"
+               viewBox="0 0 200 200"
+               fill="none"
+               stroke="currentColor"
+               stroke-width=".7"
+               aria-hidden="true">
 
-    <!-- ====================================
-         APRESENTAÇÃO DO SERVIÇO
-         ==================================== -->
+            <circle cx="100" cy="100" r="75"/>
+            <circle cx="100" cy="100" r="52"/>
+            <rect x="38" y="38" width="124" height="124"/>
+            <path d="M0 100H200M100 0V200"/>
+            <path d="M0 0L200 200M200 0L0 200"/>
+            <path d="M50 0V200M150 0V200M0 50H200M0 150H200"/>
 
-    <section class="panel hero"
-             aria-labelledby="heroTitle">
+          </svg>
 
-      <span class="eyebrow">
-        LOGOTIPO PROFISSIONAL
-      </span>
+          <img src="/assets/img/monograma-h.svg"
+               alt="Monograma oficial da HYPERBOREA"
+               width="150" height="175">
 
-      <h1 id="heroTitle">
-        Sua marca.
-        <span class="gold">
-          Sua identidade.
-        </span>
-      </h1>
+        </div>
 
-      <p class="hero-description">
-        Criamos logotipos profissionais,
-        personalizados e vetorizados,
-        desenvolvidos especialmente
-        para representar a identidade
-        do seu negócio.
-      </p>
+        <figcaption>
+          HYPERBOREA · Ilustração conceitual de construção visual
+        </figcaption>
 
-      <div class="price">
-        R$ 50,00
-      </div>
-
-      <p class="payment">
-        Pagamento único via Pix
-      </p>
-
-      <a class="btn"
-         href="https://wa.me/message/FHWOVDSQ3AKCO1"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <img src="/assets/img/whats-icon.svg"
-             alt=""
-             width="23"
-             height="23">
-
-        Contratar meu logotipo ↗
-
-      </a>
-
-      <p class="delivery">
-        1 a 3 dias úteis · Até duas rodadas de revisão
-      </p>
+      </figure>
 
     </section>
 
-    <!-- ====================================
-         PORTFÓLIO
-         ==================================== -->
+    <!-- 02 — O QUE ESTÁ INCLUSO -->
 
-    <section class="panel"
-             aria-labelledby="portfolioTitle">
-
-      <h2 id="portfolioTitle">
-        Identidades que inspiram
-      </h2>
-
-      <div class="portfolio">
-
-        <!-- PERCIVAL VIKING -->
-
-        <figure class="work">
-
-          <div class="work-image">
-
-            <img
-              src="/assets/img/realizacoes/logo-percival.svg"
-              alt="Logotipo Percival Viking"
-              loading="lazy"
-              decoding="async">
-
-          </div>
-
-          <figcaption>
-            Percival Viking
-          </figcaption>
-
-        </figure>
-
-        <!-- XICORITA -->
-
-        <figure class="work">
-
-          <div class="work-image">
-
-            <img
-              src="/assets/img/realizacoes/xicorita-logo.svg"
-              alt="Logotipo Xicorita Arte e Decoração"
-              loading="lazy"
-              decoding="async">
-
-          </div>
-
-          <figcaption>
-            Xicorita
-          </figcaption>
-
-        </figure>
-
-        <!-- MARAJOARA III -->
-
-        <figure class="work">
-
-          <div class="work-image">
-
-            <img
-              src="/assets/img/realizacoes/logo-marajoara-oficial-otimizado1.svg"
-              alt="Logotipo Edifício Marajoara III"
-              loading="lazy"
-              decoding="async">
-
-          </div>
-
-          <figcaption>
-            Marajoara III
-          </figcaption>
-
-        </figure>
-
-      </div>
-
-    </section>
-
-    <!-- ====================================
-         O QUE ESTÁ INCLUSO
-         ==================================== -->
-
-    <section class="panel"
+    <section class="panel" id="incluso"
              aria-labelledby="includedTitle">
 
-      <h2 id="includedTitle">
-        O que está incluso?
-      </h2>
+      <div class="panel-heading">
 
-      <ul class="included">
+        <p class="eyebrow">01 · Seu investimento</p>
+        <h2 id="includedTitle">O que está incluso?</h2>
 
-        <li>
+        <p>
+          Conheça as características e condições
+          da criação de seu logotipo profissional.
+        </p>
+
+      </div>
+
+      <div class="included-grid">
+
+        <article class="included-item">
           <span class="check" aria-hidden="true">✓</span>
-          Criação personalizada
-        </li>
+          <div>
+            <h3>Criação personalizada</h3>
+            <p>
+              Desenvolvimento visual conforme o nome,
+              a atividade, as referências e as necessidades
+              da sua marca.
+            </p>
+          </div>
+        </article>
 
-        <li>
+        <article class="included-item">
           <span class="check" aria-hidden="true">✓</span>
-          Vetorização 2D
-        </li>
+          <div>
+            <h3>Logotipo 2D vetorizado</h3>
+            <p>
+              Construção gráfica vetorial para diferentes
+              dimensões e aplicações.
+            </p>
+          </div>
+        </article>
 
-        <li>
+        <article class="included-item">
           <span class="check" aria-hidden="true">✓</span>
-          SVG transparente
-        </li>
+          <div>
+            <h3>Arquivo SVG</h3>
+            <p>
+              Entrega do logotipo em formato vetorial,
+              preservando a definição de suas formas
+              durante o redimensionamento.
+            </p>
+          </div>
+        </article>
 
-        <li>
+        <article class="included-item">
           <span class="check" aria-hidden="true">✓</span>
-          PNG transparente
-        </li>
+          <div>
+            <h3>PNG transparente</h3>
+            <p>
+              Versão digital com fundo transparente,
+              adequada para diversas aplicações visuais.
+            </p>
+          </div>
+        </article>
 
-        <li>
+        <article class="included-item">
           <span class="check" aria-hidden="true">✓</span>
-          Até duas rodadas de revisão
-        </li>
+          <div>
+            <h3>Duas rodadas de revisão</h3>
+            <p>
+              Duas rodadas de ajustes dentro
+              da proposta contratada,
+              sem cobrança adicional.
+            </p>
+          </div>
+        </article>
 
-        <li>
+        <article class="included-item">
           <span class="check" aria-hidden="true">✓</span>
-          Entrega digital
-        </li>
+          <div>
+            <h3>Inserção no site inclusa</h3>
+            <p>
+              Caso seu site também seja contratado
+              com a HYPERBOREA, a inserção do logotipo
+              criado por nossa agência estará inclusa.
+            </p>
+          </div>
+        </article>
 
-      </ul>
-
-      <p class="note">
-        Inserção do logotipo inclusa
-        em site contratado com a HYPERBOREA.
-      </p>
+      </div>
 
     </section>
 
-    <!-- ====================================
-         COMO CONTRATAR
-         ==================================== -->
+    <!-- 03 — VETORIZAÇÃO -->
 
-    <section class="panel"
-             aria-labelledby="stepsTitle">
+    <section class="panel" id="vetorizacao"
+             aria-labelledby="vectorTitle">
 
-      <h2 id="stepsTitle">
-        Como contratar?
-      </h2>
+      <div class="panel-heading">
 
-      <ol class="steps">
+        <p class="eyebrow">02 · Qualidade visual</p>
 
-        <li class="step">
+        <h2 id="vectorTitle">
+          Qualidade em qualquer dimensão
+        </h2>
 
-          <span class="step-number">01</span>
+        <p>
+          Diferentemente de uma imagem composta apenas
+          por pixels, um arquivo vetorial permite
+          redimensionar suas formas sem perder definição.
+        </p>
 
-          <span>
-            Envie suas ideias pelo WhatsApp.
-          </span>
+      </div>
 
-        </li>
+      <div class="vector-demo">
 
-        <li class="step">
+        <figure class="vector-card">
 
-          <span class="step-number">02</span>
+          <div class="vector-art">
+            <svg viewBox="0 0 100 100"
+                 style="--size:32px" aria-hidden="true">
+              <path d="M15 10H35V40H65V10H85V90H65V60H35V90H15Z"/>
+            </svg>
+          </div>
 
-          <span>
-            Confirme a contratação via Pix.
-          </span>
+          <figcaption>Pequena dimensão</figcaption>
 
-        </li>
+        </figure>
 
-        <li class="step">
+        <figure class="vector-card">
 
-          <span class="step-number">03</span>
+          <div class="vector-art">
+            <svg viewBox="0 0 100 100"
+                 style="--size:75px" aria-hidden="true">
+              <path d="M15 10H35V40H65V10H85V90H65V60H35V90H15Z"/>
+            </svg>
+          </div>
 
-          <span>
-            Receba e revise sua proposta.
-          </span>
+          <figcaption>Média dimensão</figcaption>
 
-        </li>
+        </figure>
 
-        <li class="step">
+        <figure class="vector-card">
 
-          <span class="step-number">04</span>
+          <div class="vector-art">
+            <svg viewBox="0 0 100 100"
+                 style="--size:140px" aria-hidden="true">
+              <path d="M15 10H35V40H65V10H85V90H65V60H35V90H15Z"/>
+            </svg>
+          </div>
 
-          <span>
-            Aprove e receba seus arquivos.
-          </span>
+          <figcaption>Grande dimensão</figcaption>
 
-        </li>
+        </figure>
 
-      </ol>
+      </div>
 
-      <p class="note">
-        O prazo começa após a confirmação
-        do pagamento e o recebimento
-        dos materiais necessários.
+      <p class="vector-note">
+        Demonstração de redimensionamento de uma forma vetorial.
+        Da aplicação em um cartão de visita
+        à apresentação em um grande banner,
+        o arquivo SVG preserva a definição das formas.
       </p>
+
+      <div class="formats">
+
+        <article class="format-card">
+          <strong>SVG</strong>
+          <p>
+            Formato vetorial redimensionável,
+            adequado para edição e aplicações
+            em diferentes dimensões.
+          </p>
+        </article>
+
+        <article class="format-card">
+          <strong>PNG</strong>
+          <p>
+            Imagem com fundo transparente,
+            adequada para redes sociais,
+            documentos e aplicações digitais.
+          </p>
+        </article>
+
+      </div>
 
     </section>
 
-    <!-- ====================================
-         PERGUNTAS FREQUENTES
-         ==================================== -->
+    <!-- 04 — EXEMPLO DE IDENTIDADE -->
 
-    <section class="panel"
+    <section class="panel" id="portfolio"
+             aria-labelledby="portfolioTitle">
+
+      <div class="panel-heading">
+
+        <p class="eyebrow">03 · Nossa identidade</p>
+
+        <h2 id="portfolioTitle">
+          Conheça nosso próprio logotipo
+        </h2>
+
+        <p>
+          A identidade visual da HYPERBOREA
+          expressa nossa inspiração na tradição,
+          na arte e na tecnologia.
+        </p>
+
+      </div>
+
+      <article class="portfolio-card">
+
+        <div class="portfolio-art">
+
+          <img src="/assets/img/monograma-h.svg"
+               alt="Monograma H da HYPERBOREA"
+               loading="lazy">
+
+          <strong>HYPERBOREA</strong>
+
+          <small>AGÊNCIA CRIATIVA</small>
+
+        </div>
+
+        <div class="portfolio-copy">
+
+          <p class="eyebrow">Marca própria</p>
+
+          <h3>HYPERBOREA</h3>
+
+          <p>
+            Uma identidade inspirada na tradição clássica,
+            unindo simplicidade, personalidade
+            e significado visual.
+          </p>
+
+          <p>
+            Um norte para a identidade visual da sua marca.
+          </p>
+
+        </div>
+
+      </article>
+
+    </section>
+
+    <!-- 05 — COMO FUNCIONA -->
+
+    <section class="panel" id="processo"
+             aria-labelledby="processTitle">
+
+      <div class="panel-heading">
+
+        <p class="eyebrow">04 · Processo criativo</p>
+
+        <h2 id="processTitle">Como funciona?</h2>
+
+        <p>
+          Da primeira conversa à entrega dos arquivos,
+          mantemos um processo organizado e transparente.
+        </p>
+
+      </div>
+
+      <div class="steps">
+
+        <article class="step">
+          <span class="step-number">1</span>
+          <h3>Conhecemos sua marca</h3>
+          <p>
+            Envie o nome da empresa, sua atividade,
+            referências, cores desejadas e informações
+            sobre seu negócio.
+          </p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">2</span>
+          <h3>Confirme a contratação</h3>
+          <p>
+            Alinhamos a proposta visual e as condições
+            do serviço. O pagamento é realizado
+            antecipadamente via Pix.
+          </p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">3</span>
+          <h3>Criação e revisão</h3>
+          <p>
+            Desenvolvemos seu logotipo e apresentamos
+            a proposta para as duas rodadas
+            de revisão previstas.
+          </p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">4</span>
+          <h3>Entrega digital</h3>
+          <p>
+            Após a aprovação, entregamos
+            os arquivos finais nos formatos
+            SVG e PNG transparente.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- 06 — DIRETRIZES COMERCIAIS -->
+
+    <section class="panel" id="duvidas"
              aria-labelledby="faqTitle">
 
-      <h2 id="faqTitle">
-        Perguntas frequentes
-      </h2>
+      <div class="panel-heading">
+
+        <p class="eyebrow">05 · Transparência</p>
+
+        <h2 id="faqTitle">Perguntas frequentes</h2>
+
+        <p>
+          Conheça nossas diretrizes antes de contratar.
+        </p>
+
+      </div>
 
       <div class="faq">
 
         <details>
-
-          <summary>
-            Posso ampliar meu logotipo
-            sem perder qualidade?
-          </summary>
-
+          <summary>Quanto custa a criação do logotipo?</summary>
           <p>
-            Sim. Seu logotipo será entregue
-            em formato SVG vetorial,
-            permitindo ampliar ou reduzir
-            os elementos gráficos
-            sem perder a definição das formas.
-
-            Você também receberá
-            uma versão em PNG transparente.
+            R$ 50,00, em pagamento único,
+            pela criação de um logotipo profissional
+            2D vetorizado, conforme o escopo apresentado
+            nesta página.
           </p>
-
         </details>
 
         <details>
-
-          <summary>
-            Preciso pagar mensalidade?
-          </summary>
-
+          <summary>Qual é o prazo de entrega?</summary>
           <p>
-            Não. O valor de R$ 50,00
-            corresponde à contratação
-            de um logotipo profissional 2D.
-            O pagamento é único,
-            sem mensalidade obrigatória.
+            O prazo comercial padrão é de 1 a 3 dias úteis,
+            contado após a confirmação do pagamento
+            e o recebimento dos materiais necessários.
+            As condições de revisão e conclusão
+            são alinhadas durante a contratação.
           </p>
-
         </details>
 
         <details>
-
-          <summary>
-            E se houver algum erro de criação?
-          </summary>
-
+          <summary>Quais informações preciso enviar?</summary>
           <p>
-            Erros de responsabilidade
-            da HYPERBOREA serão corrigidos
-            gratuitamente e não consumirão
-            as rodadas de revisão inclusas
-            na contratação.
+            O nome da marca, seu segmento de atuação,
+            o slogan, caso exista, as cores desejadas
+            e as referências visuais disponíveis.
+            Quanto mais claras forem as informações,
+            melhor poderemos compreender sua proposta.
           </p>
-
         </details>
 
         <details>
-
-          <summary>
-            Como funcionam as revisões?
-          </summary>
-
+          <summary>O logotipo é realmente vetorizado?</summary>
           <p>
-            Você poderá solicitar até
-            duas rodadas de ajustes
-            dentro da proposta contratada.
-
-            Revisões adicionais ou alterações
-            completas do conceito serão avaliadas
-            separadamente, respeitando
-            os direitos legais do cliente.
+            Sim. O arquivo SVG será composto por
+            elementos vetoriais.
+            Não se trata de uma imagem raster
+            simplesmente renomeada como SVG.
           </p>
+        </details>
 
+        <details>
+          <summary>Quais arquivos vou receber?</summary>
+          <p>
+            Você receberá o logotipo final
+            em formato SVG vetorial
+            e PNG com fundo transparente.
+          </p>
+        </details>
+
+        <details>
+          <summary>Posso solicitar alterações?</summary>
+          <p>
+            Sim. A contratação inclui duas rodadas
+            de revisão dentro da proposta acordada.
+            Uma rodada corresponde a um conjunto
+            de solicitações de ajustes apresentado
+            pelo cliente. Revisões adicionais
+            serão orçadas separadamente.
+          </p>
+        </details>
+
+        <details>
+          <summary>E se houver um erro da HYPERBOREA?</summary>
+          <p>
+            Erros de responsabilidade da HYPERBOREA
+            serão corrigidos gratuitamente
+            e não consumirão as rodadas
+            de revisão contratadas.
+          </p>
+        </details>
+
+        <details>
+          <summary>Posso mudar completamente a proposta?</summary>
+          <p>
+            As revisões contemplam ajustes
+            dentro do conceito contratado.
+            Uma reformulação completa caracteriza
+            um novo serviço, sujeito a novo orçamento,
+            observados os direitos legais do consumidor.
+          </p>
+        </details>
+
+        <details>
+          <summary>Vocês criam logotipos em 3D?</summary>
+          <p>
+            A modalidade apresentada nesta página
+            corresponde à criação de logotipos 2D.
+            Modelagem e animação em 3D não estão incluídas.
+          </p>
+        </details>
+
+        <details>
+          <summary>O serviço inclui identidade visual completa?</summary>
+          <p>
+            O valor anunciado corresponde à criação
+            de um logotipo.
+            Banners, cartões de visita, posts,
+            materiais gráficos e outros elementos
+            são contratados separadamente.
+          </p>
+        </details>
+
+        <details>
+          <summary>O registro da marca no INPI está incluso?</summary>
+          <p>
+            Não. A criação do logotipo é um serviço
+            de design gráfico.
+            O registro de marca e a análise
+            de disponibilidade jurídica são procedimentos
+            distintos e não estão incluídos.
+          </p>
+        </details>
+
+        <details>
+          <summary>Meu logotipo poderá aparecer no portfólio?</summary>
+          <p>
+            Somente mediante autorização específica.
+            A contratação do serviço não implica
+            autorização automática de divulgação.
+          </p>
+        </details>
+
+        <details>
+          <summary>Como funciona a forma de pagamento?</summary>
+          <p>
+            O pagamento é realizado antecipadamente
+            via Pix, após o alinhamento das condições
+            comerciais e antes do início da produção.
+          </p>
         </details>
 
       </div>
 
     </section>
 
-    <!-- ====================================
-         CONTRATAÇÃO FINAL
-         ==================================== -->
+    <!-- CONTRATAÇÃO FINAL -->
 
-    <section class="panel contact"
+    <section class="contact" id="contratar"
              aria-labelledby="contactTitle">
 
+      <p class="eyebrow">Dê identidade à sua ideia</p>
+
       <h2 id="contactTitle">
-        Vamos criar sua identidade?
+        Vamos criar o logotipo da sua marca?
       </h2>
 
       <p>
-        Dê à sua marca uma identidade
-        profissional e personalizada.
+        Entre em contato conosco.
+        Vamos conhecer sua empresa e desenvolver
+        uma proposta visual alinhada à sua identidade.
       </p>
 
-      <div class="price">
-        R$ 50,00
-      </div>
+      <div class="price">R$ 50,00</div>
 
-      <p class="payment">
-        Pagamento único
-      </p>
+      <p>Pagamento único · SVG + PNG · Entrega digital</p>
 
       <a class="btn"
          href="https://wa.me/message/FHWOVDSQ3AKCO1"
-         target="_blank"
-         rel="noopener noreferrer">
+         target="_blank" rel="noopener noreferrer">
 
-        <img src="/assets/img/whats-icon.svg"
-             alt=""
-             width="23"
-             height="23">
-
+        <img src="/assets/img/whats-icon.svg" alt="">
         Contratar pelo WhatsApp ↗
 
       </a>
 
     </section>
 
+    <div class="back-design">
+      <a href="/design.html">
+        ← Conheça nossos outros serviços de Design
+      </a>
+    </div>
+
   </main>
 
-  <!-- ======================================
-       RODAPÉ
-       ====================================== -->
+  <!-- RODAPÉ -->
 
-  <footer>
+  <footer class="footer">
 
     <div class="container">
 
-      <div class="footer-brand">
-        HYPERBOREA
-      </div>
+      <strong>HYPERBOREA</strong>
 
-      <p class="footer-slogan">
+      <p class="slogan">
         Um norte para a identidade visual da sua marca.
       </p>
 
@@ -999,41 +1452,52 @@
         HYPERBOREA · Agência Criativa
       </p>
 
-      <a class="back-link"
-         href="/design.html">
-
-        Conheça nosso departamento de Design
-
-      </a>
-
     </div>
 
   </footer>
 
-  <!-- ======================================
-       WHATSAPP FLUTUANTE
-       ====================================== -->
+  <!-- WHATSAPP FLUTUANTE -->
 
   <a class="whatsapp"
      href="https://wa.me/message/FHWOVDSQ3AKCO1"
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="Conversar com a HYPERBOREA pelo WhatsApp">
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Conversar pelo WhatsApp">
 
     <img src="/assets/img/whats-icon.svg"
-         alt=""
-         width="34"
-         height="34">
+         alt="" width="48" height="48">
 
   </a>
 
-  <!-- ANO AUTOMÁTICO -->
+  <!-- JAVASCRIPT -->
 
   <script>
+    (() => {
+      "use strict";
 
-    document.getElementById("ano").textContent =
-      new Date().getFullYear();
+      document.getElementById("ano").textContent =
+        new Date().getFullYear();
 
+      const menu = document.querySelector(".mobile-menu");
+
+      menu.querySelectorAll("nav a").forEach(link => {
+        link.addEventListener("click",() => {
+          menu.open = false;
+        });
+      });
+
+      document.addEventListener("click",event => {
+        if(menu.open && !menu.contains(event.target)) {
+          menu.open = false;
+        }
+      });
+
+      document.addEventListener("keydown",event => {
+        if(event.key === "Escape") {
+          menu.open = false;
+        }
+      });
+
+    })();
   </script>
 
 </body>
