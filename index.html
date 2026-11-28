@@ -13,21 +13,21 @@
 
   <style>
 
-    /* =========================================
-       HYPERBOREA — IDENTIDADE CROMÁTICA
-       ========================================= */
+    /* ========================================
+       HYPERBOREA — PALETA DE CORES
+       ======================================== */
 
     :root {
       --institucional: #000000;
+      --marmore-grego: #F5EFE4;
       --vinho: #810123;
       --azul-boreal: #002161;
       --verde: #005B33;
-
       --branco-polar: #FEF9EF;
       --marfim: #FEF7EE;
-
       --dourado-solar: #F7AE08;
       --dourado-radar: #C68301;
+      --dourado-contraste: #805400;
 
       --texto: var(--branco-polar);
       --suave: rgba(254,249,239,.78);
@@ -48,9 +48,9 @@
       margin: 0;
       min-width: 320px;
       overflow-x: clip;
-      color: var(--texto);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--institucional);
+      color: #000000;
+      font-family: system-ui,-apple-system,"Segoe UI",sans-serif;
+      background: var(--marmore-grego);
     }
 
     img {
@@ -79,13 +79,13 @@
     }
 
     h1, h2, h3 {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: Georgia,"Times New Roman",serif;
       font-weight: 500;
       color: var(--marfim);
     }
 
     .container {
-      width: min(1160px, calc(100% - 40px));
+      width: min(1160px,calc(100% - 40px));
       margin-inline: auto;
     }
 
@@ -105,9 +105,9 @@
       color: var(--suave);
     }
 
-    /* =========================================
-       FUNDO INSTITUCIONAL PRETO
-       ========================================= */
+    /* ========================================
+       FUNDO INSTITUCIONAL — MÁRMORE GREGO
+       ======================================== */
 
     .page-shell {
       position: relative;
@@ -120,7 +120,7 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: var(--institucional);
+      background: var(--marmore-grego);
     }
 
     .page-shell::after,
@@ -128,9 +128,9 @@
       display: none;
     }
 
-    /* =========================================
+    /* ========================================
        CABEÇALHO
-       ========================================= */
+       ======================================== */
 
     .site-header {
       position: sticky;
@@ -138,7 +138,7 @@
       z-index: 20;
       min-height: 75px;
       border-bottom: 1px solid var(--linha-solar);
-      background: rgba(0,0,0,.94);
+      background: #000000;
       backdrop-filter: blur(12px);
     }
 
@@ -172,22 +172,15 @@
       object-fit: contain;
     }
 
-    .brand-mark b {
-      font: 500 2.7rem Georgia, serif;
-      color: var(--marfim);
-      position: absolute;
-      z-index: -1;
-    }
-
     .brand-text {
-      font: 600 clamp(.99rem,2vw,1.45rem)/1.1 Georgia, serif;
+      font: 600 clamp(.99rem,2vw,1.45rem)/1.1 Georgia,serif;
       letter-spacing: .16em;
       white-space: nowrap;
     }
 
     .brand-text small {
       display: block;
-      font: 600 .55rem/1.5 system-ui, sans-serif;
+      font: 600 .55rem/1.5 system-ui,sans-serif;
       letter-spacing: .35em;
       color: var(--dourado-solar);
       margin-top: 5px;
@@ -251,6 +244,10 @@
       gap: 8px;
     }
 
+    .mobile-menu:not([open]) nav {
+      display: none;
+    }
+
     .mobile-menu nav a {
       display: block;
       padding: 12px 14px;
@@ -259,7 +256,7 @@
       text-align: center;
       border-radius: 0;
       color: var(--branco-polar);
-      transition: border-color .2s, background .2s;
+      transition: border-color .2s,background .2s;
     }
 
     .mobile-menu nav a:hover,
@@ -268,28 +265,29 @@
       background: #FEF9EF12;
     }
 
-    /* =========================================
+    /* ========================================
        VÍDEO INSTITUCIONAL
-       ========================================= */
+       ======================================== */
 
     .welcome-media {
       padding: clamp(25px,5vw,55px) 0 clamp(25px,4vw,48px);
-      border-bottom: 1px solid var(--linha);
+      border-bottom: 1px solid #C6830155;
       text-align: center;
     }
 
     .welcome-media .eyebrow {
       margin-bottom: 10px;
+      color: var(--dourado-contraste);
     }
 
     .welcome-media h2 {
       font-size: clamp(1.55rem,3.1vw,2.55rem);
       margin-bottom: 10px;
-      color: var(--marfim);
+      color: #000000;
     }
 
     .welcome-media .video-intro {
-      color: var(--suave);
+      color: #000000CC;
       font-size: .92rem;
       line-height: 1.6;
       margin: 0 auto 19px;
@@ -363,7 +361,7 @@
       box-shadow:
         0 7px 28px #000a,
         0 0 25px #F7AE0855;
-      transition: transform .24s, box-shadow .24s;
+      transition: transform .24s,box-shadow .24s;
     }
 
     .video-play-icon svg {
@@ -394,7 +392,7 @@
     }
 
     .video-after a {
-      color: var(--marfim);
+      color: #000000;
       font-size: .8rem;
       border-bottom: 1px solid var(--dourado-radar);
       padding-bottom: 2px;
@@ -402,13 +400,13 @@
 
     .video-message {
       min-height: 1.2em;
-      color: var(--suave);
+      color: #000000CC;
       font-size: .8rem;
     }
 
-    /* =========================================
+    /* ========================================
        APRESENTAÇÃO INSTITUCIONAL
-       ========================================= */
+       ======================================== */
 
     .hero {
       min-height: min(760px,83svh);
@@ -427,23 +425,28 @@
       max-width: 765px;
     }
 
+    .hero .eyebrow {
+      color: var(--dourado-contraste);
+    }
+
     .hero h1 {
       font-size: clamp(3.3rem,7.8vw,7.7rem);
       line-height: .99;
       letter-spacing: -.035em;
       margin: 23px 0;
+      color: #000000;
     }
 
     .hero h1 em {
       font-style: normal;
-      color: var(--dourado-solar);
+      color: var(--dourado-contraste);
     }
 
     .hero .lead {
       max-width: 590px;
       font-size: clamp(.97rem,1.3vw,1.13rem);
       line-height: 1.8;
-      color: var(--suave);
+      color: #000000CC;
     }
 
     .hero-actions {
@@ -466,20 +469,21 @@
 
     .main-button {
       padding: 14px 21px;
-      border: 1px solid var(--marfim);
-      background: var(--marfim);
-      color: var(--institucional);
-      transition: background .2s, transform .2s;
+      border: 1px solid #000000;
+      background: #000000;
+      color: var(--marmore-grego);
+      transition: background .2s,transform .2s;
     }
 
     .main-button:hover {
       background: var(--dourado-solar);
       border-color: var(--dourado-solar);
+      color: #000000;
       transform: translateY(-2px);
     }
 
     .text-button {
-      color: var(--marfim);
+      color: #000000;
       border-bottom: 1px solid var(--dourado-radar);
       padding-bottom: 7px;
     }
@@ -493,7 +497,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      color: var(--suave);
+      color: #000000CC;
       font-size: .69rem;
       letter-spacing: .18em;
       text-transform: uppercase;
@@ -502,17 +506,17 @@
     .hero-down .arr {
       font-size: 1.4rem;
       line-height: 1;
-      color: var(--dourado-solar);
+      color: var(--dourado-contraste);
     }
 
-    /* =========================================
-       SERVIÇOS
-       ========================================= */
+    /* ========================================
+       NOSSOS SERVIÇOS
+       ======================================== */
 
     .services-heading {
       text-align: center;
       padding: 65px 0 7px;
-      border-top: 1px solid var(--linha);
+      border-top: 1px solid #C6830155;
     }
 
     .services-heading h2,
@@ -522,13 +526,23 @@
       line-height: 1.05;
       letter-spacing: -.02em;
       margin: 13px auto 17px;
+      color: #000000;
+    }
+
+    .services-heading .eyebrow,
+    .services-heading .gold,
+    .projects .eyebrow,
+    .projects h2 .gold,
+    .contact .eyebrow,
+    .contact h2 .gold {
+      color: var(--dourado-contraste);
     }
 
     .services-heading p:last-child {
       margin: 0 auto;
       max-width: 650px;
       line-height: 1.8;
-      color: var(--suave);
+      color: #000000CC;
     }
 
     .services-grid {
@@ -566,6 +580,7 @@
       min-width: 0;
       min-height: 0;
       padding: 0;
+      color: var(--branco-polar);
       background: linear-gradient(
         145deg,
         var(--area),
@@ -641,19 +656,15 @@
       aspect-ratio: 812 / 1024;
       overflow: hidden;
       border: 1px solid var(--dourado-radar);
-
       background: radial-gradient(
         ellipse at 30% 20%,
         var(--area),
         transparent 85%
-      ), #000000;
-
+      ),#000000;
       box-shadow:
         0 22px 42px #0008,
         0 0 25px #F7AE0812;
-
       transform: translateZ(0);
-
       transition:
         transform 1.3s cubic-bezier(.45,0,.15,1),
         box-shadow 1.2s ease-in-out,
@@ -713,13 +724,13 @@
     }
 
     .card-fallback .monogram {
-      font: 400 5rem Georgia, serif;
+      font: 400 5rem Georgia,serif;
       color: var(--marfim);
       opacity: .7;
     }
 
     .card-fallback span:last-child {
-      font: 400 1.25rem/1.25 Georgia, serif;
+      font: 400 1.25rem/1.25 Georgia,serif;
       letter-spacing: .04em;
     }
 
@@ -745,6 +756,7 @@
       letter-spacing: -.025em;
       line-height: 1.09;
       margin: 10px 0 17px;
+      color: var(--marfim);
     }
 
     .service-copy p {
@@ -797,12 +809,10 @@
       font-weight: 700;
       font-size: .89rem;
       background: #00000055;
-
       transition:
         background .24s,
         box-shadow .24s,
         transform .24s;
-
       animation: pulsarServico 5.8s ease-in-out infinite;
       animation-delay: var(--pulse-delay,0s);
     }
@@ -845,9 +855,9 @@
       }
     }
 
-    /* =========================================
+    /* ========================================
        EFEITOS DOS CARTÕES
-       ========================================= */
+       ======================================== */
 
     @media (hover:hover) and (pointer:fine) {
 
@@ -860,7 +870,6 @@
         transform: translateY(-15px) scale(1.22);
         border-color: var(--marfim);
         filter: saturate(1.10) brightness(1.06);
-
         box-shadow:
           0 35px 75px #000d,
           0 0 0 2px #F7AE0877,
@@ -891,7 +900,7 @@
     }
 
     .copy-reveal {
-      transition: opacity .75s ease, transform .75s ease;
+      transition: opacity .75s ease,transform .75s ease;
     }
 
     .motion-enabled .copy-reveal:not(.shown) {
@@ -899,9 +908,9 @@
       transform: translateY(28px);
     }
 
-    /* =========================================
+    /* ========================================
        REALIZAÇÕES — CARROSSEL
-       ========================================= */
+       ======================================== */
 
     .projects {
       padding: 120px 0 110px;
@@ -909,7 +918,7 @@
     }
 
     .projects-lead {
-      color: var(--suave);
+      color: #000000CC;
       max-width: 650px;
       margin: 0 auto 34px;
       line-height: 1.8;
@@ -924,7 +933,7 @@
     }
 
     .project-carousel-head .project-count {
-      color: var(--marfim);
+      color: #000000;
       font-size: .83rem;
       letter-spacing: .08em;
       font-variant-numeric: tabular-nums;
@@ -945,11 +954,12 @@
       font-size: 1.4rem;
       display: grid;
       place-items: center;
-      transition: background .18s, border-color .18s;
+      transition: background .18s,border-color .18s;
     }
 
     .project-controls button:hover:not(:disabled) {
-      background: #FEF9EF12;
+      background: var(--dourado-solar);
+      color: #000000;
       border-color: var(--dourado-solar);
     }
 
@@ -966,7 +976,9 @@
       scroll-padding: 1px;
       overscroll-behavior-inline: contain;
       scrollbar-width: thin;
-      scrollbar-color: var(--dourado-radar) #000;
+      scrollbar-color:
+        var(--dourado-radar)
+        var(--marmore-grego);
       padding: 5px 2px 20px;
       margin: 0 -2px 0;
       touch-action: pan-x pan-y;
@@ -985,9 +997,9 @@
       flex-direction: column;
       gap: 13px;
       padding: 15px;
-      background: #FEF9EF06;
-      border: 1px solid var(--linha);
-      transition: transform .25s, border-color .25s;
+      background: #000000;
+      border: 1px solid var(--dourado-radar);
+      transition: transform .25s,border-color .25s;
     }
 
     .project-link:hover {
@@ -1006,7 +1018,7 @@
     }
 
     .project-art b {
-      font: normal 2.5rem Georgia, serif;
+      font: normal 2.5rem Georgia,serif;
       color: var(--marfim);
     }
 
@@ -1020,7 +1032,7 @@
     }
 
     .project-link strong {
-      font: 400 1.27rem Georgia, serif;
+      font: 400 1.27rem Georgia,serif;
       color: var(--marfim);
     }
 
@@ -1029,26 +1041,26 @@
       color: var(--suave);
     }
 
-    /* =========================================
+    /* ========================================
        CONTATO
-       ========================================= */
+       ======================================== */
 
     .contact {
-      border-top: 1px solid var(--linha);
+      border-top: 1px solid #C6830155;
       text-align: center;
       padding: 90px 0 100px;
-      background: var(--institucional);
+      background: var(--marmore-grego);
     }
 
     .contact p {
-      color: var(--suave);
+      color: #000000CC;
       max-width: 560px;
       margin: 0 auto 28px;
       line-height: 1.8;
     }
 
     .contact .eyebrow {
-      color: var(--dourado-solar);
+      color: var(--dourado-contraste);
     }
 
     .contact-actions {
@@ -1061,22 +1073,24 @@
     .contact-actions a {
       padding: 13px 20px;
       border: 1px solid var(--dourado-radar);
-      color: var(--marfim);
+      color: #000000;
       font-weight: 650;
       min-width: 145px;
+      transition: background .2s,color .2s;
     }
 
     .contact-actions a:hover {
-      background: #FEF9EF12;
+      background: #000000;
+      color: var(--marfim);
       border-color: var(--dourado-solar);
     }
 
-    /* =========================================
+    /* ========================================
        RODAPÉ
-       ========================================= */
+       ======================================== */
 
     .footer {
-      border-top: 1px solid var(--linha);
+      border-top: 1px solid var(--linha-solar);
       padding: 26px 0 35px;
       text-align: center;
       color: var(--suave);
@@ -1085,9 +1099,9 @@
       background: var(--institucional);
     }
 
-    /* =========================================
+    /* ========================================
        WHATSAPP FLUTUANTE
-       ========================================= */
+       ======================================== */
 
     .whatsapp-float {
       position: fixed;
@@ -1100,11 +1114,9 @@
       border: 2px solid var(--dourado-radar);
       border-radius: 50%;
       background: var(--institucional);
-
       box-shadow:
         0 7px 24px #0008,
         0 0 0 3px #F7AE0817;
-
       transition: transform .2s;
     }
 
@@ -1129,9 +1141,9 @@
       z-index: -1;
     }
 
-    /* =========================================
+    /* ========================================
        RESPONSIVIDADE — TABLET E MOBILE
-       ========================================= */
+       ======================================== */
 
     @media (max-width:850px) {
 
@@ -1153,8 +1165,10 @@
       }
 
       .services-grid {
-        display: block;
-        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        width: calc(100% - 34px);
+        gap: 20px;
         margin: 42px auto 25px;
       }
 
@@ -1165,16 +1179,13 @@
 
       .service-panel {
         padding: 66px 0 84px;
-
         background: linear-gradient(
           180deg,
-          #000000,
-          var(--area) 45%,
+          var(--area),
           #000000
         );
-
         border: 0;
-        border-bottom: 1px solid var(--linha);
+        border-bottom: 1px solid var(--dourado-radar);
         box-shadow: none;
       }
 
@@ -1219,6 +1230,10 @@
         flex-basis: calc((100% - 19px) / 2);
       }
     }
+
+    /* ========================================
+       CELULARES
+       ======================================== */
 
     @media (max-width:570px) {
 
@@ -1289,21 +1304,19 @@
       }
     }
 
-    /* =========================================
+    /* ========================================
        DESKTOP
-       ========================================= */
+       ======================================== */
 
     @media (min-width:851px) {
 
       main {
         display: grid;
-
         grid-template-columns:
           minmax(20px,1fr)
           minmax(0,min(44vw,560px))
           minmax(0,min(37vw,480px))
           minmax(20px,1fr);
-
         column-gap: clamp(16px,2.5vw,40px);
         align-items: center;
       }
@@ -1408,9 +1421,9 @@
       }
     }
 
-    /* =========================================
+    /* ========================================
        ACESSIBILIDADE
-       ========================================= */
+       ======================================== */
 
     @media (prefers-reduced-motion:reduce) {
 
@@ -1448,7 +1461,6 @@
     }
 
   </style>
-
 </head>
 
 <body>
@@ -1471,10 +1483,10 @@
 
         <span class="brand-mark">
 
-  <img src="/assets/img/monograma-h.svg"
-       alt=""
-       width="43"
-       height="48">
+          <img src="/assets/img/monograma-h.svg"
+               alt=""
+               width="43"
+               height="48">
 
         </span>
 
@@ -1488,20 +1500,25 @@
 
       </a>
 
-      <nav class="nav-links" aria-label="Navegação principal">
+      <nav class="nav-links"
+           aria-label="Navegação principal">
 
         <a href="#inicio">Início</a>
         <a href="#servicos">Serviços</a>
         <a href="#realizacoes">Realizações</a>
         <a href="/sobre.html">Sobre</a>
 
-        <a class="nav-cta" href="#contato">Contato</a>
+        <a class="nav-cta" href="#contato">
+          Contato
+        </a>
 
       </nav>
 
       <details class="mobile-menu">
 
-        <summary aria-label="Abrir menu">☰ Menu</summary>
+        <summary aria-label="Abrir menu">
+          ☰ Menu
+        </summary>
 
         <nav aria-label="Navegação móvel">
 
@@ -1530,7 +1547,9 @@
 
       <div class="container">
 
-        <p class="eyebrow">Apresentação institucional</p>
+        <p class="eyebrow">
+          Apresentação institucional
+        </p>
 
         <h2 id="tituloBoasVindas">
           Conheça a HYPERBOREA
@@ -1541,7 +1560,8 @@
           Aperte o play para assistir.
         </p>
 
-        <div class="video-shell" id="welcomeVideoShell">
+        <div class="video-shell"
+             id="welcomeVideoShell">
 
           <img
             class="video-poster"
@@ -1556,9 +1576,11 @@
             id="playWelcome"
             aria-label="Reproduzir apresentação institucional da HYPERBOREA no YouTube">
 
-            <span class="video-play-icon" aria-hidden="true">
+            <span class="video-play-icon"
+                  aria-hidden="true">
 
-              <svg viewBox="0 0 24 24" focusable="false">
+              <svg viewBox="0 0 24 24"
+                   focusable="false">
 
                 <path d="M8 4.5 20 12 8 19.5Z"/>
 
@@ -1596,10 +1618,11 @@
     </section>
 
     <!-- =====================================
-         APRESENTAÇÃO
+         APRESENTAÇÃO INSTITUCIONAL
          ===================================== -->
 
-    <section class="hero" aria-labelledby="tituloPrincipal">
+    <section class="hero"
+             aria-labelledby="tituloPrincipal">
 
       <div class="container">
 
@@ -1628,7 +1651,8 @@
 
           <div class="hero-actions">
 
-            <a class="main-button" href="#servicos">
+            <a class="main-button"
+               href="#servicos">
 
               Conheça nossos serviços
 
@@ -1636,7 +1660,8 @@
 
             </a>
 
-            <a class="text-button" href="#realizacoes">
+            <a class="text-button"
+               href="#realizacoes">
 
               Nossas realizações
 
@@ -1654,7 +1679,8 @@
 
         <span>Role para explorar</span>
 
-        <span class="arr" aria-hidden="true">↓</span>
+        <span class="arr"
+              aria-hidden="true">↓</span>
 
       </a>
 
@@ -1664,11 +1690,14 @@
          NOSSOS SERVIÇOS
          ===================================== -->
 
-    <section id="servicos" aria-labelledby="tituloServicos">
+    <section id="servicos"
+             aria-labelledby="tituloServicos">
 
       <div class="container services-heading">
 
-        <p class="eyebrow">O universo HYPERBOREA</p>
+        <p class="eyebrow">
+          O universo HYPERBOREA
+        </p>
 
         <h2 id="tituloServicos">
 
@@ -1710,10 +1739,10 @@
 
                     <div class="card-frame">
 
-                      <div class="card-fallback" aria-hidden="true">
+                      <div class="card-fallback"
+                           aria-hidden="true">
 
                         <span class="monogram">H</span>
-
                         <span>Vídeos Comerciais</span>
 
                       </div>
@@ -1742,7 +1771,8 @@
 
                 <h3 id="servicoVideos">
 
-                  Vídeos <span class="gold">Comerciais</span>
+                  Vídeos
+                  <span class="gold">Comerciais</span>
 
                 </h3>
 
@@ -1750,7 +1780,8 @@
 
                   Conceitos audiovisuais com roteiro,
                   produção visual e edição para apresentar
-                  ideias, produtos e serviços de forma marcante.
+                  ideias, produtos e serviços
+                  de forma marcante.
 
                 </p>
 
@@ -1764,11 +1795,13 @@
 
                 </div>
 
-                <a class="service-link" href="/videos.html">
+                <a class="service-link"
+                   href="/videos.html">
 
                   Conhecer o serviço
 
-                  <span class="arrow" aria-hidden="true">↗</span>
+                  <span class="arrow"
+                        aria-hidden="true">↗</span>
 
                 </a>
 
@@ -1781,7 +1814,7 @@
         </section>
 
         <!-- =================================
-             DESIGN — VINHO
+             DESIGN E IDENTIDADE VISUAL — VINHO
              ================================= -->
 
         <section class="service-panel"
@@ -1805,10 +1838,10 @@
 
                     <div class="card-frame">
 
-                      <div class="card-fallback" aria-hidden="true">
+                      <div class="card-fallback"
+                           aria-hidden="true">
 
                         <span class="monogram">H</span>
-
                         <span>Design e Identidade Visual</span>
 
                       </div>
@@ -1837,16 +1870,17 @@
 
                 <h3 id="servicoDesign">
 
-                  Design e <span class="gold">Identidade Visual</span>
+                  Design e
+                  <span class="gold">Identidade Visual</span>
 
                 </h3>
 
                 <p>
 
-                  Logotipos, cores, tipografia e materiais
-                  gráficos para dar um norte à identidade
-                  visual do seu negócio, com arquivos
-                  vetoriais quando adequados.
+                  Logotipos, cores, tipografia
+                  e materiais gráficos para dar um norte
+                  à identidade visual do seu negócio,
+                  com arquivos vetoriais quando adequados.
 
                 </p>
 
@@ -1860,11 +1894,13 @@
 
                 </div>
 
-                <a class="service-link" href="/design.html">
+                <a class="service-link"
+                   href="/design.html">
 
                   Conhecer o serviço
 
-                  <span class="arrow" aria-hidden="true">↗</span>
+                  <span class="arrow"
+                        aria-hidden="true">↗</span>
 
                 </a>
 
@@ -1877,7 +1913,7 @@
         </section>
 
         <!-- =================================
-             SITES — AZUL BOREAL
+             SITES E WEB DESIGN — AZUL BOREAL
              ================================= -->
 
         <section class="service-panel"
@@ -1901,10 +1937,10 @@
 
                     <div class="card-frame">
 
-                      <div class="card-fallback" aria-hidden="true">
+                      <div class="card-fallback"
+                           aria-hidden="true">
 
                         <span class="monogram">H</span>
-
                         <span>Sites e Web Design</span>
 
                       </div>
@@ -1933,7 +1969,8 @@
 
                 <h3 id="servicoSites">
 
-                  Sites e <span class="gold">Web Design</span>
+                  Sites e
+                  <span class="gold">Web Design</span>
 
                 </h3>
 
@@ -1956,11 +1993,13 @@
 
                 </div>
 
-                <a class="service-link" href="/sites.html">
+                <a class="service-link"
+                   href="/sites.html">
 
                   Conhecer o serviço
 
-                  <span class="arrow" aria-hidden="true">↗</span>
+                  <span class="arrow"
+                        aria-hidden="true">↗</span>
 
                 </a>
 
@@ -1990,7 +2029,8 @@
 
         <h2 id="tituloRealizacoes">
 
-          Nossas <span class="gold">realizações</span>
+          Nossas
+          <span class="gold">realizações</span>
 
         </h2>
 
@@ -2068,7 +2108,8 @@
             <strong>Edifício Marajoara</strong>
 
             <small>
-              Comunicação institucional e informações do condomínio ↗
+              Comunicação institucional
+              e informações do condomínio ↗
             </small>
 
           </a>
@@ -2217,7 +2258,8 @@
    rel="noopener noreferrer"
    aria-label="Conversar com a HYPERBOREA pelo WhatsApp">
 
-  <span class="wa-fallback" aria-hidden="true">WA</span>
+  <span class="wa-fallback"
+        aria-hidden="true">WA</span>
 
   <img src="/assets/img/whats-icon.svg"
        alt=""
@@ -2233,36 +2275,37 @@
 
   (() => {
 
-    'use strict';
+    "use strict";
 
     /* ANO AUTOMÁTICO */
 
-    document.getElementById('anoAtual').textContent =
+    document.getElementById("anoAtual").textContent =
       new Date().getFullYear();
 
     /* FALLBACK DAS IMAGENS */
 
-    document.querySelectorAll('.card-frame img, .project-art img')
-      .forEach(image => {
+    document.querySelectorAll(
+      ".card-frame img, .project-art img"
+    ).forEach(image => {
 
-        image.addEventListener('error', () => {
-          image.hidden = true;
-        });
-
-        if (image.complete && !image.naturalWidth) {
-          image.hidden = true;
-        }
-
+      image.addEventListener("error",() => {
+        image.hidden = true;
       });
+
+      if(image.complete && !image.naturalWidth) {
+        image.hidden = true;
+      }
+
+    });
 
     /* MENU MOBILE */
 
-    document.querySelectorAll('.mobile-menu a')
+    document.querySelectorAll(".mobile-menu a")
       .forEach(link => {
 
-        link.addEventListener('click', () => {
+        link.addEventListener("click",() => {
 
-          link.closest('details').open = false;
+          link.closest("details").open = false;
 
         });
 
@@ -2273,38 +2316,38 @@
        ===================================== */
 
     const playWelcome =
-      document.getElementById('playWelcome');
+      document.getElementById("playWelcome");
 
     const welcomeShell =
-      document.getElementById('welcomeVideoShell');
+      document.getElementById("welcomeVideoShell");
 
     const videoMessage =
-      document.getElementById('welcomeVideoMessage');
+      document.getElementById("welcomeVideoMessage");
 
-    playWelcome.addEventListener('click', () => {
+    playWelcome.addEventListener("click",() => {
 
-      const player = document.createElement('iframe');
+      const player = document.createElement("iframe");
 
       player.title =
-        'HYPERBOREA — Apresentação Institucional';
+        "HYPERBOREA — Apresentação Institucional";
 
       player.src =
-        'https://www.youtube.com/embed/8wZMFiziql4?autoplay=1&playsinline=1&rel=0';
+        "https://www.youtube.com/embed/8wZMFiziql4?autoplay=1&playsinline=1&rel=0";
 
       player.allow =
-        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
 
       player.allowFullscreen = true;
 
       player.referrerPolicy =
-        'strict-origin-when-cross-origin';
+        "strict-origin-when-cross-origin";
 
       welcomeShell.replaceChildren(player);
 
-      welcomeShell.classList.add('is-started');
+      welcomeShell.classList.add("is-started");
 
       videoMessage.textContent =
-        'Player do YouTube aberto. Se necessário, toque no play.';
+        "Player do YouTube aberto. Se necessário, toque no play.";
 
     });
 
@@ -2313,26 +2356,27 @@
        ===================================== */
 
     const projectTrack =
-      document.getElementById('projectsTrack');
+      document.getElementById("projectsTrack");
 
     const projectSlides = [
-      ...projectTrack.querySelectorAll('.project-link')
+      ...projectTrack.querySelectorAll(".project-link")
     ];
 
     const prevProject =
-      document.getElementById('projectsPrev');
+      document.getElementById("projectsPrev");
 
     const nextProject =
-      document.getElementById('projectsNext');
+      document.getElementById("projectsNext");
 
     const projectCount =
-      document.getElementById('projectCount');
+      document.getElementById("projectCount");
 
     function updateProjects() {
 
       const end = Math.max(
         0,
-        projectTrack.scrollWidth - projectTrack.clientWidth
+        projectTrack.scrollWidth -
+        projectTrack.clientWidth
       );
 
       const left = projectTrack.scrollLeft;
@@ -2341,7 +2385,9 @@
         projectSlides[0]?.getBoundingClientRect().width || 1;
 
       const gap =
-        parseFloat(getComputedStyle(projectTrack).gap) || 0;
+        parseFloat(
+          getComputedStyle(projectTrack).gap
+        ) || 0;
 
       const idx = Math.min(
         projectSlides.length - 1,
@@ -2354,7 +2400,8 @@
       const visible = Math.max(
         1,
         Math.floor(
-          (projectTrack.clientWidth + gap + 1) / (cardW + gap)
+          (projectTrack.clientWidth + gap + 1) /
+          (cardW + gap)
         )
       );
 
@@ -2376,19 +2423,24 @@
 
     function advanceProject(direction) {
 
-      if (!projectSlides.length) return;
+      if(!projectSlides.length) return;
 
       const gap =
-        parseFloat(getComputedStyle(projectTrack).gap) || 0;
+        parseFloat(
+          getComputedStyle(projectTrack).gap
+        ) || 0;
 
       const step =
-        projectSlides[0].getBoundingClientRect().width + gap;
+        projectSlides[0].getBoundingClientRect().width +
+        gap;
 
       const target = Math.max(
         0,
         Math.min(
-          projectTrack.scrollWidth - projectTrack.clientWidth,
-          projectTrack.scrollLeft + direction * step
+          projectTrack.scrollWidth -
+          projectTrack.clientWidth,
+          projectTrack.scrollLeft +
+          direction * step
         )
       );
 
@@ -2397,39 +2449,39 @@
         left: target,
 
         behavior: window.matchMedia(
-          '(prefers-reduced-motion: reduce)'
-        ).matches ? 'auto' : 'smooth'
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth"
 
       });
 
     }
 
-    prevProject.addEventListener('click', () => {
+    prevProject.addEventListener("click",() => {
       advanceProject(-1);
     });
 
-    nextProject.addEventListener('click', () => {
+    nextProject.addEventListener("click",() => {
       advanceProject(1);
     });
 
     projectTrack.addEventListener(
-      'scroll',
+      "scroll",
       updateProjects,
-      { passive: true }
+      {passive:true}
     );
 
-    projectTrack.addEventListener('keydown', event => {
+    projectTrack.addEventListener("keydown",event => {
 
-      if (event.target !== projectTrack) return;
+      if(event.target !== projectTrack) return;
 
-      if (event.key === 'ArrowRight') {
+      if(event.key === "ArrowRight") {
 
         event.preventDefault();
         advanceProject(1);
 
       }
 
-      if (event.key === 'ArrowLeft') {
+      if(event.key === "ArrowLeft") {
 
         event.preventDefault();
         advanceProject(-1);
@@ -2439,9 +2491,9 @@
     });
 
     window.addEventListener(
-      'resize',
+      "resize",
       updateProjects,
-      { passive: true }
+      {passive:true}
     );
 
     updateProjects();
@@ -2451,25 +2503,27 @@
        ===================================== */
 
     const reduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
+      "(prefers-reduced-motion: reduce)"
     );
 
-    if (
+    if(
       reduced.matches ||
-      !('requestAnimationFrame' in window)
+      !("requestAnimationFrame" in window)
     ) return;
 
     const cards = [
-      ...document.querySelectorAll('[data-scroll-card]')
+      ...document.querySelectorAll("[data-scroll-card]")
     ];
 
     const copies = [
-      ...document.querySelectorAll('.copy-reveal')
+      ...document.querySelectorAll(".copy-reveal")
     ];
 
-    if (!cards.length) return;
+    if(!cards.length) return;
 
-    document.documentElement.classList.add('motion-enabled');
+    document.documentElement.classList.add(
+      "motion-enabled"
+    );
 
     const clamp = (value,min,max) =>
       Math.max(min,Math.min(max,value));
@@ -2512,7 +2566,8 @@
       const targets = cards.map(card => {
 
         const top =
-          card.parentElement.getBoundingClientRect().top;
+          card.parentElement
+            .getBoundingClientRect().top;
 
         const p = clamp(
           (h * .96 - top) / travel,
@@ -2530,9 +2585,9 @@
 
         let state = states.get(card);
 
-        if (!state) {
+        if(!state) {
 
-          state = { progress: target };
+          state = {progress:target};
 
           states.set(card,state);
 
@@ -2541,7 +2596,7 @@
         state.progress +=
           (target - state.progress) * alpha;
 
-        if (Math.abs(target - state.progress) > .001) {
+        if(Math.abs(target - state.progress) > .001) {
 
           moving = true;
 
@@ -2554,7 +2609,9 @@
         const p = state.progress;
 
         const side =
-          card.dataset.direction === 'right' ? 1 : -1;
+          card.dataset.direction === "right"
+            ? 1
+            : -1;
 
         const x =
           side * distance * (1 - p);
@@ -2580,21 +2637,24 @@
 
       copies.forEach(copy => {
 
-        if (copy.getBoundingClientRect().top < h * .85) {
+        if(
+          copy.getBoundingClientRect().top <
+          h * .85
+        ) {
 
-          copy.classList.add('shown');
+          copy.classList.add("shown");
 
         }
 
       });
 
-      if (moving) schedule();
+      if(moving) schedule();
 
     }
 
     function schedule() {
 
-      if (!queued) {
+      if(!queued) {
 
         queued = true;
 
@@ -2605,24 +2665,24 @@
     }
 
     window.addEventListener(
-      'scroll',
+      "scroll",
       schedule,
-      { passive: true }
+      {passive:true}
     );
 
     window.addEventListener(
-      'resize',
+      "resize",
       schedule,
-      { passive: true }
+      {passive:true}
     );
 
     window.addEventListener(
-      'pageshow',
+      "pageshow",
       schedule
     );
 
     reduced.addEventListener?.(
-      'change',
+      "change",
       () => window.location.reload()
     );
 
