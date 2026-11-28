@@ -5,34 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <meta name="robots" content="noindex, nofollow">
-
   <meta name="description" content="Design e Identidade Visual HYPERBOREA. Logotipos vetorizados, banners, cartões de visita, posts, carrosséis, panfletos A4 e elementos gráficos. Serviços a partir de R$ 20,00. Impressão sob consulta.">
 
   <title>Design &amp; Identidade Visual | HYPERBOREA</title>
 
-  <link rel="icon"
-        href="/assets/img/monograma-h.svg"
-        type="image/svg+xml">
+  <link rel="icon" href="/assets/img/monograma-h.svg" type="image/svg+xml">
 
   <style>
-
     /* ========================================
-       HYPERBOREA — IDENTIDADE CROMÁTICA
+       HYPERBOREA — PALETA DE CORES
        ======================================== */
 
     :root {
       --vinho:#810123;
+      --vinho-profundo:#3C0F1E;
       --azul-boreal:#002161;
       --verde:#005B33;
       --preto:#000000;
+      --marmore-grego:#F5EFE4;
       --branco-polar:#FEF9EF;
       --marfim:#FEF7EE;
       --dourado-solar:#F7AE08;
       --dourado-radar:#C68301;
-      --texto:var(--branco-polar);
-      --suave:rgba(254,249,239,.80);
-      --linha:rgba(254,249,239,.20);
-      --linha-solar:rgba(247,174,8,.35);
+      --dourado-contraste:#805400;
+      --texto:#000000;
+      --suave:rgba(0,0,0,.78);
+      --linha:rgba(129,1,35,.22);
+      --linha-solar:rgba(198,131,1,.35);
     }
 
     /* CONFIGURAÇÕES GERAIS */
@@ -48,47 +47,28 @@
 
     body {
       margin:0;
-      background:var(--preto);
+      background:var(--marmore-grego);
       color:var(--texto);
       font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
     }
 
-    img {
-      display:block;
-      max-width:100%;
-    }
-
-    a {
-      color:inherit;
-      text-decoration:none;
-    }
-
-    button,summary {
-      cursor:pointer;
-    }
-
-    button {
-      font:inherit;
-    }
-
-    [hidden] {
-      display:none!important;
-    }
-
-    h1,h2,h3,h4,p {
-      margin:0;
-    }
+    img {display:block;max-width:100%}
+    a {color:inherit;text-decoration:none}
+    button,summary {cursor:pointer}
+    button {font:inherit}
+    [hidden] {display:none!important}
+    h1,h2,h3,h4,p {margin:0}
 
     h1,h2,h3,h4 {
       font-family:Georgia,"Times New Roman",serif;
       font-weight:500;
-      color:var(--marfim);
+      color:var(--texto);
     }
 
     a:focus-visible,
     button:focus-visible,
     summary:focus-visible {
-      outline:2px solid var(--dourado-solar);
+      outline:2px solid var(--dourado-contraste);
       outline-offset:4px;
     }
 
@@ -98,11 +78,11 @@
     }
 
     .gold {
-      color:var(--dourado-solar);
+      color:var(--dourado-contraste);
     }
 
     .eyebrow {
-      color:var(--dourado-solar);
+      color:var(--dourado-contraste);
       font-size:.69rem;
       font-weight:750;
       letter-spacing:.20em;
@@ -119,21 +99,53 @@
       color:var(--preto);
     }
 
-    .skip:focus {
-      top:10px;
+    .skip:focus {top:10px}
+
+    /* ÁREAS ESCURAS — CONTRASTE */
+
+    .site-header,
+    .hero,
+    .service-card,
+    .print-panel,
+    .department-card,
+    .contact-panel,
+    footer {
+      --texto:var(--branco-polar);
+      --suave:rgba(254,249,239,.80);
+      --linha:rgba(254,249,239,.22);
+      --linha-solar:rgba(247,174,8,.35);
+      color:var(--texto);
+    }
+
+    .site-header .gold,
+    .hero .eyebrow,
+    .service-card .gold,
+    .print-panel .eyebrow,
+    .department-card .eyebrow,
+    .contact-panel .gold {
+      color:var(--dourado-solar);
+    }
+
+    .site-header a:focus-visible,
+    .site-header summary:focus-visible,
+    .service-card a:focus-visible,
+    .print-panel a:focus-visible,
+    .department-card:focus-visible,
+    .contact-panel a:focus-visible {
+      outline-color:var(--dourado-solar);
     }
 
     /* ========================================
-       CABEÇALHO
+       CABEÇALHO — PRETO INSTITUCIONAL
        ======================================== */
 
     .site-header {
       position:sticky;
       top:0;
       z-index:30;
-      background:rgba(0,0,0,.95);
-      backdrop-filter:blur(12px);
+      background:var(--preto);
       border-bottom:1px solid var(--linha-solar);
+      backdrop-filter:blur(12px);
     }
 
     .nav-row {
@@ -216,9 +228,15 @@
       display:grid;
       gap:8px;
       padding:12px;
+      max-height:75vh;
+      overflow-y:auto;
       background:var(--preto);
       border:1px solid var(--dourado-radar);
       box-shadow:0 18px 40px #000A;
+    }
+
+    .mobile-menu:not([open]) nav {
+      display:none;
     }
 
     .mobile-menu nav a {
@@ -235,7 +253,7 @@
     }
 
     /* ========================================
-       CONTAINERS COMERCIAIS
+       CONTAINERS — MÁRMORE GREGO
        ======================================== */
 
     .page-content {
@@ -248,7 +266,7 @@
     .content-panel {
       min-width:0;
       padding:clamp(20px,4vw,38px);
-      background:var(--preto);
+      background:var(--branco-polar);
       border:1px solid var(--dourado-radar);
     }
 
@@ -269,18 +287,20 @@
     }
 
     .section-number {
-      color:var(--dourado-solar);
+      color:var(--dourado-contraste);
       margin-right:7px;
     }
 
     /* ========================================
-       ABERTURA COMERCIAL
+       ABERTURA COMERCIAL — VINHO
        ======================================== */
 
     .hero {
       padding:clamp(26px,5vw,48px);
       background:linear-gradient(
-        135deg,var(--vinho),#81012370
+        135deg,
+        var(--vinho),
+        var(--vinho-profundo)
       );
       border:1px solid var(--dourado-radar);
     }
@@ -323,11 +343,8 @@
       font-size:.86rem;
       font-weight:700;
       text-align:center;
-      border:1px solid var(--marfim);
-      transition:
-        background .2s,
-        border-color .2s,
-        transform .2s;
+      border:1px solid var(--dourado-radar);
+      transition:background .2s,border-color .2s,transform .2s;
     }
 
     .btn-primary {
@@ -344,12 +361,18 @@
 
     .btn-outline {
       background:transparent;
-      color:var(--marfim);
+      color:var(--texto);
     }
 
     .btn-outline:hover {
-      background:#FEF9EF12;
-      border-color:var(--dourado-solar);
+      background:#81012310;
+      border-color:var(--dourado-contraste);
+    }
+
+    .print-panel .btn-outline:hover {
+      background:var(--branco-polar);
+      color:var(--vinho);
+      border-color:var(--branco-polar);
     }
 
     /* ========================================
@@ -368,12 +391,12 @@
       flex-direction:column;
       padding:23px 19px;
       background:linear-gradient(
-        145deg,var(--vinho),#81012370
+        145deg,
+        var(--vinho),
+        var(--vinho-profundo)
       );
-      border:1px solid var(--linha);
-      transition:
-        transform .25s,
-        border-color .25s;
+      border:1px solid var(--dourado-radar);
+      transition:transform .25s,border-color .25s;
     }
 
     .service-card:hover {
@@ -403,6 +426,7 @@
     }
 
     .service-price {
+      color:var(--branco-polar);
       font-size:clamp(1.6rem,3vw,2.4rem);
       font-weight:750;
       letter-spacing:-.05em;
@@ -421,6 +445,7 @@
       width:100%;
       background:#00000035;
       border-color:var(--dourado-radar);
+      color:var(--branco-polar);
     }
 
     .service-card .btn:hover {
@@ -436,14 +461,16 @@
       gap:13px 25px;
       margin-top:24px;
       padding:18px 12px;
-      background:#81012326;
+      background:#8101230C;
       border:1px solid var(--linha);
       font-size:.82rem;
+      color:var(--vinho);
     }
 
     .pricing-summary span::before {
       content:"✓";
-      color:var(--dourado-solar);
+      color:var(--vinho);
+      font-weight:700;
       margin-right:7px;
     }
 
@@ -460,8 +487,7 @@
 
     .print-panel {
       display:grid;
-      grid-template-columns:minmax(0,1.5fr)
-                            minmax(0,1fr);
+      grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
       align-items:center;
       gap:25px;
       margin-top:25px;
@@ -509,13 +535,12 @@
     .print-price {
       padding:19px 12px;
       background:var(--vinho);
-      border:1px solid var(--linha);
+      border:1px solid var(--dourado-radar);
     }
 
     .print-price strong {
       display:block;
-      font:500 clamp(1.2rem,3vw,1.6rem)
-            Georgia,serif;
+      font:500 clamp(1.2rem,3vw,1.6rem) Georgia,serif;
       color:var(--marfim);
     }
 
@@ -527,7 +552,7 @@
     }
 
     /* ========================================
-       02 — PORTFÓLIO VISUAL
+       02 — PORTFÓLIO DE DESIGN
        ======================================== */
 
     .filters {
@@ -538,19 +563,21 @@
 
     .filter {
       padding:10px 14px;
-      color:var(--marfim);
-      background:var(--preto);
+      color:var(--vinho);
+      background:var(--marmore-grego);
       border:1px solid var(--linha);
       font-size:.79rem;
+      transition:background .2s,border-color .2s;
     }
 
     .filter[aria-pressed="true"] {
       background:var(--vinho);
-      border-color:var(--dourado-solar);
+      border-color:var(--dourado-radar);
+      color:var(--branco-polar);
     }
 
     .filter:hover {
-      border-color:var(--dourado-solar);
+      border-color:var(--dourado-radar);
     }
 
     .portfolio-count {
@@ -569,7 +596,7 @@
       min-width:0;
       display:flex;
       flex-direction:column;
-      background:#81012320;
+      background:var(--marmore-grego);
       border:1px solid var(--linha);
       transition:border-color .2s;
     }
@@ -605,8 +632,9 @@
     }
 
     .work-category {
-      color:var(--dourado-solar);
+      color:var(--dourado-contraste);
       font-size:.62rem;
+      font-weight:650;
       letter-spacing:.08em;
       margin-bottom:8px;
     }
@@ -615,6 +643,7 @@
       font-size:clamp(1.05rem,2vw,1.4rem);
       line-height:1.2;
       margin-bottom:8px;
+      color:var(--vinho);
     }
 
     .work-caption p {
@@ -630,12 +659,7 @@
       margin-top:23px;
     }
 
-    /* ========================================
-       AMOSTRAS GRÁFICAS PROVISÓRIAS
-
-       Substituir futuramente por arquivos
-       SVG e WebP oficiais da HYPERBOREA.
-       ======================================== */
+    /* REALIZAÇÕES E ESTUDOS VISUAIS */
 
     .art-marajoara {
       background:var(--marfim);
@@ -664,6 +688,8 @@
       color:var(--dourado-solar);
     }
 
+    /* FLORA ESTÚDIO */
+
     .art-flora {
       background:#E9E6D8;
       color:#304B40;
@@ -685,6 +711,8 @@
       letter-spacing:.14em;
     }
 
+    /* BANNER DEMONSTRATIVO */
+
     .art-banner {
       background:#2D201A;
     }
@@ -692,9 +720,7 @@
     .banner-demo {
       width:100%;
       padding:18px 12px;
-      background:linear-gradient(
-        110deg,#7B4A2D,#362219
-      );
+      background:linear-gradient(110deg,#7B4A2D,#362219);
       border:1px solid #E5B98255;
       text-align:left;
       color:#FFF2D9;
@@ -707,8 +733,7 @@
 
     .banner-demo strong {
       display:block;
-      font:500 clamp(.85rem,2.5vw,1.8rem)
-           Georgia,serif;
+      font:500 clamp(.85rem,2.5vw,1.8rem) Georgia,serif;
       margin:7px 0;
     }
 
@@ -719,6 +744,8 @@
       color:#362219;
       font-size:.46rem;
     }
+
+    /* POST DEMONSTRATIVO */
 
     .art-post {
       background:#D6DFC9;
@@ -746,9 +773,10 @@
     }
 
     .post-demo strong {
-      font:500 clamp(.72rem,2vw,1.2rem)
-           Georgia,serif;
+      font:500 clamp(.72rem,2vw,1.2rem) Georgia,serif;
     }
+
+    /* CARROSSEL DEMONSTRATIVO */
 
     .art-carousel {
       flex-direction:row;
@@ -764,7 +792,7 @@
       align-items:center;
       min-width:0;
       aspect-ratio:3/5;
-      background:#810123;
+      background:var(--vinho);
       color:var(--marfim);
     }
 
@@ -774,9 +802,10 @@
     }
 
     .carousel-slide strong {
-      font:500 clamp(.7rem,2vw,1.4rem)
-           Georgia,serif;
+      font:500 clamp(.7rem,2vw,1.4rem) Georgia,serif;
     }
+
+    /* IDENTIDADE VISUAL DEMONSTRATIVA */
 
     .art-identity {
       background:#EEE0C7;
@@ -785,8 +814,7 @@
     }
 
     .art-identity strong {
-      font:500 clamp(1rem,3vw,1.8rem)
-           Georgia,serif;
+      font:500 clamp(1rem,3vw,1.8rem) Georgia,serif;
       letter-spacing:.12em;
     }
 
@@ -801,16 +829,17 @@
       border:1px solid #0002;
     }
 
+    /* AMOSTRAS EM PREPARAÇÃO */
+
     .art-placeholder {
-      background:#81012330;
-      color:var(--marfim);
+      background:#8101230D;
+      color:var(--vinho);
       gap:12px;
     }
 
     .placeholder-symbol {
-      font:500 clamp(2.2rem,5vw,4rem)
-           Georgia,serif;
-      color:var(--dourado-solar);
+      font:500 clamp(2.2rem,5vw,4rem) Georgia,serif;
+      color:var(--dourado-contraste);
     }
 
     .placeholder-label {
@@ -833,19 +862,21 @@
       align-items:flex-start;
       gap:13px;
       padding:18px;
-      background:#81012326;
+      background:#8101230C;
       border:1px solid var(--linha);
     }
 
     .included-check {
-      color:var(--dourado-solar);
+      color:var(--vinho);
       font-size:1.25rem;
       font-weight:700;
+      line-height:1.2;
     }
 
     .included-item h3 {
       font-size:1.12rem;
       margin-bottom:6px;
+      color:var(--vinho);
     }
 
     .included-item p {
@@ -866,7 +897,7 @@
 
     .step {
       padding:21px 17px;
-      background:#81012326;
+      background:#8101230C;
       border:1px solid var(--linha);
     }
 
@@ -885,6 +916,7 @@
     .step h3 {
       font-size:1.2rem;
       margin-bottom:10px;
+      color:var(--vinho);
     }
 
     .step p {
@@ -903,7 +935,7 @@
     }
 
     .faq-list details {
-      background:#81012326;
+      background:#8101230C;
       border:1px solid var(--linha);
     }
 
@@ -914,7 +946,7 @@
       gap:16px;
       padding:18px;
       list-style:none;
-      color:var(--marfim);
+      color:var(--vinho);
       font-size:.88rem;
       font-weight:650;
     }
@@ -925,7 +957,7 @@
 
     .faq-list summary::after {
       content:"+";
-      color:var(--dourado-solar);
+      color:var(--dourado-contraste);
       font-size:1.3rem;
       font-weight:400;
       flex:none;
@@ -963,9 +995,7 @@
       min-width:0;
       padding:24px;
       border:1px solid var(--dourado-radar);
-      transition:
-        transform .25s,
-        border-color .25s;
+      transition:transform .25s,border-color .25s;
     }
 
     .department-card:hover {
@@ -992,6 +1022,7 @@
     }
 
     .department-price {
+      color:var(--branco-polar);
       font-size:clamp(1.5rem,3vw,2.2rem);
       font-weight:750;
       margin-top:auto;
@@ -1006,7 +1037,7 @@
     }
 
     /* ========================================
-       CONTRATAÇÃO FINAL
+       CONTRATAÇÃO PELO WHATSAPP
        ======================================== */
 
     .contact-panel {
@@ -1040,7 +1071,9 @@
       object-fit:contain;
     }
 
-    /* RODAPÉ */
+    /* ========================================
+       RODAPÉ — PRETO INSTITUCIONAL
+       ======================================== */
 
     footer {
       border-top:1px solid var(--linha-solar);
@@ -1067,12 +1100,8 @@
     .whatsapp {
       position:fixed;
       z-index:40;
-      right:calc(
-        20px + env(safe-area-inset-right,0px)
-      );
-      bottom:calc(
-        20px + env(safe-area-inset-bottom,0px)
-      );
+      right:calc(20px + env(safe-area-inset-right,0px));
+      bottom:calc(20px + env(safe-area-inset-bottom,0px));
       width:66px;
       height:66px;
       padding:6px;
@@ -1097,15 +1126,12 @@
        RESPONSIVIDADE — TABLET
        ======================================== */
 
+    @media(max-width:1000px) {
+      .nav-links {display:none}
+      .mobile-menu {display:block}
+    }
+
     @media(max-width:850px) {
-
-      .nav-links {
-        display:none;
-      }
-
-      .mobile-menu {
-        display:block;
-      }
 
       .service-grid,
       .portfolio-grid,
@@ -1121,9 +1147,7 @@
 
     @media(max-width:570px) {
 
-      html {
-        scroll-padding-top:80px;
-      }
+      html {scroll-padding-top:80px}
 
       .container {
         width:calc(100% - 28px);
@@ -1134,23 +1158,10 @@
         gap:10px;
       }
 
-      .brand {
-        gap:8px;
-      }
-
-      .brand img {
-        width:35px;
-        height:42px;
-      }
-
-      .brand strong {
-        font-size:1.02rem;
-        letter-spacing:.13em;
-      }
-
-      .brand small {
-        font-size:.48rem;
-      }
+      .brand {gap:8px}
+      .brand img {width:35px;height:42px}
+      .brand strong {font-size:1.02rem;letter-spacing:.13em}
+      .brand small {font-size:.48rem}
 
       .page-content {
         gap:18px;
@@ -1169,9 +1180,7 @@
         font-size:clamp(2rem,8vw,2.6rem);
       }
 
-      .hero-info {
-        gap:6px;
-      }
+      .hero-info {gap:6px}
 
       .hero-info span {
         font-size:.65rem;
@@ -1192,22 +1201,15 @@
         letter-spacing:.05em;
       }
 
-      .service-card h3 {
-        font-size:1.08rem;
-      }
+      .service-card h3 {font-size:1.08rem}
 
       .service-description {
         font-size:.75rem;
         line-height:1.6;
       }
 
-      .service-price {
-        font-size:1.55rem;
-      }
-
-      .service-unit {
-        font-size:.65rem;
-      }
+      .service-price {font-size:1.55rem}
+      .service-unit {font-size:.65rem}
 
       .service-card .btn {
         font-size:.75rem;
@@ -1226,85 +1228,41 @@
         gap:17px;
       }
 
-      .print-icon {
-        width:30px;
-        height:30px;
-      }
+      .print-icon {width:30px;height:30px}
+      .print-copy p {font-size:.79rem}
 
-      .print-copy p {
-        font-size:.79rem;
-      }
-
-      .filters {
-        gap:6px;
-      }
+      .filters {gap:6px}
 
       .filter {
         font-size:.70rem;
         padding:9px 10px;
       }
 
-      .work-art {
-        padding:9px;
-      }
-
-      .work-caption {
-        padding:12px 10px;
-      }
-
-      .work-category {
-        font-size:.53rem;
-      }
-
-      .work-caption h3 {
-        font-size:1.05rem;
-      }
-
-      .work-caption p {
-        font-size:.74rem;
-      }
+      .work-art {padding:9px}
+      .work-caption {padding:12px 10px}
+      .work-category {font-size:.53rem}
+      .work-caption h3 {font-size:1.05rem}
+      .work-caption p {font-size:.74rem}
 
       .art-hyperborea img {
         width:43px;
         height:50px;
       }
 
-      .art-hyperborea strong {
-        font-size:.70rem;
-      }
-
-      .art-hyperborea small {
-        font-size:.40rem;
-      }
-
-      .banner-demo {
-        padding:10px 7px;
-      }
+      .art-hyperborea strong {font-size:.70rem}
+      .art-hyperborea small {font-size:.40rem}
+      .banner-demo {padding:10px 7px}
 
       .included-grid,
       .departments-grid {
         grid-template-columns:1fr;
       }
 
-      .steps {
-        gap:9px;
-      }
-
-      .step {
-        padding:16px 12px;
-      }
-
-      .step h3 {
-        font-size:1.05rem;
-      }
-
-      .step p {
-        font-size:.77rem;
-      }
-
-      .department-card {
-        padding:21px;
-      }
+      .steps {gap:9px}
+      .step {padding:16px 12px}
+      .step h3 {font-size:1.05rem}
+      .step p {font-size:.77rem}
+      .department-card {padding:21px}
 
       .contact-panel {
         padding:27px 16px;
@@ -1335,25 +1293,18 @@
         grid-template-columns:1fr;
       }
 
-      .brand strong {
-        font-size:.88rem;
-      }
-
-      .brand small {
-        font-size:.42rem;
-      }
-
-      .mobile-menu summary {
-        padding:9px;
-      }
+      .brand {gap:7px}
+      .brand strong {font-size:.88rem}
+      .brand small {font-size:.42rem}
+      .mobile-menu summary {padding:9px}
 
     }
 
+    /* ACESSIBILIDADE */
+
     @media(prefers-reduced-motion:reduce) {
 
-      html {
-        scroll-behavior:auto;
-      }
+      html {scroll-behavior:auto}
 
       *,*::before,*::after {
         transition-duration:.01ms!important;
@@ -1376,7 +1327,6 @@
        ====================================== -->
 
   <header class="site-header">
-
     <div class="container nav-row">
 
       <a class="brand" href="/index.html"
@@ -1392,8 +1342,7 @@
 
       </a>
 
-      <nav class="nav-links"
-           aria-label="Menu principal">
+      <nav class="nav-links" aria-label="Menu principal">
 
         <a href="/index.html">Início</a>
         <a href="#servicos">Preços</a>
@@ -1425,12 +1374,13 @@
       </details>
 
     </div>
-
   </header>
 
   <main class="container page-content" id="conteudo">
 
-    <!-- ABERTURA COMERCIAL -->
+    <!-- ======================================
+         ABERTURA COMERCIAL
+         ====================================== -->
 
     <section class="hero" aria-labelledby="heroTitle">
 
@@ -1450,12 +1400,10 @@
       </p>
 
       <div class="hero-info">
-
         <span>SERVIÇOS A PARTIR DE R$ 20</span>
         <span>CRIAÇÃO PROFISSIONAL</span>
         <span>ENTREGA DIGITAL</span>
         <span>DUAS RODADAS DE REVISÃO</span>
-
       </div>
 
     </section>
@@ -1476,8 +1424,8 @@
 
         <p>
           Escolha a peça que deseja desenvolver.
-          Preços definidos por serviço,
-          com criação profissional e entrega digital.
+          Preços definidos por serviço, com criação
+          profissional e entrega digital.
         </p>
 
       </div>
@@ -1500,16 +1448,13 @@
           </p>
 
           <p class="service-price">R$ 50,00</p>
-
           <p class="service-unit">Por logotipo</p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank" rel="noopener noreferrer"
              aria-label="Contratar logotipo por 50 reais">
-
             Contratar ↗
-
           </a>
 
         </article>
@@ -1523,24 +1468,21 @@
           <h3>Banner digital</h3>
 
           <p class="service-description">
-            Banner profissional para apresentar
-            produtos, serviços e campanhas.
+            Banner profissional para apresentar produtos,
+            serviços e campanhas.
             Adaptações para desktop e mobile.
             Inserção inclusa em site contratado
             com a HYPERBOREA.
           </p>
 
           <p class="service-price">R$ 30,00</p>
-
           <p class="service-unit">Por banner</p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank" rel="noopener noreferrer"
              aria-label="Contratar banner por 30 reais">
-
             Contratar ↗
-
           </a>
 
         </article>
@@ -1563,16 +1505,13 @@
           </p>
 
           <p class="service-price">R$ 30,00</p>
-
           <p class="service-unit">Por arte contratada</p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank" rel="noopener noreferrer"
              aria-label="Contratar cartão de visita por 30 reais">
-
             Contratar ↗
-
           </a>
 
         </article>
@@ -1588,25 +1527,19 @@
           <h3>Post individual</h3>
 
           <p class="service-description">
-            Arte profissional para divulgar
-            produtos, serviços, promoções
-            e informações nas redes sociais,
-            no formato combinado.
+            Arte profissional para divulgar produtos,
+            serviços, promoções e informações
+            nas redes sociais, no formato combinado.
           </p>
 
           <p class="service-price">R$ 20,00</p>
-
-          <p class="service-unit">
-            Por publicação visual
-          </p>
+          <p class="service-unit">Por publicação visual</p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank" rel="noopener noreferrer"
              aria-label="Contratar post por 20 reais">
-
             Contratar ↗
-
           </a>
 
         </article>
@@ -1622,25 +1555,19 @@
           <h3>Post carrossel</h3>
 
           <p class="service-description">
-            Sequência de cinco imagens
-            com unidade visual para apresentar
-            informações, produtos, serviços
-            ou campanhas.
+            Sequência de cinco imagens com unidade visual
+            para apresentar informações, produtos,
+            serviços ou campanhas.
           </p>
 
           <p class="service-price">R$ 80,00</p>
-
-          <p class="service-unit">
-            Carrossel com 5 imagens
-          </p>
+          <p class="service-unit">Carrossel com 5 imagens</p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank" rel="noopener noreferrer"
              aria-label="Contratar carrossel por 80 reais">
-
             Contratar ↗
-
           </a>
 
         </article>
@@ -1656,31 +1583,25 @@
           <h3>Panfleto digital A4</h3>
 
           <p class="service-description">
-            Criação profissional de panfletos
-            e folhetos em formato A4,
-            para divulgar produtos, serviços,
-            campanhas e comunicados.
+            Criação profissional de panfletos e folhetos
+            em formato A4, para divulgar produtos,
+            serviços, campanhas e comunicados.
             Impressão sob consulta.
           </p>
 
           <p class="service-price">R$ 50,00</p>
-
-          <p class="service-unit">
-            Por arte digital A4
-          </p>
+          <p class="service-unit">Por arte digital A4</p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank" rel="noopener noreferrer"
              aria-label="Contratar panfleto digital A4 por 50 reais">
-
             Contratar ↗
-
           </a>
 
         </article>
 
-        <!-- ELEMENTO GRÁFICO -->
+        <!-- ELEMENTOS GRÁFICOS -->
 
         <article class="service-card" id="elemento">
 
@@ -1691,25 +1612,20 @@
           <h3>Elemento gráfico vetorizado</h3>
 
           <p class="service-description">
-            Criação de símbolo, ornamento,
-            ícone ou elemento gráfico 2D,
+            Criação de símbolo, ornamento, ícone
+            ou elemento gráfico 2D,
             conforme o escopo combinado.
             Entrega em formato SVG.
           </p>
 
           <p class="service-price">R$ 20,00</p>
-
-          <p class="service-unit">
-            Por elemento contratado
-          </p>
+          <p class="service-unit">Por elemento contratado</p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank" rel="noopener noreferrer"
              aria-label="Contratar elemento gráfico por 20 reais">
-
             Contratar ↗
-
           </a>
 
         </article>
@@ -1717,30 +1633,25 @@
       </div>
 
       <div class="pricing-summary">
-
         <span>1 a 3 dias úteis</span>
         <span>2 rodadas de revisão</span>
         <span>Pagamento via Pix</span>
         <span>Entrega digital</span>
-
       </div>
 
       <p class="pricing-note">
-
         Os valores correspondem à criação digital
         conforme o escopo contratado.
         Impressão, gestão de redes sociais,
         modelagem 3D e registro de marca
         não estão incluídos nos valores anunciados.
-
       </p>
 
-      <!-- ==================================
+      <!-- ======================================
            IMPRESSÃO — A COMBINAR
-           ================================== -->
+           ====================================== -->
 
-      <aside class="print-panel"
-             id="impressao"
+      <aside class="print-panel" id="impressao"
              aria-labelledby="printTitle">
 
         <div class="print-copy">
@@ -1770,15 +1681,11 @@
           </div>
 
           <p>
-
-            Nossos valores correspondem
-            à criação das artes digitais.
-
+            Nossos valores correspondem à criação
+            das artes digitais.
             Caso necessite de impressão,
             consulte-nos sobre disponibilidade,
-            materiais, quantidades,
-            valores e prazos.
-
+            materiais, quantidades, valores e prazos.
           </p>
 
         </div>
@@ -1787,20 +1694,15 @@
 
           <div class="print-price">
 
-            <strong>
-              Impressão — a combinar
-            </strong>
+            <strong>Impressão — a combinar</strong>
 
-            <small>
-              Mediante consulta e orçamento
-            </small>
+            <small>Mediante consulta e orçamento</small>
 
           </div>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer">
+             target="_blank" rel="noopener noreferrer">
 
             Consultar pelo WhatsApp ↗
 
@@ -1813,7 +1715,7 @@
     </section>
 
     <!-- ======================================
-         02 — PORTFÓLIO VISUAL
+         02 — PORTFÓLIO DE DESIGN
          ====================================== -->
 
     <section class="content-panel" id="portfolio"
@@ -1834,66 +1736,59 @@
 
       </div>
 
+      <!-- FILTROS DO PORTFÓLIO -->
+
       <div class="filters" role="group"
            aria-label="Categorias do portfólio">
 
         <button class="filter" type="button"
-                data-filter="todos"
-                aria-pressed="true">
+                data-filter="todos" aria-pressed="true">
           Todos
         </button>
 
         <button class="filter" type="button"
-                data-filter="logotipo"
-                aria-pressed="false">
+                data-filter="logotipo" aria-pressed="false">
           Logotipos
         </button>
 
         <button class="filter" type="button"
-                data-filter="banner"
-                aria-pressed="false">
+                data-filter="banner" aria-pressed="false">
           Banners
         </button>
 
         <button class="filter" type="button"
-                data-filter="cartao"
-                aria-pressed="false">
+                data-filter="cartao" aria-pressed="false">
           Cartões
         </button>
 
         <button class="filter" type="button"
-                data-filter="social"
-                aria-pressed="false">
+                data-filter="social" aria-pressed="false">
           Redes sociais
         </button>
 
         <button class="filter" type="button"
-                data-filter="panfleto"
-                aria-pressed="false">
+                data-filter="panfleto" aria-pressed="false">
           Panfletos
         </button>
 
         <button class="filter" type="button"
-                data-filter="elemento"
-                aria-pressed="false">
+                data-filter="elemento" aria-pressed="false">
           Elementos gráficos
         </button>
 
         <button class="filter" type="button"
-                data-filter="identidade"
-                aria-pressed="false">
+                data-filter="identidade" aria-pressed="false">
           Identidade visual
         </button>
 
       </div>
 
-      <p class="portfolio-count"
-         id="portfolioCount"
+      <p class="portfolio-count" id="portfolioCount"
          aria-live="polite"></p>
 
       <div class="portfolio-grid" id="portfolioGrid">
 
-        <!-- EDIFÍCIO MARAJOARA -->
+        <!-- MARAJOARA III -->
 
         <article class="work-card"
                  data-category="logotipo identidade">
@@ -1903,8 +1798,7 @@
             <img
               src="/assets/img/realizacoes/logo-marajoara-oficial-otimizado1.svg"
               alt="Logotipo do Edifício Marajoara III"
-              loading="lazy"
-              decoding="async">
+              loading="lazy" decoding="async">
 
           </div>
 
@@ -1934,8 +1828,7 @@
 
             <img src="/assets/img/monograma-h.svg"
                  alt="Monograma H da HYPERBOREA"
-                 loading="lazy"
-                 decoding="async">
+                 loading="lazy" decoding="async">
 
             <strong>HYPERBOREA</strong>
 
@@ -1952,8 +1845,7 @@
             <h3>HYPERBOREA</h3>
 
             <p>
-              Nosso monograma e nossa
-              identidade visual.
+              Nosso monograma e nossa identidade visual.
             </p>
 
           </div>
@@ -2004,9 +1896,7 @@
 
               <small>CAFEZINHO DA CASA</small>
 
-              <strong>
-                Uma pausa especial.
-              </strong>
+              <strong>Uma pausa especial.</strong>
 
               <b>CONHEÇA</b>
 
@@ -2077,25 +1967,11 @@
 
           <div class="work-art art-carousel">
 
-            <div class="carousel-slide">
-              <strong>01</strong>
-            </div>
-
-            <div class="carousel-slide">
-              <strong>02</strong>
-            </div>
-
-            <div class="carousel-slide">
-              <strong>03</strong>
-            </div>
-
-            <div class="carousel-slide">
-              <strong>04</strong>
-            </div>
-
-            <div class="carousel-slide">
-              <strong>05</strong>
-            </div>
+            <div class="carousel-slide"><strong>01</strong></div>
+            <div class="carousel-slide"><strong>02</strong></div>
+            <div class="carousel-slide"><strong>03</strong></div>
+            <div class="carousel-slide"><strong>04</strong></div>
+            <div class="carousel-slide"><strong>05</strong></div>
 
           </div>
 
@@ -2116,7 +1992,7 @@
 
         </article>
 
-        <!-- IDENTIDADE VISUAL -->
+        <!-- VERDÁLIA -->
 
         <article class="work-card"
                  data-category="identidade">
@@ -2154,13 +2030,11 @@
 
         </article>
 
-        <!-- CARTÃO DE VISITA
-             SUBSTITUIR POR ARQUIVO OFICIAL -->
+        <!-- AMOSTRA FUTURA — CARTÕES -->
 
         <article class="work-card"
                  data-category="cartao"
-                 data-pending="true"
-                 hidden>
+                 data-pending="true" hidden>
 
           <div class="work-art art-placeholder">
 
@@ -2182,21 +2056,18 @@
             <h3>Cartões profissionais</h3>
 
             <p>
-              Novas amostras serão adicionadas
-              ao portfólio.
+              Novas amostras serão adicionadas ao portfólio.
             </p>
 
           </div>
 
         </article>
 
-        <!-- PANFLETO A4
-             SUBSTITUIR POR ARQUIVO OFICIAL -->
+        <!-- AMOSTRA FUTURA — PANFLETOS -->
 
         <article class="work-card"
                  data-category="panfleto"
-                 data-pending="true"
-                 hidden>
+                 data-pending="true" hidden>
 
           <div class="work-art art-placeholder">
 
@@ -2218,21 +2089,18 @@
             <h3>Panfletos digitais A4</h3>
 
             <p>
-              Novas amostras serão adicionadas
-              ao portfólio.
+              Novas amostras serão adicionadas ao portfólio.
             </p>
 
           </div>
 
         </article>
 
-        <!-- ELEMENTOS GRÁFICOS
-             SUBSTITUIR POR ARQUIVO OFICIAL -->
+        <!-- AMOSTRA FUTURA — ELEMENTOS GRÁFICOS -->
 
         <article class="work-card"
                  data-category="elemento"
-                 data-pending="true"
-                 hidden>
+                 data-pending="true" hidden>
 
           <div class="work-art art-placeholder">
 
@@ -2254,8 +2122,7 @@
             <h3>Elementos gráficos</h3>
 
             <p>
-              Novas amostras serão adicionadas
-              ao portfólio.
+              Novas amostras serão adicionadas ao portfólio.
             </p>
 
           </div>
@@ -2268,9 +2135,8 @@
 
         Os estudos demonstrativos são identificados
         nas respectivas descrições.
-        Trabalhos contratados por clientes
-        somente são divulgados mediante
-        autorização específica.
+        Trabalhos contratados por clientes somente
+        são divulgados mediante autorização específica.
 
       </p>
 
@@ -2305,15 +2171,12 @@
                 aria-hidden="true">✓</span>
 
           <div>
-
             <h3>Criação profissional</h3>
-
             <p>
               Desenvolvimento da peça visual
-              conforme as informações,
-              referências e necessidades do cliente.
+              conforme as informações, referências
+              e necessidades do cliente.
             </p>
-
           </div>
 
         </article>
@@ -2324,14 +2187,11 @@
                 aria-hidden="true">✓</span>
 
           <div>
-
             <h3>Personalização visual</h3>
-
             <p>
               Composição, cores e tipografia
               alinhadas à identidade da sua marca.
             </p>
-
           </div>
 
         </article>
@@ -2342,16 +2202,13 @@
                 aria-hidden="true">✓</span>
 
           <div>
-
             <h3>Entrega digital</h3>
-
             <p>
               Arquivos nos formatos e dimensões
               definidos durante a contratação.
               Logotipos e elementos vetorizados
               são entregues em SVG.
             </p>
-
           </div>
 
         </article>
@@ -2362,15 +2219,12 @@
                 aria-hidden="true">✓</span>
 
           <div>
-
             <h3>Duas rodadas de revisão</h3>
-
             <p>
-              Duas rodadas de ajustes
-              dentro da proposta contratada,
+              Duas rodadas de ajustes dentro
+              da proposta contratada,
               sem cobrança adicional.
             </p>
-
           </div>
 
         </article>
@@ -2381,15 +2235,12 @@
                 aria-hidden="true">✓</span>
 
           <div>
-
             <h3>Inserção de logotipo</h3>
-
             <p>
               Logotipos criados pela HYPERBOREA
               possuem a respectiva inserção inclusa
               no site contratado com nossa agência.
             </p>
-
           </div>
 
         </article>
@@ -2400,15 +2251,12 @@
                 aria-hidden="true">✓</span>
 
           <div>
-
             <h3>Inserção de banner</h3>
-
             <p>
               Banners criados pela HYPERBOREA
               possuem a respectiva inserção inclusa
               no site contratado com nossa agência.
             </p>
-
           </div>
 
         </article>
@@ -2515,8 +2363,7 @@
         </h2>
 
         <p>
-          Informações importantes
-          antes da contratação.
+          Informações importantes antes da contratação.
         </p>
 
       </div>
@@ -2525,22 +2372,17 @@
 
         <details>
 
-          <summary>
-            Qual é o prazo de produção?
-          </summary>
+          <summary>Qual é o prazo de produção?</summary>
 
           <p>
-            O prazo comercial padrão é de
-            1 a 3 dias úteis, contado após
-            a confirmação do pagamento
+            O prazo comercial padrão é de 1 a 3 dias úteis,
+            contado após a confirmação do pagamento
             e o recebimento dos materiais necessários.
-
             O prazo total de projetos com várias peças
             e as condições de revisão são confirmados
             antes da contratação.
-
-            Eventuais serviços de impressão
-            possuem prazos definidos separadamente.
+            Eventuais serviços de impressão possuem
+            prazos definidos separadamente.
           </p>
 
         </details>
@@ -2555,7 +2397,6 @@
             Sim. O logotipo é desenvolvido em 2D
             e entregue em SVG vetorial,
             além de uma versão PNG transparente.
-
             Não se trata de uma imagem raster
             simplesmente renomeada como SVG.
           </p>
@@ -2569,10 +2410,9 @@
           </summary>
 
           <p>
-            O formato vetorial permite ampliar
-            e reduzir os elementos gráficos
-            sem perder a definição das formas vetoriais.
-
+            O formato vetorial permite ampliar e reduzir
+            os elementos gráficos sem perder a definição
+            das formas vetoriais.
             É adequado para diversas aplicações
             digitais e gráficas.
           </p>
@@ -2586,10 +2426,8 @@
           </summary>
 
           <p>
-            A oferta padrão desta página
-            corresponde à criação de logotipos
-            2D vetorizados.
-
+            A oferta padrão desta página corresponde
+            à criação de logotipos 2D vetorizados.
             Modelagem e animação em 3D
             não estão incluídas.
           </p>
@@ -2603,10 +2441,10 @@
           </summary>
 
           <p>
-            Sim. A criação de banner para site
-            por R$ 30,00 inclui as adaptações
-            estáticas da mesma peça para desktop
-            e mobile, nas dimensões combinadas.
+            Sim. A criação de banner para site por R$ 30,00
+            inclui as adaptações estáticas da mesma peça
+            para desktop e mobile,
+            nas dimensões combinadas.
           </p>
 
         </details>
@@ -2622,11 +2460,9 @@
             é contratada com a HYPERBOREA,
             a respectiva inserção no site contratado
             com nossa agência está inclusa.
-
             Se você já possui a arte,
-            pode contratar apenas a inserção
-            por R$ 5,00 no departamento de
-
+            pode contratar apenas a inserção por R$ 5,00
+            no departamento de
             <a class="gold" href="/sites.html">
               Sites &amp; Web Design.
             </a>
@@ -2643,10 +2479,9 @@
           <p>
             O valor de R$ 30,00 corresponde
             ao desenvolvimento da arte digital.
-
             A impressão física não está inclusa
-            no preço anunciado, mas pode ser
-            consultada separadamente.
+            no preço anunciado,
+            mas pode ser consultada separadamente.
           </p>
 
         </details>
@@ -2658,11 +2493,9 @@
           </summary>
 
           <p>
-            Criamos artes para Instagram,
-            Facebook e outras plataformas,
-            conforme as dimensões
+            Criamos artes para Instagram, Facebook
+            e outras plataformas, conforme as dimensões
             e o formato acordado.
-
             A publicação e a gestão dos perfis
             não estão incluídas.
           </p>
@@ -2676,9 +2509,8 @@
           </summary>
 
           <p>
-            O carrossel de R$ 80,00
-            inclui cinco imagens com unidade visual.
-
+            O carrossel de R$ 80,00 inclui cinco imagens
+            com unidade visual.
             Imagens adicionais devem ser
             combinadas separadamente.
           </p>
@@ -2696,10 +2528,8 @@
             à criação profissional de uma arte digital
             em formato A4, com dimensões
             de 21 × 29,7 centímetros.
-
-            O serviço inclui o desenvolvimento
-            visual e as duas rodadas de revisão previstas.
-
+            O serviço inclui o desenvolvimento visual
+            e as duas rodadas de revisão previstas.
             A impressão não está inclusa
             e pode ser consultada separadamente.
           </p>
@@ -2715,16 +2545,12 @@
           <p>
             Nosso serviço principal é a criação
             e a entrega de artes digitais.
-
             Caso necessite de materiais impressos,
             entre em contato para consultarmos
             as possibilidades de atendimento.
-
             A disponibilidade, o tipo de papel,
-            o acabamento, a quantidade,
-            o valor e o prazo serão definidos
-            em orçamento separado.
-
+            o acabamento, a quantidade, o valor
+            e o prazo serão definidos em orçamento separado.
             Nenhum serviço de impressão está
             automaticamente incluso nos valores
             anunciados nesta página.
@@ -2739,11 +2565,9 @@
           </summary>
 
           <p>
-            É uma peça gráfica 2D,
-            como um ícone, símbolo,
-            ornamento ou grafismo,
+            É uma peça gráfica 2D, como um ícone,
+            símbolo, ornamento ou grafismo,
             desenvolvida em formato vetorial.
-
             O valor de R$ 20,00 corresponde
             a um elemento dentro do escopo acordado.
           </p>
@@ -2752,20 +2576,14 @@
 
         <details>
 
-          <summary>
-            Como funcionam as revisões?
-          </summary>
+          <summary>Como funcionam as revisões?</summary>
 
           <p>
-            Cada compra inclui duas rodadas
-            de revisão dentro da proposta contratada.
-
+            Cada compra inclui duas rodadas de revisão
+            dentro da proposta contratada.
             Uma rodada corresponde a um conjunto
-            de solicitações de ajustes
-            apresentado pelo cliente.
-
-            Revisões adicionais são orçadas
-            separadamente.
+            de solicitações de ajustes apresentado pelo cliente.
+            Revisões adicionais são orçadas separadamente.
           </p>
 
         </details>
@@ -2794,7 +2612,6 @@
           <p>
             As revisões contemplam ajustes
             dentro do conceito contratado.
-
             Uma reformulação completa da proposta
             caracteriza um novo serviço,
             sujeito a uma nova contratação,
@@ -2805,15 +2622,12 @@
 
         <details>
 
-          <summary>
-            Qual é a forma de pagamento?
-          </summary>
+          <summary>Qual é a forma de pagamento?</summary>
 
           <p>
             O pagamento é realizado antecipadamente
-            por meio do Pix, após o alinhamento
-            das condições comerciais.
-
+            por meio do Pix,
+            após o alinhamento das condições comerciais.
             A produção começa após a confirmação
             do pagamento e o recebimento
             dos materiais necessários.
@@ -2829,10 +2643,7 @@
 
           <p>
             Não automaticamente.
-
-            Os trabalhos contratados são
-            entregues ao cliente.
-
+            Os trabalhos contratados são entregues ao cliente.
             A divulgação pela HYPERBOREA
             depende de autorização específica.
           </p>
@@ -2844,18 +2655,20 @@
     </section>
 
     <!-- ======================================
-         06 — CONHEÇA NOSSOS OUTROS SERVIÇOS
+         06 — OUTROS DEPARTAMENTOS
          ====================================== -->
 
-    <section class="content-panel"
-             id="departamentos"
+    <section class="content-panel" id="departamentos"
              aria-labelledby="departmentsTitle">
 
       <div class="panel-heading">
 
         <h2 id="departmentsTitle">
+
           <span class="section-number">06</span>
+
           Conheça nossos outros serviços
+
         </h2>
 
         <p>
@@ -2911,9 +2724,9 @@
 
           <p>
             Dê movimento à sua marca.
-            Produzimos vídeos comerciais
-            com roteiro, recursos visuais
-            de inteligência artificial e edição.
+            Produzimos vídeos comerciais com roteiro,
+            recursos visuais de inteligência artificial
+            e edição.
           </p>
 
           <div class="department-price">
@@ -2933,11 +2746,10 @@
     </section>
 
     <!-- ======================================
-         CONTRATAÇÃO FINAL
+         CONTRATAÇÃO PELO WHATSAPP
          ====================================== -->
 
-    <section class="contact-panel"
-             id="contato"
+    <section class="contact-panel" id="contato"
              aria-labelledby="contactTitle">
 
       <h2 id="contactTitle">
@@ -2952,13 +2764,10 @@
 
       <a class="btn btn-primary"
          href="https://wa.me/message/FHWOVDSQ3AKCO1"
-         target="_blank"
-         rel="noopener noreferrer">
+         target="_blank" rel="noopener noreferrer">
 
         <img src="/assets/img/whats-icon.svg"
-             alt=""
-             width="27"
-             height="27">
+             alt="" width="27" height="27">
 
         Contatar pelo WhatsApp ↗
 
@@ -2993,14 +2802,11 @@
 
   <a class="whatsapp"
      href="https://wa.me/message/FHWOVDSQ3AKCO1"
-     target="_blank"
-     rel="noopener noreferrer"
+     target="_blank" rel="noopener noreferrer"
      aria-label="Conversar com a HYPERBOREA pelo WhatsApp">
 
     <img src="/assets/img/whats-icon.svg"
-         alt=""
-         width="48"
-         height="48">
+         alt="" width="48" height="48">
 
   </a>
 
@@ -3019,9 +2825,9 @@
       document.getElementById("ano").textContent =
         new Date().getFullYear();
 
-      /* ==================================
+      /* ======================================
          FILTROS DO PORTFÓLIO
-         ================================== */
+         ====================================== */
 
       const filters = [
         ...document.querySelectorAll(".filter")
@@ -3053,10 +2859,8 @@
 
           card.hidden = !visible;
 
-          if (visible && !pendente) {
-
+          if(visible && !pendente) {
             total++;
-
           }
 
         });
@@ -3073,13 +2877,8 @@
         filters.forEach(button => {
 
           button.setAttribute(
-
             "aria-pressed",
-
-            String(
-              button.dataset.filter === categoria
-            )
-
+            String(button.dataset.filter === categoria)
           );
 
         });
@@ -3098,9 +2897,9 @@
 
       filtrar("todos");
 
-      /* ==================================
+      /* ======================================
          MENU MOBILE
-         ================================== */
+         ====================================== */
 
       const menu =
         document.querySelector(".mobile-menu");
@@ -3118,7 +2917,7 @@
 
       document.addEventListener("keydown",event => {
 
-        if (event.key === "Escape") {
+        if(event.key === "Escape") {
 
           menu.open = false;
 
@@ -3128,10 +2927,7 @@
 
       document.addEventListener("click",event => {
 
-        if (
-          menu.open &&
-          !menu.contains(event.target)
-        ) {
+        if(menu.open && !menu.contains(event.target)) {
 
           menu.open = false;
 
