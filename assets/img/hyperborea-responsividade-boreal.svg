@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>HYPERBOREA — WD-001 Responsividade Boreal</title>
+  <g fill="#FAC002" transform="translate(0 22)">
+    <!-- Desktop, with a transparent screen and clearance for the tablet -->
+    <path id="monitor" d="M137 192H698Q746 192 746 240V320H700V246Q700 238 692 238H143Q135 238 135 246V544H608V590H137Q89 590 89 542V240Q89 192 137 192Z"/>
+    <!-- Classical stepped pedestal -->
+    <path id="pedestal" d="M318 609H431L441 673H308Z M285 684H464L481 712H268Z M254 722H495Q503 722 503 730V744H246V730Q246 722 254 722Z"/>
+    <!-- Solar compass, with a transparent diamond heart -->
+    <path id="estrela-norte" fill-rule="evenodd" d="M375 287L393 348L435 325L412 367L473 385L412 403L435 445L393 422L375 483L357 422L315 445L338 403L277 385L338 367L315 325L357 348Z M375 366L356 385L375 404L394 385Z"/>
+    <!-- Tablet: open screen, interrupted where the phone is in front -->
+    <path id="tablet" d="M666 342H854Q894 342 894 382V458H852V391Q852 384 845 384H675Q668 384 668 391V687H804V731H666Q626 731 626 691V382Q626 342 666 342Z"/>
+    <!-- Tablet screen content, isolated solid elements -->
+    <path id="conteudo-tablet" d="M695 426H825V445H695Z M695 466H790V481H695Z M695 495H771V510H695Z M695 531H790V598H695Z M695 615H790V629H695Z"/>
+    <!-- Phone with a genuinely transparent screen and camera/speaker cutouts -->
+    <path id="celular" fill-rule="evenodd" d="M853 480H923Q951 480 951 508V766Q951 794 923 794H853Q825 794 825 766V508Q825 480 853 480Z M854 523Q850 523 850 527V747Q850 751 854 751H922Q926 751 926 747V527Q926 523 922 523Z M876 500H900V506H876Z M876 767H900V775H876Z"/>
+    <path id="conteudo-celular" d="M888 546L895 563L912 570L895 577L888 594L881 577L864 570L881 563Z M864 619H912V629H864Z M864 642H912V652H864Z M864 665H900V675H864Z"/>
+  </g>
+</svg>
