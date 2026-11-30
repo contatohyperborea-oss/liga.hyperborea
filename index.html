@@ -1310,79 +1310,23 @@
 
     @media (min-width:851px) {
 
-      main {
-        display: grid;
-        grid-template-columns:
-          minmax(20px,1fr)
-          minmax(0,min(44vw,560px))
-          minmax(0,min(37vw,480px))
-          minmax(20px,1fr);
-        column-gap: clamp(16px,2.5vw,40px);
-        align-items: center;
+            main {
+        display: block;
+        width: 100%;
       }
 
       main > .welcome-media {
-        grid-column: 2;
-        grid-row: 1;
         width: 100%;
         padding: 30px 0;
-        justify-self: stretch;
-        align-self: center;
-        border-bottom: none;
       }
 
-      main > .hero {
-        grid-column: 3;
-        grid-row: 1;
-        width: 100%;
-        min-height: 465px;
-        padding: 36px 0 70px;
-        justify-self: stretch;
-        align-self: center;
-      }
-
-      main > section:nth-child(n + 3) {
-        grid-column: 1 / -1;
-      }
-
-      main > .welcome-media > .container,
-      main > .hero > .container {
-        width: 100%;
-        max-width: none;
-        margin: 0;
-      }
-
-      .hero-copy {
-        max-width: 100%;
-      }
-
-      .hero h1 {
-        font-size: clamp(2.2rem,2.75vw,3.15rem);
-        line-height: 1.07;
-        letter-spacing: -.025em;
-        margin: 18px 0;
-      }
-
-      .hero .lead {
-        max-width: 100%;
-        font-size: clamp(.92rem,1.1vw,1.04rem);
-        line-height: 1.65;
-      }
-
-      .hero .hero-actions {
-        gap: 12px;
-        margin-top: 24px;
-      }
-
-      .hero-down {
-        left: 0;
-        right: auto;
-        bottom: 22px;
-        justify-content: flex-start;
+      main > .welcome-media > .container {
+        width: min(1160px, calc(100% - 48px));
+        margin-inline: auto;
       }
 
       .welcome-media h2 {
-        font-size: clamp(1.5rem,2.1vw,2rem);
+        font-size: clamp(1.5rem, 2.1vw, 2rem);
       }
 
       .welcome-media .video-intro {
@@ -1392,7 +1336,8 @@
       }
 
       .video-shell {
-        width: 100%;
+        width: min(100%, 760px);
+        margin-inline: auto;
       }
 
       .services-grid {
