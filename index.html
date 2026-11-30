@@ -1460,6 +1460,73 @@
       }
     }
 
+    /* REALIZAÇÕES — MOBILE COM 3 COLUNAS */
+
+@media (max-width: 850px) {
+
+  .projects {
+    padding: 45px 0;
+  }
+
+  .project-grid {
+    gap: 8px;
+    margin: 0;
+    padding: 4px 0 10px;
+  }
+
+  .project-grid > .project-link {
+    flex: 0 0 calc((100% - 16px) / 3);
+    padding: 6px;
+    gap: 8px;
+  }
+
+  .project-art {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .project-art img {
+    padding: 5px;
+    object-fit: contain;
+  }
+
+  .project-link strong {
+    font-size: .75rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .project-link small {
+    display: none;
+  }
+
+  .project-link::after {
+    content: "Visitar ↗";
+    color: var(--dourado-solar);
+    font-size: .65rem;
+    margin-top: auto;
+  }
+
+  /* CARROSSEL SOMENTE A PARTIR
+     DA QUARTA REALIZAÇÃO */
+
+  .projects:not(:has(
+    .project-link:nth-child(4)
+  )) .project-carousel-head {
+    display: none;
+  }
+
+  .project-grid:not(:has(
+    > .project-link:nth-child(4)
+  )) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+}
+
   </style>
 </head>
 
