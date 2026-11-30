@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>HYPERBOREA — Lápis Solar</title>
+  <desc>Lápis de desenho em Âmbar Solar, com caneluras clássicas e rosa solar de oito pontas em recorte transparente.</desc>
+  <g fill="#FAC002" transform="translate(512 512) rotate(43)">
+    <path id="borracha" d="M-110 -304 V-350 Q-110 -385 -75 -385 H75 Q110 -385 110 -350 V-304 Z"/>
+    <path id="anel-classico" d="M-128 -289 Q-136 -289 -136 -281 V-269 Q-136 -261 -128 -261 H128 Q136 -261 136 -269 V-281 Q136 -289 128 -289 Z M-116 -249 H116 V-228 H-116 Z"/>
+    <path id="corpo-canelado" fill-rule="evenodd" d="M-110 -214 H110 V180 H-110 Z
+      M-81 -184 Q-90 -184 -90 -175 V141 Q-90 150 -81 150 Q-72 150 -72 141 V-175 Q-72 -184 -81 -184 Z
+      M81 -184 Q72 -184 72 -175 V141 Q72 150 81 150 Q90 150 90 141 V-175 Q90 -184 81 -184 Z
+      M0 -166 L9 -156 V-96 L0 -86 L-9 -96 V-156 Z
+      M0 61 L9 71 V126 L0 136 L-9 126 V71 Z
+      M0 -77 L12 -29 L41 -49 L25 -20 L62 -8 L25 4 L41 33 L12 13 L0 55 L-12 13 L-41 33 L-25 4 L-62 -8 L-25 -20 L-41 -49 L-12 -29 Z"/>
+    <path id="centro-solar" d="M0 -19 L11 -8 L0 3 L-11 -8 Z"/>
+    <path id="moldura-inferior" d="M-110 194 H110 V216 H-110 Z"/>
+    <path id="madeira" fill-rule="evenodd" d="M-106 230 H106 L37 341 H-37 Z M0 246 L17 314 L0 301 L-17 314 Z"/>
+    <path id="grafite" d="M-30 353 H30 L0 402 Z"/>
+  </g>
+</svg>
