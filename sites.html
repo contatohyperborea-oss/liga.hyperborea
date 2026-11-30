@@ -11,8 +11,9 @@
   <link rel="icon" href="/assets/img/monograma-h.svg" type="image/svg+xml">
 
   <style>
+
     /* ========================================
-       HYPERBOREA — PALETA DE CORES
+       HYPERBOREA — PALETA OFICIAL
        ======================================== */
 
     :root {
@@ -24,6 +25,7 @@
       --marmore-grego:#F5EFE4;
       --branco-polar:#FEF9EF;
       --marfim:#FEF7EE;
+      --ambar-solar:#FAC002;
       --dourado-solar:#F7AE08;
       --dourado-radar:#C68301;
       --dourado-contraste:#805400;
@@ -31,9 +33,12 @@
       --suave:rgba(0,0,0,.78);
       --linha:rgba(0,33,97,.22);
       --linha-solar:rgba(198,131,1,.35);
+      --opacidade-decorativa:.10;
     }
 
-    /* CONFIGURAÇÕES GERAIS */
+    /* ========================================
+       CONFIGURAÇÕES GERAIS
+       ======================================== */
 
     *,*::before,*::after {
       box-sizing:border-box;
@@ -46,6 +51,10 @@
 
     body {
       margin:0;
+      min-width:320px;
+      position:relative;
+      isolation:isolate;
+      overflow-x:clip;
       background:var(--marmore-grego);
       color:var(--texto);
       font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -68,7 +77,8 @@
     button:focus-visible,
     input:focus-visible,
     summary:focus-visible,
-    select:focus-visible {
+    select:focus-visible,
+    textarea:focus-visible {
       outline:2px solid var(--dourado-contraste);
       outline-offset:4px;
     }
@@ -102,7 +112,46 @@
 
     .skip:focus {top:10px}
 
-    /* ÁREAS ESCURAS — CONTRASTE */
+    /* ========================================
+       FUNDO DECORATIVO — SITES E WEB DESIGN
+       ======================================== */
+
+    body::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+
+      background-image:
+        url("/assets/img/hyperborea-responsividade-boreal.svg"),
+        url("/assets/img/hyperborea-codigo-solar.svg"),
+        url("/assets/img/hyperborea-globo-boreal-orbital.svg"),
+        url("/assets/img/hyperborea-portal-digital.svg"),
+        url("/assets/img/hyperborea-chip-ia-solar.svg");
+
+      background-position:
+        right -60px top 5%,
+        left -60px top 25%,
+        right -60px top 45%,
+        left -60px top 65%,
+        right -60px top 85%;
+
+      background-size:
+        380px auto,
+        350px auto,
+        420px auto,
+        340px auto,
+        320px auto;
+
+      background-repeat:no-repeat;
+
+      opacity:var(--opacidade-decorativa);
+    }
+
+    /* ========================================
+       ÁREAS ESCURAS — CONTRASTE
+       ======================================== */
 
     .site-header,
     .hero,
@@ -133,6 +182,7 @@
     .custom-card a:focus-visible,
     .budget-result a:focus-visible,
     .budget-result button:focus-visible,
+    .budget-result textarea:focus-visible,
     .presence-panel a:focus-visible,
     .presence-panel summary:focus-visible,
     .contact-panel a:focus-visible,
@@ -165,12 +215,14 @@
       display:inline-flex;
       align-items:center;
       gap:12px;
+      min-width:0;
       color:var(--marfim);
     }
 
     .brand img {
       width:43px;
       height:48px;
+      flex:none;
       object-fit:contain;
     }
 
@@ -178,6 +230,7 @@
       display:block;
       font:600 clamp(.99rem,2vw,1.45rem) Georgia,serif;
       letter-spacing:.16em;
+      white-space:nowrap;
     }
 
     .brand small {
@@ -210,6 +263,7 @@
     .mobile-menu {
       display:none;
       position:relative;
+      flex:none;
     }
 
     .mobile-menu summary {
@@ -234,6 +288,7 @@
       gap:8px;
       padding:12px;
       max-height:75vh;
+      max-height:75dvh;
       overflow-y:auto;
       background:var(--preto);
       border:1px solid var(--dourado-radar);
@@ -252,13 +307,14 @@
       font-size:.85rem;
     }
 
-    .mobile-menu nav a:hover {
+    .mobile-menu nav a:hover,
+    .mobile-menu nav a:focus-visible {
       background:var(--azul-boreal);
       border-color:var(--dourado-solar);
     }
 
     /* ========================================
-       CONTAINERS — MÁRMORE GREGO
+       CONTAINERS — BRANCO POLAR
        ======================================== */
 
     .page-content {
@@ -307,8 +363,13 @@
        ======================================== */
 
     .hero {
+      min-width:0;
       padding:clamp(26px,5vw,48px);
-      background:linear-gradient(135deg,var(--azul-boreal),var(--azul-profundo));
+      background:linear-gradient(
+        135deg,
+        var(--azul-boreal),
+        var(--azul-profundo)
+      );
       border:1px solid var(--dourado-radar);
     }
 
@@ -338,7 +399,9 @@
       font-size:.75rem;
     }
 
-    /* BOTÕES */
+    /* ========================================
+       BOTÕES
+       ======================================== */
 
     .btn {
       display:inline-flex;
@@ -392,12 +455,17 @@
     }
 
     .price-card {
+      min-width:0;
       display:flex;
       flex-direction:column;
       align-items:center;
       text-align:center;
       padding:25px 15px 18px;
-      background:linear-gradient(145deg,var(--azul-boreal),var(--azul-profundo));
+      background:linear-gradient(
+        145deg,
+        var(--azul-boreal),
+        var(--azul-profundo)
+      );
       border:1px solid var(--dourado-radar);
       transition:transform .25s,border-color .25s;
     }
@@ -410,6 +478,7 @@
     .price-card h3 {
       font-size:clamp(1rem,2vw,1.35rem);
       margin-bottom:14px;
+      overflow-wrap:anywhere;
     }
 
     .price-value {
@@ -566,6 +635,7 @@
       font-size:1.25rem;
       font-weight:750;
       white-space:nowrap;
+      flex:none;
     }
 
     /* ========================================
@@ -582,6 +652,7 @@
     .calculator-controls {
       display:grid;
       gap:12px;
+      min-width:0;
     }
 
     .calculator-field {
@@ -1247,6 +1318,7 @@
       color:var(--azul-boreal);
       font-size:1.25rem;
       font-weight:700;
+      flex:none;
     }
 
     .included-item h3 {
@@ -1450,11 +1522,19 @@
     }
 
     .presence-site {
-      background:linear-gradient(145deg,var(--azul-boreal),#00216155);
+      background:linear-gradient(
+        145deg,
+        var(--azul-boreal),
+        #00216155
+      );
     }
 
     .presence-design {
-      background:linear-gradient(145deg,var(--vinho),#81012355);
+      background:linear-gradient(
+        145deg,
+        var(--vinho),
+        #81012355
+      );
     }
 
     .presence-service-heading {
@@ -1699,6 +1779,7 @@
       width:27px;
       height:27px;
       object-fit:contain;
+      flex:none;
     }
 
     .presence-slogan {
@@ -1754,6 +1835,7 @@
       width:27px;
       height:27px;
       object-fit:contain;
+      flex:none;
     }
 
     /* ========================================
@@ -1808,7 +1890,7 @@
     }
 
     /* ========================================
-       RESPONSIVIDADE
+       RESPONSIVIDADE — MENU
        ======================================== */
 
     @media(max-width:1000px) {
@@ -1816,7 +1898,32 @@
       .mobile-menu {display:block}
     }
 
+    /* ========================================
+       RESPONSIVIDADE — TABLET E MOBILE
+       ======================================== */
+
     @media(max-width:850px) {
+
+      /* ELEMENTOS GRÁFICOS RESPONSIVOS */
+
+      body::before {
+
+        background-position:
+          right -30px top 5%,
+          left -30px top 25%,
+          right -30px top 45%,
+          left -30px top 65%,
+          right -30px top 85%;
+
+        background-size:
+          190px auto,
+          175px auto,
+          210px auto,
+          170px auto,
+          160px auto;
+
+      }
+
       .prices-grid {
         grid-template-columns:repeat(2,minmax(0,1fr));
       }
@@ -1857,22 +1964,34 @@
       .steps {
         grid-template-columns:repeat(2,minmax(0,1fr));
       }
+
     }
 
+    /* ========================================
+       RESPONSIVIDADE — SMARTPHONES
+       ======================================== */
+
     @media(max-width:570px) {
+
       html {scroll-padding-top:80px}
-      .container {width:calc(100% - 28px)}
+
+      .container {
+        width:calc(100% - 28px);
+      }
+
       .nav-row {min-height:66px;gap:10px}
       .brand {gap:8px}
       .brand img {width:35px;height:42px}
       .brand strong {font-size:1.02rem;letter-spacing:.13em}
       .brand small {font-size:.48rem}
+
       .page-content {gap:18px;padding-top:18px}
       .content-panel {padding:17px 13px}
       .hero {padding:26px 19px}
       .hero h1 {font-size:clamp(2rem,8vw,2.6rem)}
       .hero-info {gap:6px}
       .hero-info span {font-size:.65rem;padding:7px 8px}
+
       .prices-grid {gap:9px}
       .price-card {padding:19px 9px 15px}
       .price-value {font-size:1.58rem}
@@ -1897,6 +2016,7 @@
       .additional-item {padding:14px 11px}
       .additional-item h3 {font-size:1rem}
       .additional-price {font-size:1.05rem}
+
       .calculator-field {padding:12px}
       .quantity-row {padding:13px 3px;gap:8px}
       .quantity-info strong {font-size:.79rem}
@@ -1904,6 +2024,7 @@
       .quantity-control button {width:34px;height:34px}
       .quantity-control output {width:28px}
       .budget-result {padding:20px}
+
       .models-grid {grid-template-columns:1fr}
       .model-preview {padding:19px}
       .mini-browser {aspect-ratio:16/10}
@@ -1922,16 +2043,39 @@
       .step h3 {font-size:1.05rem}
       .step p {font-size:.77rem}
 
-      /* PACOTE COMPLETO — MOBILE */
+      /* PRESENÇA DIGITAL COMPLETA — MOBILE */
 
       .presence-panel {padding:23px 15px}
       .presence-heading {margin-bottom:23px}
-      .presence-monogram {width:48px;height:57px;margin-bottom:16px}
-      .presence-heading h2 {font-size:clamp(1.8rem,7vw,2.4rem)}
-      .presence-heading p:not(.eyebrow) {font-size:.83rem}
-      .presence-price-area {padding:22px 5px;margin-bottom:18px}
-      .presence-price {font-size:clamp(2.8rem,12vw,4rem)}
-      .presence-services {grid-template-columns:1fr;gap:10px}
+
+      .presence-monogram {
+        width:48px;
+        height:57px;
+        margin-bottom:16px;
+      }
+
+      .presence-heading h2 {
+        font-size:clamp(1.8rem,7vw,2.4rem);
+      }
+
+      .presence-heading p:not(.eyebrow) {
+        font-size:.83rem;
+      }
+
+      .presence-price-area {
+        padding:22px 5px;
+        margin-bottom:18px;
+      }
+
+      .presence-price {
+        font-size:clamp(2.8rem,12vw,4rem);
+      }
+
+      .presence-services {
+        grid-template-columns:1fr;
+        gap:10px;
+      }
+
       .presence-service {padding:17px}
       .presence-list {gap:10px}
       .presence-list li {font-size:.79rem}
@@ -1945,6 +2089,7 @@
       .presence-condition {font-size:.79rem}
       .presence-btn {width:100%;padding:16px 12px;font-size:.83rem}
       .presence-contact p {font-size:.81rem}
+
       .contact-panel {padding:27px 16px}
       .contact-panel .btn {width:100%}
 
@@ -1956,10 +2101,13 @@
       .whatsapp {
         width:60px;
         height:60px;
-        right:14px;
-        bottom:14px;
+        right:calc(14px + env(safe-area-inset-right,0px));
+        bottom:calc(14px + env(safe-area-inset-bottom,0px));
       }
+
     }
+
+    /* TELAS MENORES */
 
     @media(max-width:340px) {
       .brand {gap:7px}
@@ -1969,37 +2117,59 @@
       .price-value {font-size:1.3rem}
     }
 
+    /* ========================================
+       ACESSIBILIDADE
+       ======================================== */
+
     @media(prefers-reduced-motion:reduce) {
-      html {scroll-behavior:auto}
+
+      html {
+        scroll-behavior:auto;
+      }
 
       *,*::before,*::after {
         transition-duration:.01ms!important;
         animation-duration:.01ms!important;
       }
+
     }
+
   </style>
 </head>
 
 <body>
 
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <a class="skip" href="#conteudo">
+    Ir para o conteúdo
+  </a>
 
-  <!-- CABEÇALHO -->
+  <!-- ======================================
+       CABEÇALHO
+       ====================================== -->
 
   <header class="site-header">
+
     <div class="container nav-row">
 
-      <a class="brand" href="/index.html"
+      <a class="brand"
+         href="/index.html"
          aria-label="HYPERBOREA — voltar ao início">
+
         <img src="/assets/img/monograma-h.svg"
              alt="" width="43" height="48">
+
         <span>
           <strong>HYPERBOREA</strong>
           <small>AGÊNCIA CRIATIVA</small>
         </span>
+
       </a>
 
-      <nav class="nav-links" aria-label="Menu principal">
+      <!-- MENU DESKTOP -->
+
+      <nav class="nav-links"
+           aria-label="Menu principal">
+
         <a href="/index.html">Início</a>
         <a href="#precos">Preços</a>
         <a href="#simulador">Monte seu site</a>
@@ -2007,11 +2177,17 @@
         <a href="#duvidas">Dúvidas</a>
         <a class="gold" href="#presenca-digital">Pacote completo</a>
         <a class="nav-cta" href="#contato">Contratar</a>
+
       </nav>
 
+      <!-- MENU MOBILE -->
+
       <details class="mobile-menu">
+
         <summary>☰ Menu</summary>
+
         <nav aria-label="Navegação móvel">
+
           <a href="/index.html">Início</a>
           <a href="#precos">Preços</a>
           <a href="#simulador">Monte seu site</a>
@@ -2021,21 +2197,30 @@
           <a href="#duvidas">Dúvidas</a>
           <a class="gold" href="#presenca-digital">Presença Digital Completa</a>
           <a href="#contato">Contratar</a>
+
         </nav>
+
       </details>
 
     </div>
+
   </header>
 
   <main class="container page-content" id="conteudo">
 
-    <!-- ABERTURA COMERCIAL -->
+    <!-- ======================================
+         ABERTURA COMERCIAL
+         ====================================== -->
 
     <section class="hero" aria-labelledby="heroTitle">
 
-      <p class="eyebrow">HYPERBOREA · DESENVOLVIMENTO WEB</p>
+      <p class="eyebrow">
+        HYPERBOREA · DESENVOLVIMENTO WEB
+      </p>
 
-      <h1 id="heroTitle">Sites &amp; Web Design</h1>
+      <h1 id="heroTitle">
+        Sites &amp; Web Design
+      </h1>
 
       <p class="lead">
         Seu site responsivo e profissional.
@@ -2045,77 +2230,101 @@
       </p>
 
       <div class="hero-info">
+
         <span>R$ 20 POR PÁGINA</span>
         <span>DESIGN RESPONSIVO</span>
         <span>CÓDIGO-FONTE INCLUSO</span>
         <span>SEM MENSALIDADE OBRIGATÓRIA</span>
+
       </div>
 
     </section>
 
-    <!-- ====================================
+    <!-- ======================================
          01 — VALORES E OFERTAS
-         ==================================== -->
+         ====================================== -->
 
-    <section class="content-panel" id="precos"
+    <section class="content-panel"
+             id="precos"
              aria-labelledby="pricingTitle">
 
       <div class="panel-heading">
+
         <h2 id="pricingTitle">
           <span class="section-number">01</span>
           Valores e ofertas
         </h2>
+
         <p>
           Monte seu site de acordo com suas necessidades.
           Preços definidos por serviço, com liberdade
           para ampliar seu projeto quando desejar.
         </p>
+
       </div>
 
       <div class="prices-grid">
 
         <article class="price-card">
+
           <h3>Desenvolvimento de página</h3>
+
           <p class="price-value">R$ 20,00</p>
+
           <p>
             Por página desenvolvida conforme
             nossos modelos disponíveis.
           </p>
+
         </article>
 
         <article class="price-card">
+
           <h3>Inserção de conteúdo</h3>
+
           <p class="price-value">R$ 5,00</p>
+
           <p>
             Por inserção de logotipo, banner,
             imagem, texto ou vídeo de apresentação
             via streaming.
           </p>
+
         </article>
 
         <article class="price-card">
+
           <h3>Registro de domínio</h3>
+
           <p class="price-value">R$ 50,00</p>
+
           <p>
             Registro do endereço do seu site por um ano,
             sujeito à disponibilidade e às condições
             de registro.
           </p>
+
         </article>
 
         <article class="price-card">
+
           <h3>Apontamento básico de DNS</h3>
+
           <p class="price-value">R$ 15,00</p>
+
           <p>
             Configuração e apontamento básico do domínio.
             Configurações complexas sob orçamento.
           </p>
+
         </article>
 
       </div>
 
       <p class="pricing-note">
+
         <strong>Desenvolvimento por página:</strong>
+
         o valor de R$ 20,00 corresponde à estrutura
         padronizada da página, à personalização das cores
         e à adaptação responsiva.
@@ -2125,23 +2334,33 @@
         O registro do domínio e o apontamento do DNS
         são cobrados separadamente nas contratações
         individuais.
+
       </p>
 
       <!-- PERSONALIZAÇÃO -->
 
-      <h3 class="subheading">Personalize seu site</h3>
+      <h3 class="subheading">
+        Personalize seu site
+      </h3>
 
       <div class="custom-grid">
 
+        <!-- LOGOTIPO -->
+
         <article class="custom-card">
+
           <div>
+
             <h3>Inserção de logotipo</h3>
+
             <p class="custom-price">R$ 5,00</p>
+
             <p class="description">
               Já possui um logotipo?
               Inserimos o arquivo fornecido
               por você no seu site.
             </p>
+
           </div>
 
           <div class="custom-divider"></div>
@@ -2152,25 +2371,44 @@
 
           <a class="department-link department-design"
              href="/design.html#logotipo">
-            <strong>Criamos seu logotipo profissional</strong>
+
+            <strong>
+              Criamos seu logotipo profissional
+            </strong>
+
             <small>
               Logotipo 2D vetorizado.
               Inserção no site inclusa.
             </small>
-            <span class="department-price">R$ 50,00</span>
-            <span class="department-details">Mais detalhes ↗</span>
+
+            <span class="department-price">
+              R$ 50,00
+            </span>
+
+            <span class="department-details">
+              Mais detalhes ↗
+            </span>
+
           </a>
+
         </article>
 
+        <!-- BANNER -->
+
         <article class="custom-card">
+
           <div>
+
             <h3>Inserção de banner</h3>
+
             <p class="custom-price">R$ 5,00</p>
+
             <p class="description">
               Já possui um banner?
               Inserimos sua arte no site,
               conforme o espaço contratado.
             </p>
+
           </div>
 
           <div class="custom-divider"></div>
@@ -2181,25 +2419,44 @@
 
           <a class="department-link department-design"
              href="/design.html#banner">
-            <strong>Criamos seu banner profissional</strong>
+
+            <strong>
+              Criamos seu banner profissional
+            </strong>
+
             <small>
               Desktop e mobile.
               Inserção no site inclusa.
             </small>
-            <span class="department-price">R$ 30,00</span>
-            <span class="department-details">Mais detalhes ↗</span>
+
+            <span class="department-price">
+              R$ 30,00
+            </span>
+
+            <span class="department-details">
+              Mais detalhes ↗
+            </span>
+
           </a>
+
         </article>
 
+        <!-- VÍDEO -->
+
         <article class="custom-card">
+
           <div>
+
             <h3>Inserção de vídeo de apresentação</h3>
+
             <p class="custom-price">R$ 5,00</p>
+
             <p class="description">
               Publicação autorizada do vídeo fornecido
               pelo cliente no YouTube e inserção
               no site via streaming.
             </p>
+
           </div>
 
           <div class="custom-divider"></div>
@@ -2210,18 +2467,34 @@
 
           <a class="department-link department-video"
              href="/videos.html">
-            <strong>Produzimos seu vídeo comercial</strong>
-            <small>De 15 segundos a 2 minutos.</small>
-            <span class="department-price">R$ 30 a R$ 180</span>
-            <span class="department-details">Mais detalhes ↗</span>
+
+            <strong>
+              Produzimos seu vídeo comercial
+            </strong>
+
+            <small>
+              De 15 segundos a 2 minutos.
+            </small>
+
+            <span class="department-price">
+              R$ 30 a R$ 180
+            </span>
+
+            <span class="department-details">
+              Mais detalhes ↗
+            </span>
+
           </a>
+
         </article>
 
       </div>
 
       <!-- SERVIÇOS ADICIONAIS -->
 
-      <h3 class="subheading">Serviços adicionais</h3>
+      <h3 class="subheading">
+        Serviços adicionais
+      </h3>
 
       <div class="additional-list">
 
@@ -2269,24 +2542,28 @@
 
     </section>
 
-    <!-- ====================================
+    <!-- ======================================
          02 — MONTE SEU SITE
-         ==================================== -->
+         ====================================== -->
 
-    <section class="content-panel" id="simulador"
+    <section class="content-panel"
+             id="simulador"
              aria-labelledby="calculatorTitle">
 
       <div class="panel-heading">
+
         <h2 id="calculatorTitle">
           <span class="section-number">02</span>
           Monte seu site
         </h2>
+
         <p>
           Escolha o modelo desejado, a quantidade
           de páginas e os serviços adicionais.
           Acompanhe o valor do seu orçamento
           em tempo real.
         </p>
+
       </div>
 
       <div class="calculator-layout">
@@ -2310,6 +2587,8 @@
 
           <div id="quantityList"></div>
 
+          <!-- DOMÍNIO E DNS -->
+
           <fieldset class="calculator-field">
 
             <legend>Domínio e configuração</legend>
@@ -2317,26 +2596,42 @@
             <div class="domain-options">
 
               <label class="domain-option">
+
                 <input type="checkbox" id="dominioRegistro">
+
                 <span>
-                  <strong>Registro de domínio — R$ 50,00</strong>
+
+                  <strong>
+                    Registro de domínio — R$ 50,00
+                  </strong>
+
                   <small>
                     Registro por um ano, sujeito à disponibilidade.
                     Renovação a partir do segundo ano
                     de responsabilidade do cliente.
                   </small>
+
                 </span>
+
               </label>
 
               <label class="domain-option">
+
                 <input type="checkbox" id="dominioDns">
+
                 <span>
-                  <strong>Apontamento básico de DNS — R$ 15,00</strong>
+
+                  <strong>
+                    Apontamento básico de DNS — R$ 15,00
+                  </strong>
+
                   <small>
                     Configuração e apontamento do domínio
                     para o site contratado.
                   </small>
+
                 </span>
+
               </label>
 
             </div>
@@ -2352,38 +2647,60 @@
 
         </div>
 
+        <!-- RESULTADO DO ORÇAMENTO -->
+
         <aside class="budget-result">
 
-          <p class="eyebrow">SEU INVESTIMENTO</p>
+          <p class="eyebrow">
+            SEU INVESTIMENTO
+          </p>
+
           <h3>Orçamento estimado</h3>
 
-          <div class="budget-breakdown" id="budgetBreakdown"></div>
+          <div class="budget-breakdown"
+               id="budgetBreakdown"></div>
 
-          <p class="total-label">Valor total estimado</p>
+          <p class="total-label">
+            Valor total estimado
+          </p>
 
-          <div class="budget-total" id="budgetTotal"
-               aria-live="polite">R$ 20,00</div>
+          <div class="budget-total"
+               id="budgetTotal"
+               aria-live="polite">
+            R$ 20,00
+          </div>
 
-          <button type="button" class="btn btn-primary"
+          <button type="button"
+                  class="btn btn-primary"
                   id="copyBudget">
+
             Copiar orçamento
+
           </button>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank" rel="noopener noreferrer">
+             target="_blank"
+             rel="noopener noreferrer">
+
             Conversar pelo WhatsApp ↗
+
           </a>
 
-          <button type="button" class="btn btn-outline"
+          <button type="button"
+                  class="btn btn-outline"
                   id="resetBudget">
+
             Limpar orçamento
+
           </button>
 
-          <p class="copy-message" id="copyMessage"
+          <p class="copy-message"
+             id="copyMessage"
              aria-live="polite"></p>
 
-          <textarea class="manual-copy" id="manualCopy"
+          <textarea class="manual-copy"
+                    id="manualCopy"
                     aria-label="Orçamento para copiar"
                     readonly hidden></textarea>
 
@@ -2398,11 +2715,23 @@
             serão informados previamente.
           </p>
 
-          <a class="budget-package" href="#presenca-digital">
-            <span>Precisa de uma solução mais completa?</span>
-            <strong>Presença Digital Completa</strong>
+          <a class="budget-package"
+             href="#presenca-digital">
+
+            <span>
+              Precisa de uma solução mais completa?
+            </span>
+
+            <strong>
+              Presença Digital Completa
+            </strong>
+
             <strong>R$ 320,00</strong>
-            <span>Pagamento único · Mais detalhes ↓</span>
+
+            <span>
+              Pagamento único · Mais detalhes ↓
+            </span>
+
           </a>
 
         </aside>
@@ -2418,144 +2747,215 @@
 
     </section>
 
-    <!-- ====================================
+    <!-- ======================================
          03 — MODELOS DE SITES
-         ==================================== -->
+         ====================================== -->
 
-    <section class="content-panel" id="modelos"
+    <section class="content-panel"
+             id="modelos"
              aria-labelledby="modelsTitle">
 
       <div class="panel-heading">
+
         <h2 id="modelsTitle">
           <span class="section-number">03</span>
           Escolha seu modelo
         </h2>
+
         <p>
           Conheça nossos três padrões de desenvolvimento.
           Visualize a estrutura antes de contratar
           e escolha aquele que melhor representa seu projeto.
         </p>
+
       </div>
 
       <div class="models-grid">
 
-        <!-- MODELO 01 — PERFIL -->
+        <!-- MODELO 01 — PERFIL PESSOAL -->
 
         <article class="model-card">
 
-          <div class="model-preview" aria-hidden="true">
+          <div class="model-preview"
+               aria-hidden="true">
+
             <div class="mini-browser">
-              <div class="mini-bar"><i></i><i></i><i></i></div>
-              <div class="mini-content">
-                <div class="mini-avatar">P</div>
-                <div class="mini-title">Seu perfil pessoal</div>
-                <div class="mini-text"></div>
-                <div class="mini-grid">
-                  <div class="mini-tile"><i></i><b></b></div>
-                  <div class="mini-tile"><i></i><b></b></div>
-                  <div class="mini-tile"><i></i><b></b></div>
-                </div>
+
+              <div class="mini-bar">
+                <i></i><i></i><i></i>
               </div>
+
+              <div class="mini-content">
+
+                <div class="mini-avatar">P</div>
+
+                <div class="mini-title">
+                  Seu perfil pessoal
+                </div>
+
+                <div class="mini-text"></div>
+
+                <div class="mini-grid">
+
+                  <div class="mini-tile"><i></i><b></b></div>
+                  <div class="mini-tile"><i></i><b></b></div>
+                  <div class="mini-tile"><i></i><b></b></div>
+
+                </div>
+
+              </div>
+
             </div>
+
           </div>
 
           <div class="model-body">
+
             <p class="eyebrow">MODELO 01</p>
+
             <h3>Perfil pessoal</h3>
+
             <p>
               Seu próprio espaço na internet.
               Ideal para apresentações pessoais,
               biografias, blogs, artigos
               e portfólios individuais.
             </p>
+
             <button class="btn btn-outline"
-                    type="button" data-model="perfil">
+                    type="button"
+                    data-model="perfil">
+
               Visualizar modelo ↗
+
             </button>
+
           </div>
 
         </article>
 
-        <!-- MODELO 02 — CATÁLOGO -->
+        <!-- MODELO 02 — CATÁLOGO DIGITAL -->
 
         <article class="model-card">
 
-          <div class="model-preview" aria-hidden="true">
+          <div class="model-preview"
+               aria-hidden="true">
+
             <div class="mini-browser">
-              <div class="mini-bar"><i></i><i></i><i></i></div>
+
+              <div class="mini-bar">
+                <i></i><i></i><i></i>
+              </div>
+
               <div class="mini-content">
-                <div class="mini-title">Seu catálogo digital</div>
+
+                <div class="mini-title">
+                  Seu catálogo digital
+                </div>
+
                 <div class="mini-text"></div>
 
                 <div class="mini-grid">
+
                   <div class="mini-tile">
                     <div class="mini-product">Produto</div>
                     <b></b>
                     <div class="mini-order">Encomendar</div>
                   </div>
+
                   <div class="mini-tile">
                     <div class="mini-product">Produto</div>
                     <b></b>
                     <div class="mini-order">Encomendar</div>
                   </div>
+
                   <div class="mini-tile">
                     <div class="mini-product">Produto</div>
                     <b></b>
                     <div class="mini-order">Encomendar</div>
                   </div>
+
                 </div>
 
               </div>
+
             </div>
+
           </div>
 
           <div class="model-body">
+
             <p class="eyebrow">MODELO 02</p>
+
             <h3>Catálogo digital</h3>
+
             <p>
               Apresente seus produtos, preços e informações.
               Receba consultas e encomendas diretamente
               pelo WhatsApp, sem carrinho de compras
               ou pagamento integrado.
             </p>
+
             <button class="btn btn-outline"
-                    type="button" data-model="catalogo">
+                    type="button"
+                    data-model="catalogo">
+
               Visualizar modelo ↗
+
             </button>
+
           </div>
 
         </article>
 
-        <!-- MODELO 03 — SERVIÇOS -->
+        <!-- MODELO 03 — PRESTAÇÃO DE SERVIÇOS -->
 
         <article class="model-card">
 
-          <div class="model-preview" aria-hidden="true">
+          <div class="model-preview"
+               aria-hidden="true">
+
             <div class="mini-browser">
-              <div class="mini-bar"><i></i><i></i><i></i></div>
+
+              <div class="mini-bar">
+                <i></i><i></i><i></i>
+              </div>
+
               <div class="mini-content">
 
                 <div class="mini-service-hero">
+
                   <div>
                     <strong>Sua empresa na internet</strong>
                     <p>Conheça nossos serviços.</p>
                   </div>
-                  <div class="mini-service-art">✦</div>
+
+                  <div class="mini-service-art">
+                    ✦
+                  </div>
+
                 </div>
 
                 <div class="mini-grid">
+
                   <div class="mini-tile"><i></i><b></b></div>
                   <div class="mini-tile"><i></i><b></b></div>
                   <div class="mini-tile"><i></i><b></b></div>
+
                 </div>
 
               </div>
+
             </div>
+
           </div>
 
           <div class="model-body">
+
             <p class="eyebrow">MODELO 03</p>
+
             <h3>Prestação de serviços</h3>
+
             <p>
               Apresente sua empresa, estabelecimento
               e serviços de maneira profissional.
@@ -2563,10 +2963,15 @@
               condomínios, dentistas, clínicas
               e demais prestadores de serviços.
             </p>
+
             <button class="btn btn-outline"
-                    type="button" data-model="servicos">
+                    type="button"
+                    data-model="servicos">
+
               Visualizar modelo ↗
+
             </button>
+
           </div>
 
         </article>
@@ -2584,49 +2989,79 @@
 
     </section>
 
-    <!-- ====================================
+    <!-- ======================================
          04 — O QUE ESTÁ INCLUSO?
-         ==================================== -->
+         ====================================== -->
 
-    <section class="content-panel" id="incluso"
+    <section class="content-panel"
+             id="incluso"
              aria-labelledby="includedTitle">
 
       <div class="panel-heading">
+
         <h2 id="includedTitle">
           <span class="section-number">04</span>
           O que está incluso?
         </h2>
-        <p>Conheça o que faz parte do desenvolvimento de cada página.</p>
+
+        <p>
+          Conheça o que faz parte do desenvolvimento de cada página.
+        </p>
+
       </div>
 
       <div class="included-grid">
 
         <article class="included-item">
-          <span class="included-check" aria-hidden="true">✓</span>
+
+          <span class="included-check"
+                aria-hidden="true">✓</span>
+
           <div>
             <h3>Estrutura profissional</h3>
-            <p>Desenvolvimento conforme um dos padrões disponibilizados pela HYPERBOREA.</p>
+            <p>
+              Desenvolvimento conforme um dos padrões
+              disponibilizados pela HYPERBOREA.
+            </p>
           </div>
+
         </article>
 
         <article class="included-item">
-          <span class="included-check" aria-hidden="true">✓</span>
+
+          <span class="included-check"
+                aria-hidden="true">✓</span>
+
           <div>
             <h3>Personalização de cores</h3>
-            <p>Adaptação das cores do modelo à identidade visual escolhida pelo cliente.</p>
+            <p>
+              Adaptação das cores do modelo à identidade
+              visual escolhida pelo cliente.
+            </p>
           </div>
+
         </article>
 
         <article class="included-item">
-          <span class="included-check" aria-hidden="true">✓</span>
+
+          <span class="included-check"
+                aria-hidden="true">✓</span>
+
           <div>
             <h3>Design responsivo</h3>
-            <p>Estrutura adaptada para celulares, tablets e computadores.</p>
+            <p>
+              Estrutura adaptada para celulares,
+              tablets e computadores.
+            </p>
           </div>
+
         </article>
 
         <article class="included-item">
-          <span class="included-check" aria-hidden="true">✓</span>
+
+          <span class="included-check"
+                aria-hidden="true">✓</span>
+
           <div>
             <h3>Configuração e publicação</h3>
             <p>
@@ -2636,106 +3071,151 @@
               nos serviços individuais.
             </p>
           </div>
+
         </article>
 
         <article class="included-item">
-          <span class="included-check" aria-hidden="true">✓</span>
+
+          <span class="included-check"
+                aria-hidden="true">✓</span>
+
           <div>
             <h3>Código-fonte incluso</h3>
-            <p>Entrega dos arquivos desenvolvidos para o projeto contratado.</p>
+            <p>
+              Entrega dos arquivos desenvolvidos
+              para o projeto contratado.
+            </p>
           </div>
+
         </article>
 
         <article class="included-item">
-          <span class="included-check" aria-hidden="true">✓</span>
+
+          <span class="included-check"
+                aria-hidden="true">✓</span>
+
           <div>
             <h3>Duas rodadas de revisão</h3>
-            <p>Duas rodadas de ajustes dentro da proposta contratada, sem cobrança adicional.</p>
+            <p>
+              Duas rodadas de ajustes dentro da proposta
+              contratada, sem cobrança adicional.
+            </p>
           </div>
+
         </article>
 
       </div>
 
     </section>
 
-    <!-- ====================================
+    <!-- ======================================
          05 — COMO CONTRATAR
-         ==================================== -->
+         ====================================== -->
 
-    <section class="content-panel" id="processo"
+    <section class="content-panel"
+             id="processo"
              aria-labelledby="processTitle">
 
       <div class="panel-heading">
+
         <h2 id="processTitle">
           <span class="section-number">05</span>
           Como contratar
         </h2>
-        <p>Um processo direto, organizado e transparente.</p>
+
+        <p>
+          Um processo direto, organizado e transparente.
+        </p>
+
       </div>
 
       <div class="steps">
 
         <article class="step">
+
           <span class="step-number">1</span>
+
           <h3>Escolha seu modelo</h3>
+
           <p>
             Conheça nossos padrões e escolha
             a estrutura mais adequada ao seu projeto.
           </p>
+
         </article>
 
         <article class="step">
+
           <span class="step-number">2</span>
+
           <h3>Monte seu orçamento</h3>
+
           <p>
             Selecione a quantidade de páginas
             e os serviços adicionais que deseja contratar.
           </p>
+
         </article>
 
         <article class="step">
+
           <span class="step-number">3</span>
+
           <h3>Confirme a contratação</h3>
+
           <p>
             Envie seu orçamento pelo WhatsApp.
             Alinhamos as condições do projeto,
             os materiais e o pagamento via Pix.
           </p>
+
         </article>
 
         <article class="step">
+
           <span class="step-number">4</span>
+
           <h3>Desenvolvimento e publicação</h3>
+
           <p>
             Desenvolvemos as páginas, apresentamos
             o projeto, realizamos as revisões previstas
             e publicamos seu site.
           </p>
+
         </article>
 
       </div>
 
     </section>
 
-    <!-- ====================================
+    <!-- ======================================
          06 — ESCLARECIMENTOS
-         ==================================== -->
+         ====================================== -->
 
-    <section class="content-panel" id="duvidas"
+    <section class="content-panel"
+             id="duvidas"
              aria-labelledby="faqTitle">
 
       <div class="panel-heading">
+
         <h2 id="faqTitle">
           <span class="section-number">06</span>
           Esclarecimentos
         </h2>
-        <p>Informações importantes antes da contratação.</p>
+
+        <p>
+          Informações importantes antes da contratação.
+        </p>
+
       </div>
 
       <div class="faq-list">
 
         <details>
-          <summary>O que está incluso nos R$ 20,00 por página?</summary>
+          <summary>
+            O que está incluso nos R$ 20,00 por página?
+          </summary>
           <p>
             O desenvolvimento da estrutura de uma página
             conforme nossos modelos, a personalização
@@ -2747,7 +3227,9 @@
         </details>
 
         <details>
-          <summary>Posso contratar apenas uma página?</summary>
+          <summary>
+            Posso contratar apenas uma página?
+          </summary>
           <p>
             Sim. Você pode contratar uma página de
             apresentação ou landing page, utilizando
@@ -2758,7 +3240,9 @@
         </details>
 
         <details>
-          <summary>O que é uma landing page?</summary>
+          <summary>
+            O que é uma landing page?
+          </summary>
           <p>
             É uma página criada para apresentar
             informações sobre uma pessoa, produto,
@@ -2772,7 +3256,9 @@
         </details>
 
         <details>
-          <summary>Posso escolher as cores do meu site?</summary>
+          <summary>
+            Posso escolher as cores do meu site?
+          </summary>
           <p>
             Sim. Personalizamos as cores do modelo escolhido
             de acordo com a identidade visual do seu projeto.
@@ -2782,7 +3268,9 @@
         </details>
 
         <details>
-          <summary>Preciso contratar a criação de um logotipo?</summary>
+          <summary>
+            Preciso contratar a criação de um logotipo?
+          </summary>
           <p>
             Não. Caso já possua seu logotipo,
             você pode contratar apenas a inserção por R$ 5,00.
@@ -2795,7 +3283,9 @@
         </details>
 
         <details>
-          <summary>A criação de logotipo e banner inclui inserção?</summary>
+          <summary>
+            A criação de logotipo e banner inclui inserção?
+          </summary>
           <p>
             Sim. Ao contratar a criação de um logotipo
             ou banner profissional da HYPERBOREA
@@ -2807,7 +3297,9 @@
         </details>
 
         <details>
-          <summary>Como funciona a inserção de vídeos?</summary>
+          <summary>
+            Como funciona a inserção de vídeos?
+          </summary>
           <p>
             Os vídeos de apresentação são incorporados
             ao site por meio do YouTube, utilizando
@@ -2819,12 +3311,16 @@
             A inserção custa R$ 5,00 por vídeo.
             Caso precise produzir um vídeo, conheça nosso
             departamento de
-            <a class="gold" href="/videos.html">Vídeos Comerciais.</a>
+            <a class="gold" href="/videos.html">
+              Vídeos Comerciais.
+            </a>
           </p>
         </details>
 
         <details>
-          <summary>O catálogo digital é um e-commerce?</summary>
+          <summary>
+            O catálogo digital é um e-commerce?
+          </summary>
           <p>
             Não. Nosso catálogo digital apresenta
             produtos, imagens, descrições e preços.
@@ -2837,7 +3333,9 @@
         </details>
 
         <details>
-          <summary>Como funciona o registro de domínio?</summary>
+          <summary>
+            Como funciona o registro de domínio?
+          </summary>
           <p>
             A HYPERBOREA oferece o registro de domínio
             por um ano pelo valor de R$ 50,00,
@@ -2849,7 +3347,9 @@
         </details>
 
         <details>
-          <summary>Já possuo domínio. Posso utilizá-lo?</summary>
+          <summary>
+            Já possuo domínio. Posso utilizá-lo?
+          </summary>
           <p>
             Sim. Podemos realizar a configuração
             e o apontamento básico de DNS de um domínio
@@ -2861,7 +3361,9 @@
         </details>
 
         <details>
-          <summary>Quem é responsável pela renovação do domínio?</summary>
+          <summary>
+            Quem é responsável pela renovação do domínio?
+          </summary>
           <p>
             O registro contratado contempla o período de um ano.
             A renovação do domínio, a partir do segundo ano,
@@ -2870,7 +3372,9 @@
         </details>
 
         <details>
-          <summary>Preciso pagar mensalidade?</summary>
+          <summary>
+            Preciso pagar mensalidade?
+          </summary>
           <p>
             Não há mensalidade obrigatória
             de manutenção da HYPERBOREA.
@@ -2883,7 +3387,9 @@
         </details>
 
         <details>
-          <summary>Qual é o prazo de desenvolvimento?</summary>
+          <summary>
+            Qual é o prazo de desenvolvimento?
+          </summary>
           <p>
             O prazo comercial padrão para uma página
             padronizada é de 1 a 3 dias úteis.
@@ -2897,7 +3403,9 @@
         </details>
 
         <details>
-          <summary>Como funcionam as revisões?</summary>
+          <summary>
+            Como funcionam as revisões?
+          </summary>
           <p>
             Cada compra individual inclui duas rodadas
             de revisão dentro da proposta contratada.
@@ -2908,7 +3416,9 @@
         </details>
 
         <details>
-          <summary>E se houver um erro da HYPERBOREA?</summary>
+          <summary>
+            E se houver um erro da HYPERBOREA?
+          </summary>
           <p>
             Erros de responsabilidade da HYPERBOREA
             são corrigidos gratuitamente e não consomem
@@ -2917,7 +3427,9 @@
         </details>
 
         <details>
-          <summary>Posso atualizar meu site posteriormente?</summary>
+          <summary>
+            Posso atualizar meu site posteriormente?
+          </summary>
           <p>
             Sim. Atualizações de conteúdo custam
             R$ 5,00 por atualização contratada.
@@ -2927,7 +3439,9 @@
         </details>
 
         <details>
-          <summary>Receberei o código-fonte do meu site?</summary>
+          <summary>
+            Receberei o código-fonte do meu site?
+          </summary>
           <p>
             Sim. O código-fonte desenvolvido para o projeto
             contratado está incluso.
@@ -2939,7 +3453,9 @@
         </details>
 
         <details>
-          <summary>Qual é a forma de pagamento?</summary>
+          <summary>
+            Qual é a forma de pagamento?
+          </summary>
           <p>
             O pagamento é realizado antecipadamente via Pix,
             após o alinhamento das condições comerciais.
@@ -2952,12 +3468,17 @@
 
     </section>
 
-    <!-- CONTRATAÇÃO INDIVIDUAL -->
+    <!-- ======================================
+         CONTRATAÇÃO INDIVIDUAL
+         ====================================== -->
 
-    <section class="contact-panel" id="contato"
+    <section class="contact-panel"
+             id="contato"
              aria-labelledby="contactTitle">
 
-      <h2 id="contactTitle">Contrate seu site</h2>
+      <h2 id="contactTitle">
+        Contrate seu site
+      </h2>
 
       <p>
         Escolha seu modelo, monte seu orçamento
@@ -2967,32 +3488,44 @@
 
       <a class="btn btn-primary"
          href="https://wa.me/message/FHWOVDSQ3AKCO1"
-         target="_blank" rel="noopener noreferrer">
+         target="_blank"
+         rel="noopener noreferrer">
+
         <img src="/assets/img/whats-icon.svg"
-             alt="" width="27" height="27">
+             alt=""
+             width="27"
+             height="27">
+
         Contatar pelo WhatsApp ↗
+
       </a>
 
     </section>
 
-    <!-- ====================================
+    <!-- ======================================
          HYPERBOREA
          PRESENÇA DIGITAL COMPLETA
          DEFINIÇÃO COMERCIAL — 27/11/2026
-         ==================================== -->
+         ====================================== -->
 
-    <section class="presence-panel" id="presenca-digital"
+    <section class="presence-panel"
+             id="presenca-digital"
              aria-labelledby="presenceTitle">
 
       <div class="presence-heading">
 
         <img class="presence-monogram"
              src="/assets/img/monograma-h.svg"
-             alt="" width="65" height="75" loading="lazy">
+             alt=""
+             width="65"
+             height="75"
+             loading="lazy">
 
         <p class="eyebrow">HYPERBOREA</p>
 
-        <h2 id="presenceTitle">Presença Digital Completa</h2>
+        <h2 id="presenceTitle">
+          Presença Digital Completa
+        </h2>
 
         <p>
           Sua marca, sua identidade e seu espaço na internet.
@@ -3003,15 +3536,22 @@
 
       </div>
 
+      <!-- PREÇO DO PACOTE -->
+
       <div class="presence-price-area">
 
         <p class="presence-old-price">
-          Em serviços individuais: <del>R$ 410,00</del>
+          Em serviços individuais:
+          <del>R$ 410,00</del>
         </p>
 
-        <p class="presence-price">R$ 320,00</p>
+        <p class="presence-price">
+          R$ 320,00
+        </p>
 
-        <p class="presence-payment">Pagamento único</p>
+        <p class="presence-payment">
+          Pagamento único
+        </p>
 
         <p class="presence-saving">
           Economize R$ 90,00 — aproximadamente 22%
@@ -3021,18 +3561,25 @@
 
       </div>
 
+      <!-- SERVIÇOS INCLUSOS NO PACOTE -->
+
       <div class="presence-services">
 
         <article class="presence-service presence-site">
 
           <div class="presence-service-heading">
 
-            <svg viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.5"
-                 stroke-linecap="round" stroke-linejoin="round"
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
                  aria-hidden="true">
+
               <rect x="2" y="3" width="20" height="14" rx="1"/>
               <path d="M12 17v4M7 21h10"/>
+
             </svg>
 
             <h3>Seu site profissional</h3>
@@ -3040,12 +3587,14 @@
           </div>
 
           <ul class="presence-list">
+
             <li>Até cinco páginas profissionais e responsivas.</li>
             <li>Inserção dos textos institucionais iniciais nas páginas contratadas.</li>
             <li>Registro de domínio por um ano.</li>
             <li>Configuração e apontamento do DNS.</li>
             <li>Publicação do site.</li>
             <li>Código-fonte incluso.</li>
+
           </ul>
 
         </article>
@@ -3054,14 +3603,19 @@
 
           <div class="presence-service-heading">
 
-            <svg viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.5"
-                 stroke-linecap="round" stroke-linejoin="round"
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
                  aria-hidden="true">
+
               <path d="M12 3l9 9-4 4-9-9z"/>
               <path d="M8 7L3 21l14-5"/>
               <path d="M3 21l7-7"/>
               <circle cx="12" cy="12" r="2"/>
+
             </svg>
 
             <h3>Sua identidade visual</h3>
@@ -3069,62 +3623,82 @@
           </div>
 
           <ul class="presence-list">
+
             <li>Até três banners personalizados para desktop e mobile.</li>
             <li>Um logotipo 2D vetorizado, caso necessário.</li>
             <li>Até duas rodadas de revisão do logotipo.</li>
             <li>Até quatro elementos gráficos personalizados.</li>
+
           </ul>
 
         </article>
 
       </div>
 
+      <!-- PRAZO E LIBERDADE -->
+
       <div class="presence-highlights">
 
         <div class="presence-highlight">
 
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.5"
-               stroke-linecap="round" stroke-linejoin="round"
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.5"
+               stroke-linecap="round"
+               stroke-linejoin="round"
                aria-hidden="true">
+
             <rect x="3" y="5" width="18" height="16" rx="1"/>
             <path d="M7 3v4M17 3v4M3 10h18"/>
             <path d="M8 15l3 3 5-5"/>
+
           </svg>
 
           <strong>10 a 15 dias úteis</strong>
+
           <small>Prazo de entrega</small>
 
         </div>
 
         <div class="presence-highlight">
 
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.5"
-               stroke-linecap="round" stroke-linejoin="round"
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.5"
+               stroke-linecap="round"
+               stroke-linejoin="round"
                aria-hidden="true">
+
             <rect x="4" y="11" width="16" height="10" rx="2"/>
             <path d="M8 11V7a4 4 0 0 1 8 0"/>
             <path d="M12 15v2"/>
+
           </svg>
 
           <strong>Sem mensalidade obrigatória</strong>
+
           <small>Liberdade de escolha</small>
 
         </div>
 
       </div>
 
-      <!-- COMPARATIVO -->
+      <!-- COMPARATIVO E CONDIÇÕES -->
 
       <div class="presence-details">
 
         <details>
-          <summary>Confira quanto você economiza</summary>
+
+          <summary>
+            Confira quanto você economiza
+          </summary>
 
           <div class="presence-details-content">
 
             <table class="comparison-table">
+
               <thead>
                 <tr>
                   <th scope="col">Serviço individual</th>
@@ -3143,21 +3717,29 @@
               </tbody>
 
               <tfoot>
+
                 <tr class="comparison-total">
                   <th scope="row">Total individual</th>
                   <td>R$ 410,00</td>
                 </tr>
+
                 <tr class="comparison-package">
                   <th scope="row">Pacote completo</th>
                   <td>R$ 320,00</td>
                 </tr>
+
               </tfoot>
+
             </table>
 
             <div class="comparison-economy">
+
               <small>Sua economia no comparativo</small>
+
               <strong>R$ 90,00</strong>
+
               <small>Aproximadamente 22% de economia</small>
+
             </div>
 
             <p class="comparison-note">
@@ -3170,86 +3752,126 @@
             </p>
 
           </div>
+
         </details>
 
         <details>
-          <summary>Prazo de entrega e condições de produção</summary>
+
+          <summary>
+            Prazo de entrega e condições de produção
+          </summary>
+
           <div class="presence-details-content">
+
             <p class="presence-condition">
               O prazo de entrega do pacote Presença Digital Completa
               é de 10 a 15 dias úteis.
             </p>
+
             <p class="presence-condition">
               A contagem começa após a confirmação do pagamento
               e o recebimento dos materiais necessários.
             </p>
+
             <p class="presence-condition">
               Os limites de conteúdo institucional inicial
               e os detalhes do projeto serão estabelecidos
               antes da contratação.
             </p>
+
           </div>
+
         </details>
 
         <details>
-          <summary>Manutenção e ampliações posteriores</summary>
+
+          <summary>
+            Manutenção e ampliações posteriores
+          </summary>
+
           <div class="presence-details-content">
+
             <p class="presence-condition">
               Erros de responsabilidade da HYPERBOREA
               serão corrigidos gratuitamente.
             </p>
+
             <p class="presence-condition">
               Alterações, inserções e ampliações solicitadas
               posteriormente pelo cliente serão cobradas
               conforme a tabela de serviços vigente.
             </p>
+
             <p class="presence-condition">
               Não haverá mensalidade obrigatória.
             </p>
+
           </div>
+
         </details>
 
         <details>
-          <summary>Domínio, DNS e hospedagem</summary>
+
+          <summary>
+            Domínio, DNS e hospedagem
+          </summary>
+
           <div class="presence-details-content">
+
             <p class="presence-condition">
               O pacote inclui o registro do domínio por um ano,
               sujeito à disponibilidade, além da configuração
               e do apontamento do DNS necessários à publicação do site.
             </p>
+
             <p class="presence-condition">
               A renovação do domínio, a partir do segundo ano,
               será de responsabilidade do cliente.
             </p>
+
             <p class="presence-condition">
               Eventuais custos externos de hospedagem
               serão informados previamente.
             </p>
+
           </div>
+
         </details>
 
         <details>
-          <summary>Posso contratar outros serviços futuramente?</summary>
+
+          <summary>
+            Posso contratar outros serviços futuramente?
+          </summary>
+
           <div class="presence-details-content">
+
             <p class="presence-condition">
               Sim. Você poderá ampliar seu site, contratar
               novas peças de design ou solicitar
               a produção de vídeos comerciais.
             </p>
+
             <p class="presence-condition">
               A produção de vídeos não faz parte dos itens
               inclusos no pacote Presença Digital Completa.
               Novos serviços serão contratados conforme
               suas necessidades e nossa tabela comercial vigente.
             </p>
+
           </div>
+
         </details>
 
       </div>
 
+      <!-- CONTRATAÇÃO DO PACOTE -->
+
       <div class="presence-contact">
 
-        <h3>Sua marca. Sua presença. Sua liberdade.</h3>
+        <h3>
+          Sua marca. Sua presença. Sua liberdade.
+        </h3>
 
         <p>
           Queremos acompanhar o crescimento da sua empresa
@@ -3260,10 +3882,16 @@
 
         <a class="presence-btn"
            href="https://wa.me/message/FHWOVDSQ3AKCO1"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
+
           <img src="/assets/img/whats-icon.svg"
-               alt="" width="27" height="27">
+               alt=""
+               width="27"
+               height="27">
+
           Contratar pelo WhatsApp ↗
+
         </a>
 
         <p>
@@ -3274,57 +3902,97 @@
       </div>
 
       <div class="presence-slogan">
+
         <strong>HYPERBOREA</strong>
-        <p>Um norte para a identidade visual da sua marca.</p>
+
+        <p>
+          Um norte para a identidade visual da sua marca.
+        </p>
+
       </div>
 
     </section>
 
   </main>
 
-  <!-- RODAPÉ -->
+  <!-- ======================================
+       RODAPÉ
+       ====================================== -->
 
   <footer>
+
     <div class="container footer-row">
+
       <p>
         © <span id="ano">2026</span>
         HYPERBOREA · Agência Criativa
       </p>
-      <a href="/index.html">Voltar ao início ↑</a>
+
+      <a href="/index.html">
+        Voltar ao início ↑
+      </a>
+
     </div>
+
   </footer>
 
-  <!-- WHATSAPP FLUTUANTE -->
+  <!-- ======================================
+       WHATSAPP FLUTUANTE
+       ====================================== -->
 
   <a class="whatsapp"
      href="https://wa.me/message/FHWOVDSQ3AKCO1"
-     target="_blank" rel="noopener noreferrer"
+     target="_blank"
+     rel="noopener noreferrer"
      aria-label="Conversar com a HYPERBOREA pelo WhatsApp">
+
     <img src="/assets/img/whats-icon.svg"
-         alt="" width="48" height="48">
+         alt=""
+         width="48"
+         height="48">
+
   </a>
 
-  <!-- VISUALIZADOR DOS MODELOS -->
+  <!-- ======================================
+       VISUALIZADOR DOS MODELOS
+       ====================================== -->
 
-  <dialog class="model-dialog" id="modelDialog"
+  <dialog class="model-dialog"
+          id="modelDialog"
           aria-labelledby="modelDialogTitle">
 
     <div class="dialog-top">
-      <h3 id="modelDialogTitle">Visualização do modelo</h3>
-      <button type="button" class="dialog-close" id="closeModel">
+
+      <h3 id="modelDialogTitle">
+        Visualização do modelo
+      </h3>
+
+      <button type="button"
+              class="dialog-close"
+              id="closeModel">
+
         Fechar ×
+
       </button>
+
     </div>
 
     <div class="demo-site">
 
       <header class="demo-header">
-        <strong id="demoBrand">Seu projeto</strong>
-        <nav class="demo-nav" id="demoNav"
+
+        <strong id="demoBrand">
+          Seu projeto
+        </strong>
+
+        <nav class="demo-nav"
+             id="demoNav"
              aria-label="Navegação demonstrativa"></nav>
+
       </header>
 
-      <div class="demo-content" id="demoContent"></div>
+      <div class="demo-content"
+           id="demoContent"></div>
 
       <div class="demo-footer">
         Modelo demonstrativo · HYPERBOREA
@@ -3344,13 +4012,19 @@
     <div class="dialog-actions">
 
       <button class="btn btn-primary"
-              type="button" id="chooseModel">
+              type="button"
+              id="chooseModel">
+
         Escolher este modelo
+
       </button>
 
       <button class="btn btn-outline"
-              type="button" id="backModels">
+              type="button"
+              id="backModels">
+
         Voltar aos modelos
+
       </button>
 
     </div>
@@ -3362,15 +4036,24 @@
        ====================================== -->
 
   <script>
+
     (() => {
+
       "use strict";
+
+      /* ======================================
+         01 — ANO AUTOMÁTICO
+         ====================================== */
 
       document.getElementById("ano").textContent =
         new Date().getFullYear();
 
-      /* TABELA COMERCIAL DO SIMULADOR */
+      /* ======================================
+         02 — TABELA COMERCIAL DO SIMULADOR
+         ====================================== */
 
       const servicos = [
+
         {
           id:"paginas",
           nome:"Páginas",
@@ -3378,6 +4061,7 @@
           minimo:1,
           quantidade:1
         },
+
         {
           id:"logotipos",
           nome:"Inserções de logotipo",
@@ -3385,6 +4069,7 @@
           minimo:0,
           quantidade:0
         },
+
         {
           id:"banners",
           nome:"Inserções de banner",
@@ -3392,6 +4077,7 @@
           minimo:0,
           quantidade:0
         },
+
         {
           id:"videos",
           nome:"Inserções de vídeo via streaming",
@@ -3399,6 +4085,7 @@
           minimo:0,
           quantidade:0
         },
+
         {
           id:"imagens",
           nome:"Inserções de imagem",
@@ -3406,6 +4093,7 @@
           minimo:0,
           quantidade:0
         },
+
         {
           id:"textos",
           nome:"Inserções de texto",
@@ -3413,6 +4101,7 @@
           minimo:0,
           quantidade:0
         },
+
         {
           id:"produtos",
           nome:"Cadastro de produtos",
@@ -3420,6 +4109,7 @@
           minimo:0,
           quantidade:0
         },
+
         {
           id:"artigos",
           nome:"Publicação de artigos",
@@ -3427,6 +4117,7 @@
           minimo:0,
           quantidade:0
         },
+
         {
           id:"atualizacoes",
           nome:"Atualizações de conteúdo",
@@ -3434,120 +4125,199 @@
           minimo:0,
           quantidade:0
         }
+
       ];
 
       const adicionaisDominio = [
+
         {
           id:"dominioRegistro",
           nome:"Registro de domínio por um ano",
           preco:50
         },
+
         {
           id:"dominioDns",
           nome:"Apontamento básico de DNS",
           preco:15
         }
+
       ];
 
-      const lista = document.getElementById("quantityList");
-      const seletorModelo = document.getElementById("modeloSelecionado");
-      const breakdown = document.getElementById("budgetBreakdown");
-      const totalEl = document.getElementById("budgetTotal");
-      const copyMessage = document.getElementById("copyMessage");
-      const manualCopy = document.getElementById("manualCopy");
-      const controles = new Map();
+      const lista =
+        document.getElementById("quantityList");
+
+      const seletorModelo =
+        document.getElementById("modeloSelecionado");
+
+      const breakdown =
+        document.getElementById("budgetBreakdown");
+
+      const totalEl =
+        document.getElementById("budgetTotal");
+
+      const copyMessage =
+        document.getElementById("copyMessage");
+
+      const manualCopy =
+        document.getElementById("manualCopy");
+
+      const controles =
+        new Map();
+
+      const reducedMotion =
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        );
 
       let totalAtual = 20;
 
       function reais(valor) {
+
         return valor.toLocaleString("pt-BR",{
           style:"currency",
           currency:"BRL"
         });
+
       }
 
-      /* CRIAR CONTROLES DE QUANTIDADE */
+      /* ======================================
+         03 — CONTROLES DE QUANTIDADE
+         ====================================== */
 
       servicos.forEach(servico => {
 
         const row = document.createElement("div");
+
         row.className = "quantity-row";
 
         const info = document.createElement("div");
+
         info.className = "quantity-info";
 
         const nome = document.createElement("strong");
+
         nome.textContent = servico.nome;
 
         const preco = document.createElement("small");
-        preco.textContent = reais(servico.preco) + " / unidade";
+
+        preco.textContent =
+          reais(servico.preco) + " / unidade";
 
         info.append(nome,preco);
 
         const control = document.createElement("div");
+
         control.className = "quantity-control";
 
         const menos = document.createElement("button");
-        menos.type = "button";
-        menos.textContent = "−";
-        menos.setAttribute("aria-label","Diminuir " + servico.nome);
 
-        const quantidade = document.createElement("output");
-        quantidade.textContent = servico.quantidade;
-        quantidade.setAttribute("aria-label","Quantidade de " + servico.nome);
+        menos.type = "button";
+
+        menos.textContent = "−";
+
+        menos.setAttribute(
+          "aria-label",
+          "Diminuir " + servico.nome
+        );
+
+        const quantidade =
+          document.createElement("output");
+
+        quantidade.textContent =
+          servico.quantidade;
+
+        quantidade.setAttribute(
+          "aria-label",
+          "Quantidade de " + servico.nome
+        );
 
         const mais = document.createElement("button");
+
         mais.type = "button";
+
         mais.textContent = "+";
-        mais.setAttribute("aria-label","Aumentar " + servico.nome);
+
+        mais.setAttribute(
+          "aria-label",
+          "Aumentar " + servico.nome
+        );
 
         menos.addEventListener("click",() => {
+
           if(servico.quantidade > servico.minimo) {
+
             servico.quantidade--;
+
             atualizarOrcamento();
+
           }
+
         });
 
         mais.addEventListener("click",() => {
+
           if(servico.quantidade < 999) {
+
             servico.quantidade++;
+
             atualizarOrcamento();
+
           }
+
         });
 
         control.append(menos,quantidade,mais);
+
         row.append(info,control);
+
         lista.appendChild(row);
 
-        controles.set(servico.id,{menos,quantidade,mais});
+        controles.set(
+          servico.id,
+          {menos,quantidade,mais}
+        );
 
       });
 
-      /* DOMÍNIO E DNS */
+      /* ======================================
+         04 — DOMÍNIO E DNS
+         ====================================== */
 
       function obterAdicionaisDominio() {
+
         return adicionaisDominio.filter(item =>
           document.getElementById(item.id).checked
         );
+
       }
 
       function adicionarLinha(nome,valor) {
 
-        const linha = document.createElement("div");
+        const linha =
+          document.createElement("div");
+
         linha.className = "budget-line";
 
-        const texto = document.createElement("span");
+        const texto =
+          document.createElement("span");
+
         texto.textContent = nome;
 
-        const preco = document.createElement("strong");
+        const preco =
+          document.createElement("strong");
+
         preco.textContent = valor;
 
         linha.append(texto,preco);
+
         breakdown.appendChild(linha);
 
       }
 
-      /* ATUALIZAR ORÇAMENTO */
+      /* ======================================
+         05 — ATUALIZAR ORÇAMENTO
+         ====================================== */
 
       function atualizarOrcamento() {
 
@@ -3555,25 +4325,40 @@
 
         let total = 0;
 
-        adicionarLinha("Modelo",seletorModelo.value);
+        adicionarLinha(
+          "Modelo",
+          seletorModelo.value
+        );
 
         servicos.forEach(servico => {
 
-          const control = controles.get(servico.id);
+          const control =
+            controles.get(servico.id);
 
-          control.quantidade.textContent = servico.quantidade;
-          control.menos.disabled = servico.quantidade <= servico.minimo;
-          control.mais.disabled = servico.quantidade >= 999;
+          control.quantidade.textContent =
+            servico.quantidade;
+
+          control.menos.disabled =
+            servico.quantidade <= servico.minimo;
+
+          control.mais.disabled =
+            servico.quantidade >= 999;
 
           if(servico.quantidade > 0) {
 
-            const subtotal = servico.quantidade * servico.preco;
+            const subtotal =
+              servico.quantidade * servico.preco;
 
             total += subtotal;
 
             adicionarLinha(
-              servico.quantidade + " × " + servico.nome,
+
+              servico.quantidade +
+              " × " +
+              servico.nome,
+
               reais(subtotal)
+
             );
 
           }
@@ -3581,34 +4366,55 @@
         });
 
         obterAdicionaisDominio().forEach(item => {
+
           total += item.preco;
-          adicionarLinha(item.nome,reais(item.preco));
+
+          adicionarLinha(
+            item.nome,
+            reais(item.preco)
+          );
+
         });
 
         totalAtual = total;
+
         totalEl.textContent = reais(total);
+
         copyMessage.textContent = "";
+
         manualCopy.hidden = true;
 
       }
 
-      seletorModelo.addEventListener("change",atualizarOrcamento);
+      seletorModelo.addEventListener(
+        "change",
+        atualizarOrcamento
+      );
 
       adicionaisDominio.forEach(item => {
+
         document.getElementById(item.id)
-          .addEventListener("change",atualizarOrcamento);
+          .addEventListener(
+            "change",
+            atualizarOrcamento
+          );
+
       });
 
-      /* GERAR ORÇAMENTO PARA COPIAR */
+      /* ======================================
+         06 — GERAR ORÇAMENTO
+         ====================================== */
 
       function gerarOrcamento() {
 
         const linhas = [
+
           "HYPERBOREA",
           "ORÇAMENTO — SITES & WEB DESIGN",
           "",
           "Modelo: " + seletorModelo.value,
           ""
+
         ];
 
         servicos.forEach(servico => {
@@ -3616,60 +4422,96 @@
           if(servico.quantidade > 0) {
 
             linhas.push(
+
               servico.nome + ": " +
               servico.quantidade + " × " +
               reais(servico.preco) + " = " +
               reais(servico.quantidade * servico.preco)
+
             );
 
           }
 
         });
 
-        const dominios = obterAdicionaisDominio();
+        const dominios =
+          obterAdicionaisDominio();
 
         linhas.push("");
 
         if(dominios.length === 0) {
-          linhas.push("Domínio e DNS não incluídos.");
+
+          linhas.push(
+            "Domínio e DNS não incluídos."
+          );
+
         } else {
+
           dominios.forEach(item => {
-            linhas.push(item.nome + ": " + reais(item.preco));
+
+            linhas.push(
+              item.nome + ": " + reais(item.preco)
+            );
+
           });
+
         }
 
         linhas.push("");
-        linhas.push("TOTAL ESTIMADO: " + reais(totalAtual));
+
+        linhas.push(
+          "TOTAL ESTIMADO: " + reais(totalAtual)
+        );
+
         linhas.push("");
-        linhas.push("Orçamento sujeito à confirmação das condições do projeto.");
-        linhas.push("Criação de logotipos, banners e vídeos não incluída nesta simulação.");
-        linhas.push("Eventuais custos externos de hospedagem serão informados previamente.");
-        linhas.push("Sem mensalidade obrigatória da HYPERBOREA.");
+
+        linhas.push(
+          "Orçamento sujeito à confirmação das condições do projeto."
+        );
+
+        linhas.push(
+          "Criação de logotipos, banners e vídeos não incluída nesta simulação."
+        );
+
+        linhas.push(
+          "Eventuais custos externos de hospedagem serão informados previamente."
+        );
+
+        linhas.push(
+          "Sem mensalidade obrigatória da HYPERBOREA."
+        );
 
         return linhas.join("\n");
 
       }
 
-      /* COPIAR ORÇAMENTO */
+      /* ======================================
+         07 — COPIAR ORÇAMENTO
+         ====================================== */
 
       document.getElementById("copyBudget")
         .addEventListener("click",async () => {
 
-          const texto = gerarOrcamento();
+          const texto =
+            gerarOrcamento();
 
           try {
 
             await navigator.clipboard.writeText(texto);
 
             manualCopy.hidden = true;
+
             copyMessage.textContent =
               "Orçamento copiado! Agora você pode enviá-lo pelo WhatsApp.";
 
           } catch(erro) {
 
             manualCopy.value = texto;
+
             manualCopy.hidden = false;
+
             manualCopy.focus();
+
             manualCopy.select();
 
             copyMessage.textContent =
@@ -3679,265 +4521,486 @@
 
         });
 
-      /* LIMPAR ORÇAMENTO */
+      /* ======================================
+         08 — LIMPAR ORÇAMENTO
+         ====================================== */
 
       document.getElementById("resetBudget")
         .addEventListener("click",() => {
 
           servicos.forEach(servico => {
+
             servico.quantidade = servico.minimo;
+
           });
 
           seletorModelo.value = "A definir";
 
           adicionaisDominio.forEach(item => {
-            document.getElementById(item.id).checked = false;
+
+            document.getElementById(item.id).checked =
+              false;
+
           });
 
           atualizarOrcamento();
 
-          copyMessage.textContent = "Orçamento reiniciado.";
+          copyMessage.textContent =
+            "Orçamento reiniciado.";
 
         });
 
       atualizarOrcamento();
 
       /* ======================================
-         MODELOS DEMONSTRATIVOS NAVEGÁVEIS
+         09 — MODELOS DEMONSTRATIVOS
          ====================================== */
 
       function cardsProdutos(quantidade) {
-        return Array.from({length:quantidade},(_,i) => `
-          <article class="demo-card">
-            <div class="demo-image">Foto do produto</div>
-            <h3>Produto ${i+1}</h3>
-            <p>Descrição e preço.</p>
-            <span class="demo-button">Consultar disponibilidade</span>
-          </article>
-        `).join("");
+
+        return Array.from(
+
+          {length:quantidade},
+
+          (_,i) => `
+
+            <article class="demo-card">
+
+              <div class="demo-image">
+                Foto do produto
+              </div>
+
+              <h3>Produto ${i+1}</h3>
+
+              <p>Descrição e preço.</p>
+
+              <span class="demo-button">
+                Consultar disponibilidade
+              </span>
+
+            </article>
+
+          `
+
+        ).join("");
+
       }
 
       function cardsServicos(quantidade) {
-        return Array.from({length:quantidade},(_,i) => `
-          <article class="demo-card">
-            <div class="demo-image">Imagem do serviço</div>
-            <h3>Serviço ${i+1}</h3>
-            <p>Apresentação do serviço.</p>
-          </article>
-        `).join("");
+
+        return Array.from(
+
+          {length:quantidade},
+
+          (_,i) => `
+
+            <article class="demo-card">
+
+              <div class="demo-image">
+                Imagem do serviço
+              </div>
+
+              <h3>Serviço ${i+1}</h3>
+
+              <p>Apresentação do serviço.</p>
+
+            </article>
+
+          `
+
+        ).join("");
+
       }
 
       const modelos = {
 
-        /* MODELO 01 — PERFIL PESSOAL */
+        /* ==================================
+           MODELO 01 — PERFIL PESSOAL
+           ================================== */
 
         perfil:{
+
           nome:"Perfil pessoal",
+
           marca:"Seu nome",
+
           paginas:[
+
             {
+
               nome:"Início",
+
               conteudo:`
+
                 <div class="demo-profile">
+
                   <div class="demo-avatar">P</div>
+
                   <h2>Olá, seja bem-vindo!</h2>
+
                   <p>
                     Este é meu espaço pessoal na internet.
                     Conheça minha história, meus projetos
                     e minhas publicações.
                   </p>
+
                 </div>
 
                 <div class="demo-grid">
+
                   <article class="demo-card">
                     <h3>Sobre mim</h3>
                     <p>Espaço reservado para sua apresentação pessoal.</p>
                   </article>
+
                   <article class="demo-card">
                     <h3>Meus projetos</h3>
                     <p>Apresente seus trabalhos e suas atividades.</p>
                   </article>
+
                   <article class="demo-card">
                     <h3>Publicações</h3>
                     <p>Compartilhe seus artigos e novidades.</p>
                   </article>
+
                 </div>
+
               `
+
             },
+
             {
+
               nome:"Sobre mim",
+
               conteudo:`
+
                 <h2>Minha história</h2>
-                <div class="demo-image">Espaço para fotografia pessoal</div>
+
+                <div class="demo-image">
+                  Espaço para fotografia pessoal
+                </div>
+
                 <p>
                   Utilize esta página para apresentar
                   sua trajetória, formação, interesses
                   e experiências.
                 </p>
+
               `
+
             },
+
             {
+
               nome:"Artigos",
+
               conteudo:`
+
                 <h2>Minhas publicações</h2>
+
                 <div class="demo-grid">
+
                   <article class="demo-card">
-                    <div class="demo-image">Imagem do artigo</div>
+
+                    <div class="demo-image">
+                      Imagem do artigo
+                    </div>
+
                     <h3>Primeiro artigo</h3>
+
                     <p>Espaço para título e resumo.</p>
+
                   </article>
+
                   <article class="demo-card">
-                    <div class="demo-image">Imagem do artigo</div>
+
+                    <div class="demo-image">
+                      Imagem do artigo
+                    </div>
+
                     <h3>Segundo artigo</h3>
+
                     <p>Espaço para título e resumo.</p>
+
                   </article>
+
                 </div>
+
               `
+
             }
+
           ]
+
         },
 
-        /* MODELO 02 — CATÁLOGO DIGITAL */
+        /* ==================================
+           MODELO 02 — CATÁLOGO DIGITAL
+           ================================== */
 
         catalogo:{
+
           nome:"Catálogo digital",
+
           marca:"Sua marca",
+
           paginas:[
+
             {
+
               nome:"Início",
+
               conteudo:`
+
                 <h2>Conheça nossos produtos</h2>
+
                 <p>
                   Apresente sua marca e receba
                   encomendas diretamente pelo WhatsApp.
                 </p>
-                <div class="demo-image">Espaço para banner promocional</div>
-                <h3 style="margin:25px 0 15px">Produtos em destaque</h3>
-                <div class="demo-grid">${cardsProdutos(3)}</div>
+
+                <div class="demo-image">
+                  Espaço para banner promocional
+                </div>
+
+                <h3 style="margin:25px 0 15px">
+                  Produtos em destaque
+                </h3>
+
+                <div class="demo-grid">
+                  ${cardsProdutos(3)}
+                </div>
+
               `
+
             },
+
             {
+
               nome:"Catálogo",
+
               conteudo:`
+
                 <h2>Nosso catálogo</h2>
+
                 <p>
                   Organize seus produtos com fotografias,
                   preços e informações.
                 </p>
-                <div class="demo-grid">${cardsProdutos(6)}</div>
+
+                <div class="demo-grid">
+                  ${cardsProdutos(6)}
+                </div>
+
               `
+
             },
+
             {
+
               nome:"Contato",
+
               conteudo:`
+
                 <h2>Faça sua encomenda</h2>
+
                 <p>
                   Espaço destinado ao contato,
                   horário de atendimento,
                   informações de encomenda
                   e retirada ou entrega.
                 </p>
-                <span class="demo-button">Contatar pelo WhatsApp</span>
+
+                <span class="demo-button">
+                  Contatar pelo WhatsApp
+                </span>
+
               `
+
             }
+
           ]
+
         },
 
-        /* MODELO 03 — PRESTAÇÃO DE SERVIÇOS */
+        /* ==================================
+           MODELO 03 — PRESTAÇÃO DE SERVIÇOS
+           ================================== */
 
         servicos:{
+
           nome:"Prestação de serviços",
+
           marca:"Sua empresa",
+
           paginas:[
+
             {
+
               nome:"Início",
+
               conteudo:`
+
                 <h2>Sua empresa, seus serviços</h2>
+
                 <p>
                   Apresente seu estabelecimento
                   e mostre aos clientes o que você oferece.
                 </p>
+
                 <div class="demo-image">
                   Espaço para banner ou vídeo de apresentação
                 </div>
-                <h3 style="margin:25px 0 15px">Conheça nossos serviços</h3>
-                <div class="demo-grid">${cardsServicos(3)}</div>
+
+                <h3 style="margin:25px 0 15px">
+                  Conheça nossos serviços
+                </h3>
+
+                <div class="demo-grid">
+                  ${cardsServicos(3)}
+                </div>
+
               `
+
             },
+
             {
+
               nome:"Serviços",
+
               conteudo:`
+
                 <h2>Nossos serviços</h2>
+
                 <p>
                   Apresente as atividades e soluções
                   oferecidas pelo seu estabelecimento.
                 </p>
+
                 <div class="demo-grid">
+
                   <article class="demo-card">
+
                     <h3>Serviço principal</h3>
-                    <p>Descrição, características e condições de atendimento.</p>
+
+                    <p>
+                      Descrição, características e condições de atendimento.
+                    </p>
+
                   </article>
+
                   <article class="demo-card">
+
                     <h3>Serviço adicional</h3>
-                    <p>Informações sobre outros serviços oferecidos.</p>
+
+                    <p>
+                      Informações sobre outros serviços oferecidos.
+                    </p>
+
                   </article>
+
                 </div>
+
               `
+
             },
+
             {
+
               nome:"Sobre",
+
               conteudo:`
+
                 <h2>Conheça nossa empresa</h2>
-                <div class="demo-image">Fotografia do estabelecimento</div>
+
+                <div class="demo-image">
+                  Fotografia do estabelecimento
+                </div>
+
                 <p>
                   Espaço para apresentar a história
                   da empresa, seus profissionais,
                   diferenciais e valores.
                 </p>
+
               `
+
             },
+
             {
+
               nome:"Contato",
+
               conteudo:`
+
                 <h2>Entre em contato</h2>
+
                 <p>
                   Espaço para endereço, horários
                   de funcionamento, canais de atendimento
                   e informações comerciais.
                 </p>
-                <span class="demo-button">Solicitar atendimento pelo WhatsApp</span>
+
+                <span class="demo-button">
+                  Solicitar atendimento pelo WhatsApp
+                </span>
+
               `
+
             }
+
           ]
+
         }
 
       };
 
-      /* CONTROLES DO VISUALIZADOR */
+      /* ======================================
+         10 — CONTROLES DO VISUALIZADOR
+         ====================================== */
 
-      const dialog = document.getElementById("modelDialog");
-      const dialogTitle = document.getElementById("modelDialogTitle");
-      const demoBrand = document.getElementById("demoBrand");
-      const demoNav = document.getElementById("demoNav");
-      const demoContent = document.getElementById("demoContent");
+      const dialog =
+        document.getElementById("modelDialog");
+
+      const dialogTitle =
+        document.getElementById("modelDialogTitle");
+
+      const demoBrand =
+        document.getElementById("demoBrand");
+
+      const demoNav =
+        document.getElementById("demoNav");
+
+      const demoContent =
+        document.getElementById("demoContent");
 
       let modeloAtual = null;
+
       let ultimoBotao = null;
+
       let selecionarAoFechar = false;
 
       function mostrarPagina(indice) {
 
         if(!modeloAtual) return;
 
-        const pagina = modeloAtual.paginas[indice];
+        const pagina =
+          modeloAtual.paginas[indice];
 
         if(!pagina) return;
 
-        demoContent.innerHTML = pagina.conteudo;
+        demoContent.innerHTML =
+          pagina.conteudo;
 
         demoNav.querySelectorAll("button")
           .forEach((botao,i) => {
-            botao.setAttribute("aria-pressed",String(i === indice));
+
+            botao.setAttribute(
+              "aria-pressed",
+              String(i === indice)
+            );
+
           });
 
       }
@@ -3949,21 +5012,36 @@
         if(!modeloAtual) return;
 
         ultimoBotao = botao;
+
         selecionarAoFechar = false;
 
-        dialogTitle.textContent = modeloAtual.nome;
-        demoBrand.textContent = modeloAtual.marca;
+        dialogTitle.textContent =
+          modeloAtual.nome;
+
+        demoBrand.textContent =
+          modeloAtual.marca;
+
         demoNav.replaceChildren();
 
         modeloAtual.paginas.forEach((pagina,i) => {
 
-          const navButton = document.createElement("button");
+          const navButton =
+            document.createElement("button");
 
           navButton.type = "button";
-          navButton.textContent = pagina.nome;
-          navButton.setAttribute("aria-pressed",String(i === 0));
 
-          navButton.addEventListener("click",() => mostrarPagina(i));
+          navButton.textContent =
+            pagina.nome;
+
+          navButton.setAttribute(
+            "aria-pressed",
+            String(i === 0)
+          );
+
+          navButton.addEventListener(
+            "click",
+            () => mostrarPagina(i)
+          );
 
           demoNav.appendChild(navButton);
 
@@ -3972,10 +5050,16 @@
         mostrarPagina(0);
 
         if(typeof dialog.showModal === "function") {
+
           dialog.showModal();
+
         } else {
+
           dialog.setAttribute("open","");
+
         }
+
+        dialog.scrollTop = 0;
 
       }
 
@@ -3985,13 +5069,17 @@
 
           selecionarAoFechar = false;
 
-          seletorModelo.focus({preventScroll:true});
+          seletorModelo.focus({
+            preventScroll:true
+          });
 
           document.getElementById("simulador")
             .scrollIntoView({
-              behavior:window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-              ).matches ? "auto" : "smooth"
+
+              behavior:reducedMotion.matches
+                ? "auto"
+                : "smooth"
+
             });
 
         } else if(ultimoBotao) {
@@ -4007,55 +5095,85 @@
       function fecharModelo() {
 
         if(typeof dialog.close === "function") {
+
           dialog.close();
+
         } else {
+
           dialog.removeAttribute("open");
+
           finalizarModelo();
+
         }
 
       }
 
       document.querySelectorAll("[data-model]")
         .forEach(botao => {
+
           botao.addEventListener("click",() => {
-            abrirModelo(botao.dataset.model,botao);
+
+            abrirModelo(
+              botao.dataset.model,
+              botao
+            );
+
           });
+
         });
 
       document.getElementById("closeModel")
-        .addEventListener("click",fecharModelo);
+        .addEventListener(
+          "click",
+          fecharModelo
+        );
 
       document.getElementById("backModels")
-        .addEventListener("click",fecharModelo);
+        .addEventListener(
+          "click",
+          fecharModelo
+        );
 
-      dialog.addEventListener("close",finalizarModelo);
+      dialog.addEventListener(
+        "close",
+        finalizarModelo
+      );
 
       dialog.addEventListener("click",evento => {
 
         if(evento.target === dialog) {
 
-          const rect = dialog.getBoundingClientRect();
+          const rect =
+            dialog.getBoundingClientRect();
 
           const fora =
+
             evento.clientX < rect.left ||
             evento.clientX > rect.right ||
             evento.clientY < rect.top ||
             evento.clientY > rect.bottom;
 
-          if(fora) fecharModelo();
+          if(fora) {
+
+            fecharModelo();
+
+          }
 
         }
 
       });
 
-      /* ESCOLHER MODELO NO SIMULADOR */
+      /* ======================================
+         11 — ESCOLHER MODELO NO SIMULADOR
+         ====================================== */
 
       document.getElementById("chooseModel")
         .addEventListener("click",() => {
 
           if(!modeloAtual) return;
 
-          seletorModelo.value = modeloAtual.nome;
+          seletorModelo.value =
+            modeloAtual.nome;
 
           atualizarOrcamento();
 
@@ -4065,33 +5183,63 @@
 
         });
 
-      /* MENU MOBILE */
+      /* ======================================
+         12 — MENU MOBILE
+         ====================================== */
 
-      const menu = document.querySelector(".mobile-menu");
+      const menu =
+        document.querySelector(".mobile-menu");
 
-      menu.querySelectorAll("nav a")
-        .forEach(link => {
+      if(menu) {
 
-          link.addEventListener("click",() => {
-            menu.open = false;
+        menu.querySelectorAll("nav a")
+          .forEach(link => {
+
+            link.addEventListener("click",() => {
+
+              menu.open = false;
+
+            });
+
           });
 
-        });
+        document.addEventListener(
+          "keydown",
+          evento => {
 
-      document.addEventListener("keydown",evento => {
-        if(evento.key === "Escape") {
-          menu.open = false;
-        }
-      });
+            if(evento.key === "Escape" && menu.open) {
 
-      document.addEventListener("click",evento => {
-        if(menu.open && !menu.contains(evento.target)) {
-          menu.open = false;
-        }
-      });
+              menu.open = false;
+
+              if(!dialog.open) {
+
+                menu.querySelector("summary").focus();
+
+              }
+
+            }
+
+          }
+        );
+
+        document.addEventListener(
+          "click",
+          evento => {
+
+            if(menu.open && !menu.contains(evento.target)) {
+
+              menu.open = false;
+
+            }
+
+          }
+        );
+
+      }
 
     })();
+
   </script>
 
 </body>
-                      </html>
+                              </html>
