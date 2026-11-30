@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>HYPERBOREA — Ícone X</title>
+  <rect x="52" y="52" width="920" height="920" rx="230" fill="#000000"/>
+  <rect x="64" y="64" width="896" height="896" rx="218" fill="none" stroke="#FAC002" stroke-width="18"/>
+  <path fill="#F4EEE3" fill-rule="evenodd" transform="translate(228 248) scale(22)" d="M18.901 1.153 H22.581 L14.541 10.343 L24 22.846 H16.594 L10.794 15.262 L4.154 22.846 H.47 L9.07 13.011 L0 1.154 H7.594 L12.837 8.086 Z M17.61 20.644 H19.649 L6.488 3.24 H4.3 Z"/>
+  <path fill="#FAC002" fill-rule="evenodd" transform="translate(755 512)" d="M0 -78 L14 -25 L40 -40 L25 -14 L78 0 L25 14 L40 40 L14 25 L0 78 L-14 25 L-40 40 L-25 14 L-78 0 L-25 -14 L-40 -40 L-14 -25 Z M0 -15 L15 0 L0 15 L-15 0 Z"/>
+</svg>

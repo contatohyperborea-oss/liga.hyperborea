@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+  <title>HYPERBOREA — Paleta Boreal</title>
+  <desc>Paleta artística monocromática com cinco amostras, abertura para o polegar e estrela do Norte. Âmbar Solar, recortes transparentes.</desc>
+  <g fill="#FAC002">
+    <path id="paleta" fill-rule="evenodd" d="
+      M251 62 C155 57 72 110 48 202 C21 307 78 400 173 434 C264 467 377 441 435 375 C471 334 477 283 438 261 C417 249 388 251 369 235 C349 218 354 193 372 173 C389 154 413 137 406 113 C394 77 321 58 251 62 Z
+      M298 115 C314 99 338 98 350 110 C363 123 356 142 340 153 C324 165 303 163 292 150 C282 139 286 127 298 115 Z
+      M181 104 A28 28 0 1 1 181 160 A28 28 0 1 1 181 104 Z
+      M111 174 A28 28 0 1 1 111 230 A28 28 0 1 1 111 174 Z
+      M111 264 A28 28 0 1 1 111 320 A28 28 0 1 1 111 264 Z
+      M176 337 A28 28 0 1 1 176 393 A28 28 0 1 1 176 337 Z
+      M270 358 A28 28 0 1 1 270 414 A28 28 0 1 1 270 358 Z
+      M269 171 L283 232 L319 208 L296 246 L358 260 L296 274 L319 312 L283 288 L269 349 L255 288 L219 312 L242 274 L180 260 L242 246 L219 208 L255 232 Z"/>
+    <path id="nucleo-solar" d="M269 245 L284 260 L269 275 L254 260 Z"/>
+  </g>
+</svg>

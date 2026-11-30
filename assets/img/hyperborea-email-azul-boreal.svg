@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>HYPERBOREA — E-mail Azul Boreal</title>
+<rect x="52" y="52" width="920" height="920" rx="230" fill="#002161"/>
+<rect x="64" y="64" width="896" height="896" rx="218" fill="none" stroke="#FAC002" stroke-width="18"/>
+<g fill="none" stroke="#F4EEE3" stroke-width="48" stroke-linecap="round" stroke-linejoin="round">
+<rect x="214" y="300" width="596" height="424" rx="64"/>
+<path d="M246 330 L512 552 L778 330 M244 694 L415 543 M780 694 L609 543"/>
+</g>
+<circle cx="512" cy="552" r="88" fill="#002161" stroke="#FAC002" stroke-width="10"/>
+<path fill="#FAC002" fill-rule="evenodd" d="M512 477 L525 529 L557 507 L535 539 L587 552 L535 565 L557 597 L525 575 L512 627 L499 575 L467 597 L489 565 L437 552 L489 539 L467 507 L499 529 Z M512 538 L526 552 L512 566 L498 552 Z"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="904" y2="944" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6B223B"/>
+      <stop offset="0.48" stop-color="#601F34"/>
+      <stop offset="1" stop-color="#3C0F1E"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2A0814" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- App tile -->
+  <rect x="52" y="52" width="920" height="920" rx="230" fill="url(#bg)"/>
+  <rect x="64" y="64" width="896" height="896" rx="218" stroke="#FAC002" stroke-width="18" fill="none"/>
+
+  <!-- Hyperborea instagram camera frame -->
+  <g filter="url(#shadow)">
+    <rect x="218" y="218" width="588" height="588" rx="168" stroke="#F4EEE3" stroke-width="54" fill="none"/>
+    <circle cx="714" cy="312" r="42" fill="#F4EEE3"/>
+    <circle cx="512" cy="512" r="154" stroke="#F4EEE3" stroke-width="44" fill="none"/>
+  </g>
+
+  <!-- Solar compass / north star as Hyperborea signature inside lens -->
+  <g transform="translate(512 512)">
+    <circle r="22" fill="#FAC002"/>
+    <path d="M0 -118 L20 -28 L0 -46 L-20 -28 Z" fill="#FAC002"/>
+    <path d="M118 0 L28 20 L46 0 L28 -20 Z" fill="#FAC002"/>
+    <path d="M0 118 L-20 28 L0 46 L20 28 Z" fill="#FAC002"/>
+    <path d="M-118 0 L-28 -20 L-46 0 L-28 20 Z" fill="#FAC002"/>
+    <path d="M65 -65 L24 -18 L18 -24 Z" fill="#FAC002"/>
+    <path d="M65 65 L18 24 L24 18 Z" fill="#FAC002"/>
+    <path d="M-65 65 L-24 18 L-18 24 Z" fill="#FAC002"/>
+    <path d="M-65 -65 L-18 -24 L-24 -18 Z" fill="#FAC002"/>
+  </g>
+</svg>
