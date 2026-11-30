@@ -1066,6 +1066,71 @@
       }
     }
 
+    /* HYPERBOREA — FUNDO AUDIOVISUAL */
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    url("/assets/img/camera-video.svg"),
+    url("/assets/img/claquete.svg"),
+    url("/assets/img/filme.svg"),
+    url("/assets/img/play.svg"),
+    url("/assets/img/microfone.svg");
+
+  background-position:
+    right -60px top 5%,
+    left -60px top 25%,
+    right -60px top 45%,
+    left -60px top 65%,
+    right -60px top 85%;
+
+  background-size:
+    380px auto,
+    320px auto,
+    360px auto,
+    280px auto,
+    320px auto;
+
+  background-repeat: no-repeat;
+
+  opacity: .16;
+}
+
+/* FUNDO AUDIOVISUAL — MOBILE */
+
+@media (max-width: 850px) {
+
+  body::before {
+
+    background-position:
+      right -30px top 5%,
+      left -30px top 25%,
+      right -30px top 45%,
+      left -30px top 65%,
+      right -30px top 85%;
+
+    background-size:
+      190px auto,
+      160px auto,
+      180px auto,
+      140px auto,
+      160px auto;
+
+    opacity: .12;
+  }
+
+}
+
   </style>
 </head>
 
