@@ -1526,7 +1526,7 @@
   }
 
 }
-    /* HYPERBOREA — FUNDO DECORATIVO */
+/* HYPERBOREA — FUNDO DECORATIVO */
 
 .site-background::before {
   content: "";
@@ -1535,23 +1535,62 @@
   pointer-events: none;
 
   background-image:
+    url("/assets/img/elementos/bussola-solar.svg"),
+    url("/assets/img/elementos/montanhas.svg"),
+    url("/assets/img/elementos/portal-grego.svg"),
+    url("/assets/img/elementos/templo-grego.svg"),
+    url("/assets/img/elementos/rosa-solar.svg"),
+    url("/assets/img/elementos/ornamento-linear.svg"),
     url("/assets/img/monograma-h.svg");
 
-  background-repeat: repeat-y;
-  background-position: right 180px;
-  background-size: 380px auto;
+  background-position:
+    right -60px top 100px,
+    left -90px top 650px,
+    right -70px top 1200px,
+    left -80px top 1750px,
+    right -50px top 2300px,
+    left top 2850px,
+    right -60px top 3400px;
 
-  opacity: .07;
+  background-size:
+    420px auto,
+    460px auto,
+    350px auto,
+    400px auto,
+    320px auto,
+    500px auto,
+    300px auto;
+
+  background-repeat: no-repeat;
+
+  opacity: .08;
 }
 
-/* ADAPTAÇÃO PARA MOBILE */
+/* HYPERBOREA — FUNDO MOBILE */
 
 @media (max-width: 850px) {
 
   .site-background::before {
-    background-size: 180px auto;
-    background-position: right 100px;
-    opacity: .05;
+
+    background-position:
+      right -40px top 80px,
+      left -45px top 450px,
+      right -35px top 850px,
+      left -40px top 1250px,
+      right -30px top 1650px,
+      left top 2050px,
+      right -30px top 2450px;
+
+    background-size:
+      200px auto,
+      230px auto,
+      180px auto,
+      210px auto,
+      160px auto,
+      250px auto,
+      150px auto;
+
+    opacity: .06;
   }
 
 }
