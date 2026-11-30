@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1248" height="1248" viewBox="0 0 1248 1248">
+  <title>HYPERBOREA — Bússola do Norte</title>
+  <desc>Rosa dos ventos vetorial monocromática. Dourado Solar, fundo e recortes transparentes.</desc>
+  <g fill="#F7AE08">
+    <path id="letra-n" d="M555 40 H596 L664 119 V65 Q664 52 648 50 V40 H695 V50 Q679 52 679 65 V163 H666 L585 68 V133 Q585 147 603 148 V158 H555 V148 Q570 147 570 133 V59 Q570 51 555 50 Z"/>
+    <path id="anel" fill-rule="evenodd" d="M623 233 A426 433 0 1 1 623 1099 A426 433 0 1 1 623 233 Z M623 267 A392 399 0 1 0 623 1065 A392 399 0 1 0 623 267 Z"/>
+    <path id="norte" d="M623 170 L664 242 L623 292 L582 242 Z"/>
+    <path id="leste" d="M1094 666 L1030 707 L983 666 L1030 625 Z"/>
+    <path id="sul" d="M623 1155 L582 1083 L623 1033 L664 1083 Z"/>
+    <path id="oeste" d="M148 666 L212 625 L259 666 L212 707 Z"/>
+    <path id="rosa-dos-ventos" fill-rule="evenodd" d="M623 263 L694 545 L851 445 L749 610 L999 666 L749 725 L849 885 L688 794 L623 1071 L554 793 L398 885 L500 726 L247 666 L500 609 L395 445 L553 545 Z
+      M621 664 L376 664 L525 620 L473 525 L562 597 Z
+      M624 660 L624 423 L657 602 L773 523 L721 620 L870 664 L628 664 Z
+      M625 668 L667 759 L777 818 L704 738 Z
+      M620 668 L621 951 L571 762 L472 818 L548 737 Z"/>
+  </g>
+</svg>
