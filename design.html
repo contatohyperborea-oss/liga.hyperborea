@@ -12,8 +12,9 @@
   <link rel="icon" href="/assets/img/monograma-h.svg" type="image/svg+xml">
 
   <style>
+
     /* ========================================
-       HYPERBOREA — PALETA DE CORES
+       PALETA OFICIAL — HYPERBOREA
        ======================================== */
 
     :root {
@@ -25,6 +26,7 @@
       --marmore-grego:#F5EFE4;
       --branco-polar:#FEF9EF;
       --marfim:#FEF7EE;
+      --ambar-solar:#FAC002;
       --dourado-solar:#F7AE08;
       --dourado-radar:#C68301;
       --dourado-contraste:#805400;
@@ -32,9 +34,12 @@
       --suave:rgba(0,0,0,.78);
       --linha:rgba(129,1,35,.22);
       --linha-solar:rgba(198,131,1,.35);
+      --opacidade-decorativa:.10;
     }
 
-    /* CONFIGURAÇÕES GERAIS */
+    /* ========================================
+       CONFIGURAÇÕES GERAIS
+       ======================================== */
 
     *,*::before,*::after {
       box-sizing:border-box;
@@ -47,17 +52,40 @@
 
     body {
       margin:0;
+      min-width:320px;
+      position:relative;
+      isolation:isolate;
+      overflow-x:clip;
       background:var(--marmore-grego);
       color:var(--texto);
       font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
     }
 
-    img {display:block;max-width:100%}
-    a {color:inherit;text-decoration:none}
-    button,summary {cursor:pointer}
-    button {font:inherit}
-    [hidden] {display:none!important}
-    h1,h2,h3,h4,p {margin:0}
+    img {
+      display:block;
+      max-width:100%;
+    }
+
+    a {
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button,summary {
+      cursor:pointer;
+    }
+
+    button {
+      font:inherit;
+    }
+
+    [hidden] {
+      display:none!important;
+    }
+
+    h1,h2,h3,h4,p {
+      margin:0;
+    }
 
     h1,h2,h3,h4 {
       font-family:Georgia,"Times New Roman",serif;
@@ -99,9 +127,50 @@
       color:var(--preto);
     }
 
-    .skip:focus {top:10px}
+    .skip:focus {
+      top:10px;
+    }
 
-    /* ÁREAS ESCURAS — CONTRASTE */
+    /* ========================================
+       FUNDO DECORATIVO — DESIGN E IDENTIDADE
+       ======================================== */
+
+    body::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+
+      background-image:
+        url("/assets/img/hyperborea-cartao-polar-v2.svg"),
+        url("/assets/img/hyperborea-selo-identidade.svg"),
+        url("/assets/img/hyperborea-paleta-boreal.svg"),
+        url("/assets/img/lapis-solar.svg"),
+        url("/assets/img/hyperborea-quadros-criacao.svg");
+
+      background-position:
+        right -60px top 5%,
+        left -60px top 25%,
+        right -60px top 45%,
+        left -60px top 65%,
+        right -60px top 85%;
+
+      background-size:
+        380px auto,
+        340px auto,
+        380px auto,
+        300px auto,
+        420px auto;
+
+      background-repeat:no-repeat;
+
+      opacity:var(--opacidade-decorativa);
+    }
+
+    /* ========================================
+       CONTRASTE — ÁREAS ESCURAS
+       ======================================== */
 
     .site-header,
     .hero,
@@ -160,12 +229,14 @@
       display:inline-flex;
       align-items:center;
       gap:12px;
+      min-width:0;
       color:var(--marfim);
     }
 
     .brand img {
       width:43px;
       height:48px;
+      flex:none;
       object-fit:contain;
     }
 
@@ -173,6 +244,7 @@
       display:block;
       font:600 clamp(.99rem,2vw,1.45rem) Georgia,serif;
       letter-spacing:.16em;
+      white-space:nowrap;
     }
 
     .brand small {
@@ -205,6 +277,7 @@
     .mobile-menu {
       display:none;
       position:relative;
+      flex:none;
     }
 
     .mobile-menu summary {
@@ -229,6 +302,7 @@
       gap:8px;
       padding:12px;
       max-height:75vh;
+      max-height:75dvh;
       overflow-y:auto;
       background:var(--preto);
       border:1px solid var(--dourado-radar);
@@ -247,7 +321,8 @@
       font-size:.85rem;
     }
 
-    .mobile-menu nav a:hover {
+    .mobile-menu nav a:hover,
+    .mobile-menu nav a:focus-visible {
       background:var(--vinho);
       border-color:var(--dourado-solar);
     }
@@ -332,7 +407,9 @@
       font-size:.75rem;
     }
 
-    /* BOTÕES */
+    /* ========================================
+       BOTÕES
+       ======================================== */
 
     .btn {
       display:inline-flex;
@@ -416,6 +493,7 @@
       font-size:clamp(1.15rem,2.2vw,1.55rem);
       line-height:1.2;
       margin-bottom:12px;
+      overflow-wrap:anywhere;
     }
 
     .service-description {
@@ -659,7 +737,7 @@
       margin-top:23px;
     }
 
-    /* REALIZAÇÕES E ESTUDOS VISUAIS */
+    /* REALIZAÇÕES */
 
     .art-marajoara {
       background:var(--marfim);
@@ -871,6 +949,7 @@
       font-size:1.25rem;
       font-weight:700;
       line-height:1.2;
+      flex:none;
     }
 
     .included-item h3 {
@@ -1068,6 +1147,7 @@
     .contact-panel .btn img {
       width:27px;
       height:27px;
+      flex:none;
       object-fit:contain;
     }
 
@@ -1095,7 +1175,9 @@
       color:var(--dourado-solar);
     }
 
-    /* WHATSAPP FLUTUANTE */
+    /* ========================================
+       WHATSAPP FLUTUANTE
+       ======================================== */
 
     .whatsapp {
       position:fixed;
@@ -1123,15 +1205,46 @@
     }
 
     /* ========================================
-       RESPONSIVIDADE — TABLET
+       RESPONSIVIDADE — MENU
        ======================================== */
 
     @media(max-width:1000px) {
-      .nav-links {display:none}
-      .mobile-menu {display:block}
+
+      .nav-links {
+        display:none;
+      }
+
+      .mobile-menu {
+        display:block;
+      }
+
     }
 
+    /* ========================================
+       RESPONSIVIDADE — TABLET E MOBILE
+       ======================================== */
+
     @media(max-width:850px) {
+
+      /* FUNDO DECORATIVO */
+
+      body::before {
+
+        background-position:
+          right -30px top 5%,
+          left -30px top 25%,
+          right -30px top 45%,
+          left -30px top 65%,
+          right -30px top 85%;
+
+        background-size:
+          190px auto,
+          170px auto,
+          190px auto,
+          150px auto,
+          210px auto;
+
+      }
 
       .service-grid,
       .portfolio-grid,
@@ -1142,12 +1255,14 @@
     }
 
     /* ========================================
-       RESPONSIVIDADE — CELULAR
+       RESPONSIVIDADE — SMARTPHONES
        ======================================== */
 
     @media(max-width:570px) {
 
-      html {scroll-padding-top:80px}
+      html {
+        scroll-padding-top:80px;
+      }
 
       .container {
         width:calc(100% - 28px);
@@ -1158,10 +1273,23 @@
         gap:10px;
       }
 
-      .brand {gap:8px}
-      .brand img {width:35px;height:42px}
-      .brand strong {font-size:1.02rem;letter-spacing:.13em}
-      .brand small {font-size:.48rem}
+      .brand {
+        gap:8px;
+      }
+
+      .brand img {
+        width:35px;
+        height:42px;
+      }
+
+      .brand strong {
+        font-size:1.02rem;
+        letter-spacing:.13em;
+      }
+
+      .brand small {
+        font-size:.48rem;
+      }
 
       .page-content {
         gap:18px;
@@ -1180,7 +1308,9 @@
         font-size:clamp(2rem,8vw,2.6rem);
       }
 
-      .hero-info {gap:6px}
+      .hero-info {
+        gap:6px;
+      }
 
       .hero-info span {
         font-size:.65rem;
@@ -1201,15 +1331,22 @@
         letter-spacing:.05em;
       }
 
-      .service-card h3 {font-size:1.08rem}
+      .service-card h3 {
+        font-size:1.08rem;
+      }
 
       .service-description {
         font-size:.75rem;
         line-height:1.6;
       }
 
-      .service-price {font-size:1.55rem}
-      .service-unit {font-size:.65rem}
+      .service-price {
+        font-size:1.55rem;
+      }
+
+      .service-unit {
+        font-size:.65rem;
+      }
 
       .service-card .btn {
         font-size:.75rem;
@@ -1228,41 +1365,85 @@
         gap:17px;
       }
 
-      .print-icon {width:30px;height:30px}
-      .print-copy p {font-size:.79rem}
+      .print-icon {
+        width:30px;
+        height:30px;
+      }
 
-      .filters {gap:6px}
+      .print-copy p {
+        font-size:.79rem;
+      }
+
+      .filters {
+        gap:6px;
+      }
 
       .filter {
         font-size:.70rem;
         padding:9px 10px;
       }
 
-      .work-art {padding:9px}
-      .work-caption {padding:12px 10px}
-      .work-category {font-size:.53rem}
-      .work-caption h3 {font-size:1.05rem}
-      .work-caption p {font-size:.74rem}
+      .work-art {
+        padding:9px;
+      }
+
+      .work-caption {
+        padding:12px 10px;
+      }
+
+      .work-category {
+        font-size:.53rem;
+      }
+
+      .work-caption h3 {
+        font-size:1.05rem;
+      }
+
+      .work-caption p {
+        font-size:.74rem;
+      }
 
       .art-hyperborea img {
         width:43px;
         height:50px;
       }
 
-      .art-hyperborea strong {font-size:.70rem}
-      .art-hyperborea small {font-size:.40rem}
-      .banner-demo {padding:10px 7px}
+      .art-hyperborea strong {
+        font-size:.70rem;
+      }
+
+      .art-hyperborea small {
+        font-size:.40rem;
+      }
+
+      .banner-demo {
+        padding:10px 7px;
+      }
 
       .included-grid,
       .departments-grid {
         grid-template-columns:1fr;
       }
 
-      .steps {gap:9px}
-      .step {padding:16px 12px}
-      .step h3 {font-size:1.05rem}
-      .step p {font-size:.77rem}
-      .department-card {padding:21px}
+      .steps {
+        gap:9px;
+      }
+
+      .step {
+        padding:16px 12px;
+      }
+
+      .step h3 {
+        font-size:1.05rem;
+      }
+
+      .step p {
+        font-size:.77rem;
+      }
+
+      .department-card {
+        padding:21px;
+      }
 
       .contact-panel {
         padding:27px 16px;
@@ -1280,11 +1461,15 @@
       .whatsapp {
         width:60px;
         height:60px;
-        right:14px;
-        bottom:14px;
+        right:calc(14px + env(safe-area-inset-right,0px));
+        bottom:calc(14px + env(safe-area-inset-bottom,0px));
       }
 
     }
+
+    /* ========================================
+       SMARTPHONES COM TELAS MENORES
+       ======================================== */
 
     @media(max-width:340px) {
 
@@ -1293,18 +1478,33 @@
         grid-template-columns:1fr;
       }
 
-      .brand {gap:7px}
-      .brand strong {font-size:.88rem}
-      .brand small {font-size:.42rem}
-      .mobile-menu summary {padding:9px}
+      .brand {
+        gap:7px;
+      }
+
+      .brand strong {
+        font-size:.88rem;
+      }
+
+      .brand small {
+        font-size:.42rem;
+      }
+
+      .mobile-menu summary {
+        padding:9px;
+      }
 
     }
 
-    /* ACESSIBILIDADE */
+    /* ========================================
+       ACESSIBILIDADE
+       ======================================== */
 
     @media(prefers-reduced-motion:reduce) {
 
-      html {scroll-behavior:auto}
+      html {
+        scroll-behavior:auto;
+      }
 
       *,*::before,*::after {
         transition-duration:.01ms!important;
@@ -1327,13 +1527,17 @@
        ====================================== -->
 
   <header class="site-header">
+
     <div class="container nav-row">
 
-      <a class="brand" href="/index.html"
+      <a class="brand"
+         href="/index.html"
          aria-label="HYPERBOREA — voltar ao início">
 
         <img src="/assets/img/monograma-h.svg"
-             alt="" width="43" height="48">
+             alt=""
+             width="43"
+             height="48">
 
         <span>
           <strong>HYPERBOREA</strong>
@@ -1342,7 +1546,10 @@
 
       </a>
 
-      <nav class="nav-links" aria-label="Menu principal">
+      <!-- MENU DESKTOP -->
+
+      <nav class="nav-links"
+           aria-label="Menu principal">
 
         <a href="/index.html">Início</a>
         <a href="#servicos">Preços</a>
@@ -1352,6 +1559,8 @@
         <a class="nav-cta" href="#contato">Contratar</a>
 
       </nav>
+
+      <!-- MENU MOBILE -->
 
       <details class="mobile-menu">
 
@@ -1374,6 +1583,7 @@
       </details>
 
     </div>
+
   </header>
 
   <main class="container page-content" id="conteudo">
@@ -1412,7 +1622,8 @@
          01 — SERVIÇOS E VALORES
          ====================================== -->
 
-    <section class="content-panel" id="servicos"
+    <section class="content-panel"
+             id="servicos"
              aria-labelledby="servicesTitle">
 
       <div class="panel-heading">
@@ -1436,7 +1647,9 @@
 
         <article class="service-card" id="logotipo">
 
-          <span class="service-type">01 / MARCA</span>
+          <span class="service-type">
+            01 / MARCA
+          </span>
 
           <h3>Logotipo profissional</h3>
 
@@ -1448,13 +1661,19 @@
           </p>
 
           <p class="service-price">R$ 50,00</p>
-          <p class="service-unit">Por logotipo</p>
+
+          <p class="service-unit">
+            Por logotipo
+          </p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank" rel="noopener noreferrer"
+             target="_blank"
+             rel="noopener noreferrer"
              aria-label="Contratar logotipo por 50 reais">
+
             Contratar ↗
+
           </a>
 
         </article>
@@ -1463,7 +1682,9 @@
 
         <article class="service-card" id="banner">
 
-          <span class="service-type">02 / DIGITAL</span>
+          <span class="service-type">
+            02 / DIGITAL
+          </span>
 
           <h3>Banner digital</h3>
 
@@ -1476,13 +1697,19 @@
           </p>
 
           <p class="service-price">R$ 30,00</p>
-          <p class="service-unit">Por banner</p>
+
+          <p class="service-unit">
+            Por banner
+          </p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank" rel="noopener noreferrer"
+             target="_blank"
+             rel="noopener noreferrer"
              aria-label="Contratar banner por 30 reais">
+
             Contratar ↗
+
           </a>
 
         </article>
@@ -1505,13 +1732,19 @@
           </p>
 
           <p class="service-price">R$ 30,00</p>
-          <p class="service-unit">Por arte contratada</p>
+
+          <p class="service-unit">
+            Por arte contratada
+          </p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank" rel="noopener noreferrer"
+             target="_blank"
+             rel="noopener noreferrer"
              aria-label="Contratar cartão de visita por 30 reais">
+
             Contratar ↗
+
           </a>
 
         </article>
@@ -1533,13 +1766,19 @@
           </p>
 
           <p class="service-price">R$ 20,00</p>
-          <p class="service-unit">Por publicação visual</p>
+
+          <p class="service-unit">
+            Por publicação visual
+          </p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank" rel="noopener noreferrer"
+             target="_blank"
+             rel="noopener noreferrer"
              aria-label="Contratar post por 20 reais">
+
             Contratar ↗
+
           </a>
 
         </article>
@@ -1561,13 +1800,19 @@
           </p>
 
           <p class="service-price">R$ 80,00</p>
-          <p class="service-unit">Carrossel com 5 imagens</p>
+
+          <p class="service-unit">
+            Carrossel com 5 imagens
+          </p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank" rel="noopener noreferrer"
+             target="_blank"
+             rel="noopener noreferrer"
              aria-label="Contratar carrossel por 80 reais">
+
             Contratar ↗
+
           </a>
 
         </article>
@@ -1590,13 +1835,19 @@
           </p>
 
           <p class="service-price">R$ 50,00</p>
-          <p class="service-unit">Por arte digital A4</p>
+
+          <p class="service-unit">
+            Por arte digital A4
+          </p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank" rel="noopener noreferrer"
+             target="_blank"
+             rel="noopener noreferrer"
              aria-label="Contratar panfleto digital A4 por 50 reais">
+
             Contratar ↗
+
           </a>
 
         </article>
@@ -1619,13 +1870,19 @@
           </p>
 
           <p class="service-price">R$ 20,00</p>
-          <p class="service-unit">Por elemento contratado</p>
+
+          <p class="service-unit">
+            Por elemento contratado
+          </p>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank" rel="noopener noreferrer"
+             target="_blank"
+             rel="noopener noreferrer"
              aria-label="Contratar elemento gráfico por 20 reais">
+
             Contratar ↗
+
           </a>
 
         </article>
@@ -1633,10 +1890,12 @@
       </div>
 
       <div class="pricing-summary">
+
         <span>1 a 3 dias úteis</span>
         <span>2 rodadas de revisão</span>
         <span>Pagamento via Pix</span>
         <span>Entrega digital</span>
+
       </div>
 
       <p class="pricing-note">
@@ -1651,7 +1910,8 @@
            IMPRESSÃO — A COMBINAR
            ====================================== -->
 
-      <aside class="print-panel" id="impressao"
+      <aside class="print-panel"
+             id="impressao"
              aria-labelledby="printTitle">
 
         <div class="print-copy">
@@ -1694,15 +1954,20 @@
 
           <div class="print-price">
 
-            <strong>Impressão — a combinar</strong>
+            <strong>
+              Impressão — a combinar
+            </strong>
 
-            <small>Mediante consulta e orçamento</small>
+            <small>
+              Mediante consulta e orçamento
+            </small>
 
           </div>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank" rel="noopener noreferrer">
+             target="_blank"
+             rel="noopener noreferrer">
 
             Consultar pelo WhatsApp ↗
 
@@ -1718,7 +1983,8 @@
          02 — PORTFÓLIO DE DESIGN
          ====================================== -->
 
-    <section class="content-panel" id="portfolio"
+    <section class="content-panel"
+             id="portfolio"
              aria-labelledby="portfolioTitle">
 
       <div class="panel-heading">
@@ -1736,54 +2002,89 @@
 
       </div>
 
-      <!-- FILTROS DO PORTFÓLIO -->
+      <!-- FILTROS -->
 
-      <div class="filters" role="group"
+      <div class="filters"
+           role="group"
            aria-label="Categorias do portfólio">
 
-        <button class="filter" type="button"
-                data-filter="todos" aria-pressed="true">
+        <button class="filter"
+                type="button"
+                data-filter="todos"
+                aria-pressed="true">
+
           Todos
+
         </button>
 
-        <button class="filter" type="button"
-                data-filter="logotipo" aria-pressed="false">
+        <button class="filter"
+                type="button"
+                data-filter="logotipo"
+                aria-pressed="false">
+
           Logotipos
+
         </button>
 
-        <button class="filter" type="button"
-                data-filter="banner" aria-pressed="false">
+        <button class="filter"
+                type="button"
+                data-filter="banner"
+                aria-pressed="false">
+
           Banners
+
         </button>
 
-        <button class="filter" type="button"
-                data-filter="cartao" aria-pressed="false">
+        <button class="filter"
+                type="button"
+                data-filter="cartao"
+                aria-pressed="false">
+
           Cartões
+
         </button>
 
-        <button class="filter" type="button"
-                data-filter="social" aria-pressed="false">
+        <button class="filter"
+                type="button"
+                data-filter="social"
+                aria-pressed="false">
+
           Redes sociais
+
         </button>
 
-        <button class="filter" type="button"
-                data-filter="panfleto" aria-pressed="false">
+        <button class="filter"
+                type="button"
+                data-filter="panfleto"
+                aria-pressed="false">
+
           Panfletos
+
         </button>
 
-        <button class="filter" type="button"
-                data-filter="elemento" aria-pressed="false">
+        <button class="filter"
+                type="button"
+                data-filter="elemento"
+                aria-pressed="false">
+
           Elementos gráficos
+
         </button>
 
-        <button class="filter" type="button"
-                data-filter="identidade" aria-pressed="false">
+        <button class="filter"
+                type="button"
+                data-filter="identidade"
+                aria-pressed="false">
+
           Identidade visual
+
         </button>
 
       </div>
 
-      <p class="portfolio-count" id="portfolioCount"
+      <p class="portfolio-count"
+         id="portfolioCount"
+         role="status"
          aria-live="polite"></p>
 
       <div class="portfolio-grid" id="portfolioGrid">
@@ -1798,7 +2099,8 @@
             <img
               src="/assets/img/realizacoes/logo-marajoara-oficial-otimizado1.svg"
               alt="Logotipo do Edifício Marajoara III"
-              loading="lazy" decoding="async">
+              loading="lazy"
+              decoding="async">
 
           </div>
 
@@ -1828,7 +2130,8 @@
 
             <img src="/assets/img/monograma-h.svg"
                  alt="Monograma H da HYPERBOREA"
-                 loading="lazy" decoding="async">
+                 loading="lazy"
+                 decoding="async">
 
             <strong>HYPERBOREA</strong>
 
@@ -1967,11 +2270,25 @@
 
           <div class="work-art art-carousel">
 
-            <div class="carousel-slide"><strong>01</strong></div>
-            <div class="carousel-slide"><strong>02</strong></div>
-            <div class="carousel-slide"><strong>03</strong></div>
-            <div class="carousel-slide"><strong>04</strong></div>
-            <div class="carousel-slide"><strong>05</strong></div>
+            <div class="carousel-slide">
+              <strong>01</strong>
+            </div>
+
+            <div class="carousel-slide">
+              <strong>02</strong>
+            </div>
+
+            <div class="carousel-slide">
+              <strong>03</strong>
+            </div>
+
+            <div class="carousel-slide">
+              <strong>04</strong>
+            </div>
+
+            <div class="carousel-slide">
+              <strong>05</strong>
+            </div>
 
           </div>
 
@@ -2034,7 +2351,8 @@
 
         <article class="work-card"
                  data-category="cartao"
-                 data-pending="true" hidden>
+                 data-pending="true"
+                 hidden>
 
           <div class="work-art art-placeholder">
 
@@ -2067,7 +2385,8 @@
 
         <article class="work-card"
                  data-category="panfleto"
-                 data-pending="true" hidden>
+                 data-pending="true"
+                 hidden>
 
           <div class="work-art art-placeholder">
 
@@ -2100,7 +2419,8 @@
 
         <article class="work-card"
                  data-category="elemento"
-                 data-pending="true" hidden>
+                 data-pending="true"
+                 hidden>
 
           <div class="work-art art-placeholder">
 
@@ -2132,12 +2452,10 @@
       </div>
 
       <p class="portfolio-note">
-
         Os estudos demonstrativos são identificados
         nas respectivas descrições.
         Trabalhos contratados por clientes somente
         são divulgados mediante autorização específica.
-
       </p>
 
     </section>
@@ -2146,7 +2464,8 @@
          03 — O QUE ESTÁ INCLUSO?
          ====================================== -->
 
-    <section class="content-panel" id="incluso"
+    <section class="content-panel"
+             id="incluso"
              aria-labelledby="includedTitle">
 
       <div class="panel-heading">
@@ -2171,12 +2490,15 @@
                 aria-hidden="true">✓</span>
 
           <div>
+
             <h3>Criação profissional</h3>
+
             <p>
               Desenvolvimento da peça visual
               conforme as informações, referências
               e necessidades do cliente.
             </p>
+
           </div>
 
         </article>
@@ -2187,11 +2509,14 @@
                 aria-hidden="true">✓</span>
 
           <div>
+
             <h3>Personalização visual</h3>
+
             <p>
               Composição, cores e tipografia
               alinhadas à identidade da sua marca.
             </p>
+
           </div>
 
         </article>
@@ -2202,13 +2527,16 @@
                 aria-hidden="true">✓</span>
 
           <div>
+
             <h3>Entrega digital</h3>
+
             <p>
               Arquivos nos formatos e dimensões
               definidos durante a contratação.
               Logotipos e elementos vetorizados
               são entregues em SVG.
             </p>
+
           </div>
 
         </article>
@@ -2219,12 +2547,15 @@
                 aria-hidden="true">✓</span>
 
           <div>
+
             <h3>Duas rodadas de revisão</h3>
+
             <p>
               Duas rodadas de ajustes dentro
               da proposta contratada,
               sem cobrança adicional.
             </p>
+
           </div>
 
         </article>
@@ -2235,12 +2566,15 @@
                 aria-hidden="true">✓</span>
 
           <div>
+
             <h3>Inserção de logotipo</h3>
+
             <p>
               Logotipos criados pela HYPERBOREA
               possuem a respectiva inserção inclusa
               no site contratado com nossa agência.
             </p>
+
           </div>
 
         </article>
@@ -2251,12 +2585,15 @@
                 aria-hidden="true">✓</span>
 
           <div>
+
             <h3>Inserção de banner</h3>
+
             <p>
               Banners criados pela HYPERBOREA
               possuem a respectiva inserção inclusa
               no site contratado com nossa agência.
             </p>
+
           </div>
 
         </article>
@@ -2269,7 +2606,8 @@
          04 — COMO CONTRATAR
          ====================================== -->
 
-    <section class="content-panel" id="processo"
+    <section class="content-panel"
+             id="processo"
              aria-labelledby="processTitle">
 
       <div class="panel-heading">
@@ -2352,7 +2690,8 @@
          05 — ESCLARECIMENTOS
          ====================================== -->
 
-    <section class="content-panel" id="duvidas"
+    <section class="content-panel"
+             id="duvidas"
              aria-labelledby="faqTitle">
 
       <div class="panel-heading">
@@ -2372,7 +2711,9 @@
 
         <details>
 
-          <summary>Qual é o prazo de produção?</summary>
+          <summary>
+            Qual é o prazo de produção?
+          </summary>
 
           <p>
             O prazo comercial padrão é de 1 a 3 dias úteis,
@@ -2463,9 +2804,11 @@
             Se você já possui a arte,
             pode contratar apenas a inserção por R$ 5,00
             no departamento de
+
             <a class="gold" href="/sites.html">
               Sites &amp; Web Design.
             </a>
+
           </p>
 
         </details>
@@ -2576,7 +2919,9 @@
 
         <details>
 
-          <summary>Como funcionam as revisões?</summary>
+          <summary>
+            Como funcionam as revisões?
+          </summary>
 
           <p>
             Cada compra inclui duas rodadas de revisão
@@ -2622,7 +2967,9 @@
 
         <details>
 
-          <summary>Qual é a forma de pagamento?</summary>
+          <summary>
+            Qual é a forma de pagamento?
+          </summary>
 
           <p>
             O pagamento é realizado antecipadamente
@@ -2658,7 +3005,8 @@
          06 — OUTROS DEPARTAMENTOS
          ====================================== -->
 
-    <section class="content-panel" id="departamentos"
+    <section class="content-panel"
+             id="departamentos"
              aria-labelledby="departmentsTitle">
 
       <div class="panel-heading">
@@ -2749,7 +3097,8 @@
          CONTRATAÇÃO PELO WHATSAPP
          ====================================== -->
 
-    <section class="contact-panel" id="contato"
+    <section class="contact-panel"
+             id="contato"
              aria-labelledby="contactTitle">
 
       <h2 id="contactTitle">
@@ -2764,10 +3113,13 @@
 
       <a class="btn btn-primary"
          href="https://wa.me/message/FHWOVDSQ3AKCO1"
-         target="_blank" rel="noopener noreferrer">
+         target="_blank"
+         rel="noopener noreferrer">
 
         <img src="/assets/img/whats-icon.svg"
-             alt="" width="27" height="27">
+             alt=""
+             width="27"
+             height="27">
 
         Contatar pelo WhatsApp ↗
 
@@ -2798,15 +3150,20 @@
 
   </footer>
 
-  <!-- WHATSAPP FLUTUANTE -->
+  <!-- ======================================
+       WHATSAPP FLUTUANTE
+       ====================================== -->
 
   <a class="whatsapp"
      href="https://wa.me/message/FHWOVDSQ3AKCO1"
-     target="_blank" rel="noopener noreferrer"
+     target="_blank"
+     rel="noopener noreferrer"
      aria-label="Conversar com a HYPERBOREA pelo WhatsApp">
 
     <img src="/assets/img/whats-icon.svg"
-         alt="" width="48" height="48">
+         alt=""
+         width="48"
+         height="48">
 
   </a>
 
@@ -2820,13 +3177,15 @@
 
       "use strict";
 
-      /* ANO AUTOMÁTICO */
+      /* ======================================
+         01 — ANO AUTOMÁTICO
+         ====================================== */
 
       document.getElementById("ano").textContent =
         new Date().getFullYear();
 
       /* ======================================
-         FILTROS DO PORTFÓLIO
+         02 — FILTROS DO PORTFÓLIO
          ====================================== */
 
       const filters = [
@@ -2898,42 +3257,48 @@
       filtrar("todos");
 
       /* ======================================
-         MENU MOBILE
+         03 — MENU MOBILE
          ====================================== */
 
       const menu =
         document.querySelector(".mobile-menu");
 
-      menu.querySelectorAll("nav a")
-        .forEach(link => {
+      if(menu) {
 
-          link.addEventListener("click",() => {
+        menu.querySelectorAll("nav a")
+          .forEach(link => {
 
-            menu.open = false;
+            link.addEventListener("click",() => {
+
+              menu.open = false;
+
+            });
 
           });
 
+        document.addEventListener("keydown",event => {
+
+          if(event.key === "Escape" && menu.open) {
+
+            menu.open = false;
+
+            menu.querySelector("summary").focus();
+
+          }
+
         });
 
-      document.addEventListener("keydown",event => {
+        document.addEventListener("click",event => {
 
-        if(event.key === "Escape") {
+          if(menu.open && !menu.contains(event.target)) {
 
-          menu.open = false;
+            menu.open = false;
 
-        }
+          }
 
-      });
+        });
 
-      document.addEventListener("click",event => {
-
-        if(menu.open && !menu.contains(event.target)) {
-
-          menu.open = false;
-
-        }
-
-      });
+      }
 
     })();
 
