@@ -1526,6 +1526,35 @@
   }
 
 }
+    /* HYPERBOREA — FUNDO DECORATIVO */
+
+.site-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    url("/assets/img/monograma-h.svg");
+
+  background-repeat: repeat-y;
+  background-position: right 180px;
+  background-size: 380px auto;
+
+  opacity: .07;
+}
+
+/* ADAPTAÇÃO PARA MOBILE */
+
+@media (max-width: 850px) {
+
+  .site-background::before {
+    background-size: 180px auto;
+    background-position: right 100px;
+    opacity: .05;
+  }
+
+}
 
   </style>
 </head>
