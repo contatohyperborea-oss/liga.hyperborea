@@ -289,7 +289,8 @@
 
     /* ========================================
        05 — VÍDEO INSTITUCIONAL
-       YOUTUBE: MRm1aQqorPo
+       ATUALIZAÇÃO: 01/12/2026
+       YOUTUBE: Zl5EbXM6_6A
        ======================================== */
 
     main {
@@ -514,6 +515,7 @@
 
     /* ========================================
        CARTÕES VETORIZADOS ANIMADOS
+       TAMANHO DESKTOP PRESERVADO
        ======================================== */
 
     .card-stage {
@@ -798,6 +800,7 @@
 
     .card-link:focus-visible .card-frame {
       transform:translateY(-10px) scale(1.10);
+
       box-shadow:
         0 30px 65px #000b,
         0 0 0 2px #F7AE08aa,
@@ -1078,7 +1081,7 @@
 
     /* ========================================
        12 — RESPONSIVIDADE TABLET E MOBILE
-       VITRINE COMPACTA DE DEPARTAMENTOS
+       VITRINE COMPACTA COM BANNERS AMPLIADOS
        ======================================== */
 
     @media (max-width:850px) {
@@ -1163,10 +1166,13 @@
         gap:16px;
       }
 
-      /* BANNER VETORIZADO CENTRALIZADO */
+      /* =====================================
+         BANNER VETORIZADO AMPLIADO
+         NOVO TAMANHO MOBILE: ATÉ 280PX
+         ===================================== */
 
       .card-stage {
-        width:min(54vw,200px);
+        width:min(76vw,280px);
         margin-inline:auto;
       }
 
@@ -1189,10 +1195,7 @@
         display:none;
       }
 
-      /*
-        TÍTULOS OCULTOS VISUALMENTE.
-        Preservados para leitores de tela.
-      */
+      /* TÍTULOS PRESERVADOS PARA ACESSIBILIDADE */
 
       .service-copy h3 {
         position:absolute;
@@ -1206,7 +1209,7 @@
         border:0;
       }
 
-      /* BOTÃO SEM INFORMAÇÕES REPETIDAS */
+      /* BOTÃO DE ACESSO AO SERVIÇO */
 
       .service-link {
         margin:0;
@@ -1214,11 +1217,6 @@
         padding:10px 18px;
         font-size:.80rem;
       }
-
-      /*
-        O botão permanece visível.
-        A animação lateral do banner é preservada.
-      */
 
       .motion-enabled .service-copy.copy-reveal {
         opacity:1;
@@ -1346,12 +1344,6 @@
         font-size:2.7rem;
       }
 
-      /*
-        Os departamentos utilizam as regras
-        compactas definidas anteriormente.
-        Não há aumento de padding neste bloco.
-      */
-
       .footer {
         padding-bottom:85px;
       }
@@ -1363,9 +1355,7 @@
 
     }
 
-    /* ========================================
-       SMARTPHONES COM TELAS MENORES
-       ======================================== */
+    /* SMARTPHONES COM TELAS MENORES */
 
     @media (max-width:360px) {
 
@@ -1522,7 +1512,8 @@
     <main>
 
       <!-- =====================================
-           VÍDEO INSTITUCIONAL
+           NOVO VÍDEO INSTITUCIONAL
+           HYPERBOREA — 01/12/2026
            ===================================== -->
 
       <section class="welcome-media"
@@ -1584,7 +1575,7 @@
 
             </p>
 
-            <a href="https://youtu.be/MRm1aQqorPo"
+            <a href="https://youtu.be/Zl5EbXM6_6A"
                target="_blank"
                rel="noopener noreferrer">
 
@@ -2109,9 +2100,9 @@
 
           </a>
 
-          <!-- YOUTUBE -->
+          <!-- YOUTUBE — NOVO VÍDEO INSTITUCIONAL -->
 
-          <a href="https://youtu.be/MRm1aQqorPo"
+          <a href="https://youtu.be/Zl5EbXM6_6A"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="HYPERBOREA no YouTube"
@@ -2326,7 +2317,8 @@
       }
 
       /* =====================================
-         04 — VÍDEO INSTITUCIONAL
+         04 — NOVO VÍDEO INSTITUCIONAL
+         YOUTUBE: Zl5EbXM6_6A
          ===================================== */
 
       const playWelcome =
@@ -2347,7 +2339,7 @@
           "HYPERBOREA — Apresentação Institucional";
 
         player.src =
-          "https://www.youtube.com/embed/MRm1aQqorPo?autoplay=1&playsinline=1&rel=0";
+          "https://www.youtube.com/embed/Zl5EbXM6_6A?autoplay=1&playsinline=1&rel=0";
 
         player.allow =
           "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
