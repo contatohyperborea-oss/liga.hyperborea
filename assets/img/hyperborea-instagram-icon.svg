@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
   <defs>
     <linearGradient id="bg" x1="120" y1="80" x2="904" y2="944" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#6B223B"/>
-      <stop offset="0.48" stop-color="#601F34"/>
-      <stop offset="1" stop-color="#3C0F1E"/>
+      <stop offset="0" stop-color="#005B33"/>
+      <stop offset="0.48" stop-color="#004A29"/>
+      <stop offset="1" stop-color="#002D19"/>
     </linearGradient>
     <filter id="shadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2A0814" flood-opacity="0.28"/>
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#001D10" flood-opacity="0.28"/>
     </filter>
   </defs>
 
