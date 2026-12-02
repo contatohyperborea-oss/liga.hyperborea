@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="720" viewBox="0 0 1080 720">
+  <!-- Arte vetorial provisória; manter este caminho ao trocar pela arte aprovada. -->
+  <defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#001F16"/><stop offset="1" stop-color="#005B33"/></linearGradient></defs>
+  <path d="M0 0H1080V720H0Z" fill="url(#bg)"/>
+  <g fill="none" stroke="#F7AE08"><rect x="24" y="24" width="1032" height="672" opacity=".32"/><g transform="translate(540 360)" stroke-width="3" opacity=".8"><rect x="-165" y="-93" width="330" height="186" rx="16"/><rect x="-144" y="-71" width="288" height="142" rx="8"/><path d="M-22-31 36 0-22 31Z" fill="#F7AE08"/></g></g>
+</svg>
