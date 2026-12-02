@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="640" viewBox="0 0 1920 640">
+  <!-- Arte provisória para testar a proporção. -->
+  <defs><linearGradient id="verde"><stop stop-color="#002B19"/><stop offset="1" stop-color="#005B33"/></linearGradient></defs>
+  <rect width="1920" height="640" fill="url(#verde)"/>
+  <path d="M 0 512 L 1574.3999999999999 0 M 326.40000000000003 640 L 1920 128" stroke="#F7AE08" stroke-opacity=".28" stroke-width="3"/>
+  <g fill="none" stroke="#F7AE08" stroke-opacity=".65" stroke-width="3" transform="translate(960 320)">
+    <circle r="140.8"/><circle r="179.20000000000002" opacity=".45"/>
+    <path d="M -18 -30 L 34 0 -18 30 Z" stroke-linejoin="round"/>
+  </g>
+</svg>
