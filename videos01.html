@@ -258,7 +258,7 @@
       border-color:var(--dourado-solar);
     }
 
-    /* 04 — BANNER DE ENTRADA (PROVISÓRIO) */
+    /* 04 — BANNER DE ENTRADA RESPONSIVO */
 
     .page-content {
       display:grid;
@@ -327,12 +327,7 @@
       );
     }
 
-    /*
-      Espaço para a arte definitiva.
-      Insira o picture no HTML e remova hidden.
-      As dimensões e os nomes dos arquivos
-      serão definidos na etapa visual.
-    */
+    /* SVG responsivo: substitua as artes de teste mantendo os caminhos. */
 
     .hero-art {
       margin:0;
@@ -986,25 +981,21 @@
 
     <!-- =====================================
          BANNER 01 — VÍDEOS COMERCIAIS
-         SUPORTE À FUTURA ARTE SVG
+         ARTE SVG RESPONSIVA
          ===================================== -->
 
     <section class="hero"
              aria-labelledby="heroTitle">
 
-      <div class="hero-art" hidden>
-
-        <!--
-          Reservado para o futuro picture
-          com os SVGs aprovados.
-
-          Após inserir as imagens,
-          remover o atributo hidden.
-
-          Definir width e height
-          conforme as dimensões reais.
-        -->
-
+      <div class="hero-art">
+        <picture>
+          <source media="(max-width: 570px)"
+                  srcset="/assets/img/banner-videos01-mobile.svg"
+                  width="1080" height="720">
+          <img src="/assets/img/banner-videos01-desktop.svg"
+               width="1920" height="640"
+               alt="">
+        </picture>
       </div>
 
       <div class="hero-copy">
