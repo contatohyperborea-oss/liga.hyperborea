@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
@@ -9,10 +10,15 @@
 
   <title>Vídeos Comerciais | HYPERBOREA</title>
 
-  <link rel="icon" href="/assets/img/monograma-h.svg" type="image/svg+xml">
+  <link rel="icon"
+        href="/assets/img/monograma-h.svg"
+        type="image/svg+xml">
 
   <style>
-    /* HYPERBOREA — PALETA OFICIAL */
+
+    /* ========================================
+       HYPERBOREA — PALETA OFICIAL
+       ======================================== */
 
     :root {
       --verde:#005B33;
@@ -29,7 +35,9 @@
       --linha-solar:rgba(198,131,1,.35);
     }
 
-    /* CONFIGURAÇÕES GERAIS */
+    /* ========================================
+       CONFIGURAÇÕES GERAIS
+       ======================================== */
 
     *,*::before,*::after {
       box-sizing:border-box;
@@ -48,12 +56,31 @@
       font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
     }
 
-    img {display:block;max-width:100%}
-    a {color:inherit;text-decoration:none}
-    button,summary {cursor:pointer}
-    button {font:inherit}
-    [hidden] {display:none!important}
-    h1,h2,h3,h4,p {margin:0}
+    img {
+      display:block;
+      max-width:100%;
+    }
+
+    a {
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button,summary {
+      cursor:pointer;
+    }
+
+    button {
+      font:inherit;
+    }
+
+    [hidden] {
+      display:none!important;
+    }
+
+    h1,h2,h3,h4,p {
+      margin:0;
+    }
 
     h1,h2,h3,h4 {
       font-family:Georgia,"Times New Roman",serif;
@@ -85,7 +112,9 @@
       text-transform:uppercase;
     }
 
-    /* ÁREAS ESCURAS — CONTRASTE */
+    /* ========================================
+       ÁREAS ESCURAS — CONTRASTE
+       ======================================== */
 
     .site-header,
     .hero,
@@ -97,6 +126,7 @@
       --suave:rgba(254,249,239,.80);
       --linha:rgba(254,249,239,.22);
       --linha-solar:rgba(247,174,8,.35);
+
       color:var(--texto);
     }
 
@@ -116,7 +146,9 @@
       outline-color:var(--dourado-solar);
     }
 
-    /* CABEÇALHO — PRETO INSTITUCIONAL */
+    /* ========================================
+       CABEÇALHO — PRETO INSTITUCIONAL
+       ======================================== */
 
     .site-header {
       position:sticky;
@@ -179,7 +211,9 @@
       border:1px solid var(--dourado-radar);
     }
 
-    /* MENU MOBILE */
+    /* ========================================
+       MENU MOBILE
+       ======================================== */
 
     .mobile-menu {
       display:none;
@@ -231,7 +265,9 @@
       border-color:var(--dourado-solar);
     }
 
-    /* CONTAINERS — MÁRMORE GREGO */
+    /* ========================================
+       CONTAINERS — MÁRMORE GREGO
+       ======================================== */
 
     .page-content {
       display:grid;
@@ -268,11 +304,17 @@
       margin-right:7px;
     }
 
-    /* ABERTURA COMERCIAL — VERDE */
+    /* ========================================
+       ABERTURA COMERCIAL — VERDE
+       ======================================== */
 
     .hero {
       padding:clamp(26px,5vw,48px);
-      background:linear-gradient(135deg,var(--verde),#002B19);
+      background:linear-gradient(
+        135deg,
+        var(--verde),
+        #002B19
+      );
       border:1px solid var(--dourado-radar);
     }
 
@@ -304,7 +346,9 @@
       font-size:.75rem;
     }
 
-    /* BOTÕES */
+    /* ========================================
+       BOTÕES
+       ======================================== */
 
     .btn {
       display:inline-flex;
@@ -316,7 +360,11 @@
       font-weight:700;
       text-align:center;
       border:1px solid var(--marfim);
-      transition:background .2s,border-color .2s,transform .2s;
+
+      transition:
+        background .2s,
+        border-color .2s,
+        transform .2s;
     }
 
     .btn-primary {
@@ -342,7 +390,9 @@
       border-color:var(--dourado-contraste);
     }
 
-    /* 01 — VALORES E DURAÇÕES */
+    /* ========================================
+       01 — VALORES E DURAÇÕES
+       ======================================== */
 
     .prices-grid {
       display:grid;
@@ -356,7 +406,13 @@
       align-items:center;
       text-align:center;
       padding:25px 15px 18px;
-      background:linear-gradient(145deg,var(--verde),#002B19);
+
+      background:linear-gradient(
+        145deg,
+        var(--verde),
+        #002B19
+      );
+
       border:1px solid var(--dourado-radar);
       transition:transform .25s,border-color .25s;
     }
@@ -428,7 +484,9 @@
       text-align:center;
     }
 
-    /* 02 — PORTFÓLIO DE VÍDEOS */
+    /* ========================================
+       02 — PORTFÓLIO DE VÍDEOS
+       ======================================== */
 
     .format-comparison {
       padding:18px;
@@ -465,7 +523,7 @@
       letter-spacing:.08em;
     }
 
-    /* FILTROS */
+    /* FILTROS DO PORTFÓLIO */
 
     .filters {
       display:flex;
@@ -666,7 +724,9 @@
       text-decoration:underline;
     }
 
-    /* CONTRATAÇÃO PELO WHATSAPP */
+    /* ========================================
+       CONTRATAÇÃO PELO WHATSAPP
+       ======================================== */
 
     .contact-panel {
       padding:clamp(28px,5vw,42px);
@@ -699,7 +759,9 @@
       object-fit:contain;
     }
 
-    /* 03 — O QUE ESTÁ INCLUSO? */
+    /* ========================================
+       03 — O QUE ESTÁ INCLUSO?
+       ======================================== */
 
     .included-grid {
       display:grid;
@@ -735,7 +797,9 @@
       line-height:1.6;
     }
 
-    /* 04 — COMO CONTRATAR */
+    /* ========================================
+       04 — COMO CONTRATAR
+       ======================================== */
 
     .steps {
       display:grid;
@@ -773,7 +837,9 @@
       line-height:1.65;
     }
 
-    /* 05 — ESCLARECIMENTOS */
+    /* ========================================
+       05 — ESCLARECIMENTOS
+       ======================================== */
 
     .faq-list {
       display:grid;
@@ -824,7 +890,9 @@
       line-height:1.8;
     }
 
-    /* RODAPÉ — PRETO INSTITUCIONAL */
+    /* ========================================
+       RODAPÉ — PRETO INSTITUCIONAL
+       ======================================== */
 
     footer {
       border-top:1px solid var(--linha-solar);
@@ -846,7 +914,9 @@
       color:var(--dourado-solar);
     }
 
-    /* WHATSAPP FLUTUANTE */
+    /* ========================================
+       WHATSAPP FLUTUANTE
+       ======================================== */
 
     .whatsapp {
       position:fixed;
@@ -873,7 +943,9 @@
       object-fit:contain;
     }
 
-    /* PLAYER DE VÍDEOS */
+    /* ========================================
+       PLAYER DE VÍDEOS
+       ======================================== */
 
     .player-dialog {
       width:min(900px,calc(100% - 28px));
@@ -955,41 +1027,101 @@
       margin-top:13px;
     }
 
-    /* RESPONSIVIDADE — TABLET */
+    /* ========================================
+       RESPONSIVIDADE — TABLET
+       ======================================== */
 
-    @media(max-width:850px) {
-      .nav-links {display:none}
-      .mobile-menu {display:block}
+    @media (max-width:850px) {
+
+      .nav-links {
+        display:none;
+      }
+
+      .mobile-menu {
+        display:block;
+      }
 
       .prices-grid,
       .steps {
         grid-template-columns:repeat(2,minmax(0,1fr));
       }
+
     }
 
-    /* RESPONSIVIDADE — CELULAR */
+    /* ========================================
+       RESPONSIVIDADE — CELULAR
+       ======================================== */
 
-    @media(max-width:570px) {
-      html {scroll-padding-top:80px}
+    @media (max-width:570px) {
+
+      html {
+        scroll-padding-top:80px;
+      }
 
       .container {
         width:calc(100% - 28px);
       }
 
-      .nav-row {min-height:66px}
-      .brand img {width:35px;height:42px}
-      .brand strong {font-size:1.02rem;letter-spacing:.13em}
-      .brand small {font-size:.48rem}
-      .page-content {gap:18px;padding-top:18px}
-      .content-panel {padding:17px 13px}
-      .hero {padding:26px 19px}
-      .hero h1 {font-size:clamp(2rem,9vw,2.6rem)}
-      .hero-info {gap:6px}
-      .hero-info span {font-size:.65rem;padding:7px 8px}
-      .prices-grid {gap:9px}
-      .price-card {padding:19px 9px 12px}
-      .price-value {font-size:1.58rem}
-      .price-card .btn {font-size:.75rem;padding:11px 5px}
+      .nav-row {
+        min-height:66px;
+      }
+
+      .brand img {
+        width:35px;
+        height:42px;
+      }
+
+      .brand strong {
+        font-size:1.02rem;
+        letter-spacing:.13em;
+      }
+
+      .brand small {
+        font-size:.48rem;
+      }
+
+      .page-content {
+        gap:18px;
+        padding-top:18px;
+      }
+
+      .content-panel {
+        padding:17px 13px;
+      }
+
+      .hero {
+        padding:26px 19px;
+      }
+
+      .hero h1 {
+        font-size:clamp(2rem,9vw,2.6rem);
+      }
+
+      .hero-info {
+        gap:6px;
+      }
+
+      .hero-info span {
+        font-size:.65rem;
+        padding:7px 8px;
+      }
+
+      .prices-grid {
+        gap:9px;
+      }
+
+      .price-card {
+        padding:19px 9px 12px;
+      }
+
+      .price-value {
+        font-size:1.58rem;
+      }
+
+      .price-card .btn {
+        font-size:.75rem;
+        padding:11px 5px;
+      }
 
       .pricing-summary {
         flex-direction:column;
@@ -1003,12 +1135,29 @@
         gap:10px;
       }
 
-      .video-body {padding:12px 10px}
-      .video-category {font-size:.52rem}
-      .video-body h3 {font-size:1.05rem}
-      .video-body p {font-size:.74rem}
-      .video-links {flex-direction:column}
-      .video-links a {font-size:.70rem}
+      .video-body {
+        padding:12px 10px;
+      }
+
+      .video-category {
+        font-size:.52rem;
+      }
+
+      .video-body h3 {
+        font-size:1.05rem;
+      }
+
+      .video-body p {
+        font-size:.74rem;
+      }
+
+      .video-links {
+        flex-direction:column;
+      }
+
+      .video-links a {
+        font-size:.70rem;
+      }
 
       .thumb-format {
         font-size:.49rem;
@@ -1023,15 +1172,42 @@
         font-size:1rem;
       }
 
-      .filters {gap:6px}
-      .filter {font-size:.70rem;padding:9px 10px}
-      .included-grid {grid-template-columns:1fr}
-      .steps {gap:9px}
-      .step {padding:16px 12px}
-      .step h3 {font-size:1.05rem}
-      .step p {font-size:.77rem}
-      .contact-panel {padding:27px 16px}
-      .contact-panel .btn {width:100%}
+      .filters {
+        gap:6px;
+      }
+
+      .filter {
+        font-size:.70rem;
+        padding:9px 10px;
+      }
+
+      .included-grid {
+        grid-template-columns:1fr;
+      }
+
+      .steps {
+        gap:9px;
+      }
+
+      .step {
+        padding:16px 12px;
+      }
+
+      .step h3 {
+        font-size:1.05rem;
+      }
+
+      .step p {
+        font-size:.77rem;
+      }
+
+      .contact-panel {
+        padding:27px 16px;
+      }
+
+      .contact-panel .btn {
+        width:100%;
+      }
 
       .footer-row {
         flex-direction:column;
@@ -1044,101 +1220,134 @@
         right:14px;
         bottom:14px;
       }
+
     }
 
-    @media(max-width:340px) {
-      .brand {gap:7px}
-      .brand strong {font-size:.88rem}
-      .brand small {font-size:.42rem}
-      .mobile-menu summary {padding:9px}
-      .price-value {font-size:1.3rem}
-      .portfolio-grid {grid-template-columns:1fr}
+    /* SMARTPHONES COM TELAS MENORES */
+
+    @media (max-width:340px) {
+
+      .brand {
+        gap:7px;
+      }
+
+      .brand strong {
+        font-size:.88rem;
+      }
+
+      .brand small {
+        font-size:.42rem;
+      }
+
+      .mobile-menu summary {
+        padding:9px;
+      }
+
+      .price-value {
+        font-size:1.3rem;
+      }
+
+      .portfolio-grid {
+        grid-template-columns:1fr;
+      }
+
     }
 
-    /* ACESSIBILIDADE */
+    /* ========================================
+       ACESSIBILIDADE
+       ======================================== */
 
-    @media(prefers-reduced-motion:reduce) {
-      html {scroll-behavior:auto}
+    @media (prefers-reduced-motion:reduce) {
+
+      html {
+        scroll-behavior:auto;
+      }
 
       *,*::before,*::after {
         transition-duration:.01ms!important;
         animation-duration:.01ms!important;
       }
+
     }
 
-    /* HYPERBOREA — FUNDO AUDIOVISUAL */
+    /* ========================================
+       HYPERBOREA — FUNDO AUDIOVISUAL
+       ======================================== */
 
-body {
-  position: relative;
-  isolation: isolate;
-}
+    body {
+      position:relative;
+      isolation:isolate;
+    }
 
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+    body::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
 
-  background-image:
-    url("/assets/img/camera-video.svg"),
-    url("/assets/img/claquete.svg"),
-    url("/assets/img/filme.svg"),
-    url("/assets/img/play.svg"),
-    url("/assets/img/microfone.svg");
+      background-image:
+        url("/assets/img/camera-video.svg"),
+        url("/assets/img/claquete.svg"),
+        url("/assets/img/filme.svg"),
+        url("/assets/img/play.svg"),
+        url("/assets/img/microfone.svg");
 
-  background-position:
-    right -60px top 5%,
-    left -60px top 25%,
-    right -60px top 45%,
-    left -60px top 65%,
-    right -60px top 85%;
+      background-position:
+        right -60px top 5%,
+        left -60px top 25%,
+        right -60px top 45%,
+        left -60px top 65%,
+        right -60px top 85%;
 
-  background-size:
-    380px auto,
-    320px auto,
-    360px auto,
-    280px auto,
-    320px auto;
+      background-size:
+        380px auto,
+        320px auto,
+        360px auto,
+        280px auto,
+        320px auto;
 
-  background-repeat: no-repeat;
+      background-repeat:no-repeat;
+      opacity:.16;
+    }
 
-  opacity: .16;
-}
+    /* FUNDO AUDIOVISUAL — MOBILE */
 
-/* FUNDO AUDIOVISUAL — MOBILE */
+    @media (max-width:850px) {
 
-@media (max-width: 850px) {
+      body::before {
 
-  body::before {
+        background-position:
+          right -30px top 5%,
+          left -30px top 25%,
+          right -30px top 45%,
+          left -30px top 65%,
+          right -30px top 85%;
 
-    background-position:
-      right -30px top 5%,
-      left -30px top 25%,
-      right -30px top 45%,
-      left -30px top 65%,
-      right -30px top 85%;
+        background-size:
+          190px auto,
+          160px auto,
+          180px auto,
+          140px auto,
+          160px auto;
 
-    background-size:
-      190px auto,
-      160px auto,
-      180px auto,
-      140px auto,
-      160px auto;
+        opacity:.12;
+      }
 
-    opacity: .12;
-  }
-
-}
+    }
 
   </style>
+
 </head>
 
 <body>
 
-  <!-- CABEÇALHO -->
+  <!-- =====================================
+       CABEÇALHO
+       ===================================== -->
 
   <header class="site-header">
+
     <div class="container nav-row">
 
       <a class="brand"
@@ -1146,26 +1355,42 @@ body::before {
          aria-label="HYPERBOREA — voltar ao início">
 
         <img src="/assets/img/monograma-h.svg"
-             alt="" width="43" height="48">
+             alt=""
+             width="43"
+             height="48">
 
         <span>
+
           <strong>HYPERBOREA</strong>
+
           <small>AGÊNCIA CRIATIVA</small>
+
         </span>
 
       </a>
+
+      <!-- MENU DESKTOP -->
 
       <nav class="nav-links"
            aria-label="Navegação principal">
 
         <a href="/index.html">Início</a>
+
         <a href="#precos">Preços</a>
+
         <a href="#portfolio">Exemplos</a>
+
         <a href="#incluso">O que está incluso</a>
+
         <a href="#duvidas">Dúvidas</a>
-        <a class="nav-cta" href="#contato">Contratar</a>
+
+        <a class="nav-cta" href="#contato">
+          Contratar
+        </a>
 
       </nav>
+
+      <!-- MENU MOBILE -->
 
       <details class="mobile-menu">
 
@@ -1174,11 +1399,17 @@ body::before {
         <nav aria-label="Navegação móvel">
 
           <a href="/index.html">Início</a>
+
           <a href="#precos">Preços</a>
+
           <a href="#portfolio">Exemplos</a>
+
           <a href="#incluso">O que está incluso</a>
+
           <a href="#processo">Como contratar</a>
+
           <a href="#duvidas">Dúvidas</a>
+
           <a href="#contato">Contratar</a>
 
         </nav>
@@ -1186,19 +1417,25 @@ body::before {
       </details>
 
     </div>
+
   </header>
 
   <main class="container page-content">
 
-    <!-- ABERTURA COMERCIAL -->
+    <!-- =====================================
+         ABERTURA COMERCIAL
+         ===================================== -->
 
-    <section class="hero" aria-labelledby="heroTitle">
+    <section class="hero"
+             aria-labelledby="heroTitle">
 
       <p class="eyebrow">
         HYPERBOREA · PRODUÇÃO AUDIOVISUAL
       </p>
 
-      <h1 id="heroTitle">Vídeos Comerciais</h1>
+      <h1 id="heroTitle">
+        Vídeos Comerciais
+      </h1>
 
       <p class="lead">
         Produção de vídeos comerciais com roteiro,
@@ -1208,15 +1445,22 @@ body::before {
       </p>
 
       <div class="hero-info">
+
         <span>15 SEGUNDOS A 2 MINUTOS</span>
+
         <span>A PARTIR DE R$ 30</span>
+
         <span>1 A 3 DIAS ÚTEIS</span>
+
         <span>ENTREGA DIGITAL</span>
+
       </div>
 
     </section>
 
-    <!-- 01 — VALORES E DURAÇÕES -->
+    <!-- =====================================
+         01 — VALORES E DURAÇÕES
+         ===================================== -->
 
     <section class="content-panel"
              id="precos"
@@ -1225,80 +1469,131 @@ body::before {
       <div class="panel-heading">
 
         <h2 id="pricingTitle">
+
           <span class="section-number">01</span>
+
           Valores e durações
+
         </h2>
 
         <p>
           Escolha a duração do seu vídeo comercial.
-          Preços fixos, independentemente
-          do tamanho da sua empresa.
+          Preços fixos, independentemente do tamanho
+          da sua empresa.
         </p>
 
       </div>
 
       <div class="prices-grid">
 
+        <!-- 15 SEGUNDOS -->
+
         <article class="price-card">
 
-          <h3 class="price-duration">15 segundos</h3>
-          <p class="price-value">R$ 30,00</p>
-          <p class="price-unit">Por vídeo</p>
+          <h3 class="price-duration">
+            15 segundos
+          </h3>
+
+          <p class="price-value">
+            R$ 30,00
+          </p>
+
+          <p class="price-unit">
+            Por vídeo
+          </p>
 
           <a class="btn"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Contratar vídeo de 15 segundos por 30 reais">
+
             Contratar ↗
+
           </a>
 
         </article>
 
+        <!-- 30 SEGUNDOS -->
+
         <article class="price-card">
 
-          <h3 class="price-duration">30 segundos</h3>
-          <p class="price-value">R$ 60,00</p>
-          <p class="price-unit">Por vídeo</p>
+          <h3 class="price-duration">
+            30 segundos
+          </h3>
+
+          <p class="price-value">
+            R$ 60,00
+          </p>
+
+          <p class="price-unit">
+            Por vídeo
+          </p>
 
           <a class="btn"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Contratar vídeo de 30 segundos por 60 reais">
+
             Contratar ↗
+
           </a>
 
         </article>
 
+        <!-- 1 MINUTO -->
+
         <article class="price-card">
 
-          <h3 class="price-duration">1 minuto</h3>
-          <p class="price-value">R$ 100,00</p>
-          <p class="price-unit">Por vídeo</p>
+          <h3 class="price-duration">
+            1 minuto
+          </h3>
+
+          <p class="price-value">
+            R$ 100,00
+          </p>
+
+          <p class="price-unit">
+            Por vídeo
+          </p>
 
           <a class="btn"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Contratar vídeo de 1 minuto por 100 reais">
+
             Contratar ↗
+
           </a>
 
         </article>
 
+        <!-- 2 MINUTOS -->
+
         <article class="price-card">
 
-          <h3 class="price-duration">2 minutos</h3>
-          <p class="price-value">R$ 180,00</p>
-          <p class="price-unit">Por vídeo</p>
+          <h3 class="price-duration">
+            2 minutos
+          </h3>
+
+          <p class="price-value">
+            R$ 180,00
+          </p>
+
+          <p class="price-unit">
+            Por vídeo
+          </p>
 
           <a class="btn"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Contratar vídeo de 2 minutos por 180 reais">
+
             Contratar ↗
+
           </a>
 
         </article>
@@ -1306,21 +1601,28 @@ body::before {
       </div>
 
       <div class="pricing-summary">
+
         <span>1 a 3 dias úteis</span>
+
         <span>2 rodadas de revisão</span>
+
         <span>Pagamento via Pix</span>
+
         <span>Entrega digital</span>
+
       </div>
 
       <p class="pricing-note">
-        A produção começa após a confirmação
-        do pagamento e o recebimento dos materiais
-        necessários para o desenvolvimento do vídeo.
+        A produção começa após a confirmação do pagamento
+        e o recebimento dos materiais necessários
+        para o desenvolvimento do vídeo.
       </p>
 
     </section>
 
-    <!-- 02 — PORTFÓLIO DE VÍDEOS -->
+    <!-- =====================================
+         02 — PORTFÓLIO DE VÍDEOS
+         ===================================== -->
 
     <section class="content-panel"
              id="portfolio"
@@ -1329,8 +1631,11 @@ body::before {
       <div class="panel-heading">
 
         <h2 id="portfolioTitle">
+
           <span class="section-number">02</span>
+
           Portfólio de vídeos
+
         </h2>
 
         <p>
@@ -1342,7 +1647,9 @@ body::before {
 
       <div class="format-comparison">
 
-        <h3>Dois formatos de produção audiovisual.</h3>
+        <h3>
+          Dois formatos de produção audiovisual.
+        </h3>
 
         <p>
           Conheça nossas produções em dois formatos:
@@ -1351,13 +1658,16 @@ body::before {
         </p>
 
         <div class="format-labels">
+
           <span>HORIZONTAL · 16:9</span>
+
           <span>VERTICAL · 9:16</span>
+
         </div>
 
       </div>
 
-      <!-- FILTROS EXISTENTES -->
+      <!-- FILTROS DO PORTFÓLIO -->
 
       <div class="filters"
            role="group"
@@ -1367,28 +1677,36 @@ body::before {
                 type="button"
                 data-filter="todos"
                 aria-pressed="true">
+
           Todos
+
         </button>
 
         <button class="filter"
                 type="button"
                 data-filter="alimentos"
                 aria-pressed="false">
+
           Alimentos e bebidas
+
         </button>
 
         <button class="filter"
                 type="button"
                 data-filter="comercio"
                 aria-pressed="false">
+
           Comércios
+
         </button>
 
         <button class="filter"
                 type="button"
                 data-filter="imoveis"
                 aria-pressed="false">
+
           Imóveis
+
         </button>
 
       </div>
@@ -1399,8 +1717,7 @@ body::before {
 
       <div class="portfolio-grid"
            id="portfolioGrid"
-           aria-label="Exemplos de vídeos comerciais">
-      </div>
+           aria-label="Exemplos de vídeos comerciais"></div>
 
       <!-- LINKS ALTERNATIVOS SEM JAVASCRIPT -->
 
@@ -1412,15 +1729,21 @@ body::before {
 
           <a href="https://youtu.be/RaY5M4ILHOk">
             Brownie horizontal
-          </a> ·
+          </a>
+
+          ·
 
           <a href="https://youtu.be/HsGtVSaM8K4">
             Edifício Marajoara III horizontal
-          </a> ·
+          </a>
+
+          ·
 
           <a href="https://youtube.com/shorts/h_v2ZwCN13Y">
             Marajoara III — Apartamento
-          </a> ·
+          </a>
+
+          ·
 
           <a href="https://youtube.com/shorts/NloqYRWu8CE">
             Browning — Comercial
@@ -1431,17 +1754,17 @@ body::before {
       </noscript>
 
       <p class="portfolio-note">
-        Nosso portfólio apresenta produções
-        demonstrativas e institucionais.
-        Projetos fictícios são identificados
-        nas respectivas descrições.
-        Trabalhos de clientes não são publicados
-        sem autorização específica.
+        Nosso portfólio apresenta produções demonstrativas
+        e institucionais. Projetos fictícios são identificados
+        nas respectivas descrições. Trabalhos de clientes
+        não são publicados sem autorização específica.
       </p>
 
     </section>
 
-    <!-- CONTRATAÇÃO PELO WHATSAPP -->
+    <!-- =====================================
+         CONTRATAÇÃO PELO WHATSAPP
+         ===================================== -->
 
     <section class="contact-panel"
              id="contato"
@@ -1452,8 +1775,8 @@ body::before {
       </h2>
 
       <p>
-        Escolha a duração desejada e entre
-        em contato para desenvolvermos seu projeto.
+        Escolha a duração desejada e entre em contato
+        para desenvolvermos seu projeto.
       </p>
 
       <a class="btn btn-primary"
@@ -1462,7 +1785,9 @@ body::before {
          rel="noopener noreferrer">
 
         <img src="/assets/img/whats-icon.svg"
-             alt="" width="27" height="27">
+             alt=""
+             width="27"
+             height="27">
 
         Contatar pelo WhatsApp ↗
 
@@ -1470,7 +1795,9 @@ body::before {
 
     </section>
 
-    <!-- 03 — O QUE ESTÁ INCLUSO? -->
+    <!-- =====================================
+         03 — O QUE ESTÁ INCLUSO?
+         ===================================== -->
 
     <section class="content-panel"
              id="incluso"
@@ -1479,8 +1806,11 @@ body::before {
       <div class="panel-heading">
 
         <h2 id="includedTitle">
+
           <span class="section-number">03</span>
+
           O que está incluso?
+
         </h2>
 
         <p>
@@ -1498,12 +1828,14 @@ body::before {
                 aria-hidden="true">✓</span>
 
           <div>
+
             <h3>Conceito e roteiro</h3>
+
             <p>
-              Desenvolvimento da proposta
-              e organização da narrativa
-              do vídeo comercial.
+              Desenvolvimento da proposta e organização
+              da narrativa do vídeo comercial.
             </p>
+
           </div>
 
         </article>
@@ -1514,12 +1846,15 @@ body::before {
                 aria-hidden="true">✓</span>
 
           <div>
+
             <h3>Produção visual com IA</h3>
+
             <p>
-              Criação de recursos visuais
-              com apoio de inteligência artificial
-              e das referências enviadas.
+              Criação de recursos visuais com apoio
+              de inteligência artificial e das
+              referências enviadas.
             </p>
+
           </div>
 
         </article>
@@ -1530,12 +1865,14 @@ body::before {
                 aria-hidden="true">✓</span>
 
           <div>
+
             <h3>Edição audiovisual</h3>
+
             <p>
-              Organização das cenas,
-              continuidade visual e acabamento
-              do vídeo comercial.
+              Organização das cenas, continuidade visual
+              e acabamento do vídeo comercial.
             </p>
+
           </div>
 
         </article>
@@ -1546,12 +1883,14 @@ body::before {
                 aria-hidden="true">✓</span>
 
           <div>
+
             <h3>Duas rodadas de revisão</h3>
+
             <p>
-              Duas rodadas de ajustes dentro
-              da proposta contratada,
-              sem cobrança adicional.
+              Duas rodadas de ajustes dentro da proposta
+              contratada, sem cobrança adicional.
             </p>
+
           </div>
 
         </article>
@@ -1560,7 +1899,9 @@ body::before {
 
     </section>
 
-    <!-- 04 — COMO CONTRATAR -->
+    <!-- =====================================
+         04 — COMO CONTRATAR
+         ===================================== -->
 
     <section class="content-panel"
              id="processo"
@@ -1569,13 +1910,15 @@ body::before {
       <div class="panel-heading">
 
         <h2 id="processTitle">
+
           <span class="section-number">04</span>
+
           Como contratar
+
         </h2>
 
         <p>
-          Um processo direto,
-          organizado e transparente.
+          Um processo direto, organizado e transparente.
         </p>
 
       </div>
@@ -1589,9 +1932,8 @@ body::before {
           <h3>Escolha a duração</h3>
 
           <p>
-            Consulte a tabela de valores
-            e escolha a duração do vídeo
-            que deseja contratar.
+            Consulte a tabela de valores e escolha
+            a duração do vídeo que deseja contratar.
           </p>
 
         </article>
@@ -1630,9 +1972,8 @@ body::before {
           <h3>Produção e entrega</h3>
 
           <p>
-            Desenvolvemos seu vídeo,
-            apresentamos a produção,
-            realizamos os ajustes previstos
+            Desenvolvemos seu vídeo, apresentamos
+            a produção, realizamos os ajustes previstos
             e efetuamos a entrega digital.
           </p>
 
@@ -1642,7 +1983,9 @@ body::before {
 
     </section>
 
-    <!-- 05 — ESCLARECIMENTOS -->
+    <!-- =====================================
+         05 — ESCLARECIMENTOS
+         ===================================== -->
 
     <section class="content-panel"
              id="duvidas"
@@ -1651,18 +1994,22 @@ body::before {
       <div class="panel-heading">
 
         <h2 id="faqTitle">
+
           <span class="section-number">05</span>
+
           Esclarecimentos
+
         </h2>
 
         <p>
-          Informações importantes
-          antes da contratação.
+          Informações importantes antes da contratação.
         </p>
 
       </div>
 
       <div class="faq-list">
+
+        <!-- PRAZO DE PRODUÇÃO -->
 
         <details>
 
@@ -1671,15 +2018,16 @@ body::before {
           </summary>
 
           <p>
-            O prazo comercial padrão é de
-            1 a 3 dias úteis, contado após
-            a confirmação do pagamento
+            O prazo comercial padrão é de 1 a 3 dias úteis,
+            contado após a confirmação do pagamento
             e o recebimento dos materiais necessários.
-            As condições de revisão e conclusão
-            são alinhadas durante a contratação.
+            As condições de revisão e conclusão são
+            alinhadas durante a contratação.
           </p>
 
         </details>
+
+        <!-- PREÇOS -->
 
         <details>
 
@@ -1696,6 +2044,11 @@ body::before {
 
         </details>
 
+        <!-- =================================
+             RESOLUÇÃO DOS VÍDEOS
+             ATUALIZADO EM 02/12/2026
+             ================================= -->
+
         <details>
 
           <summary>
@@ -1703,15 +2056,14 @@ body::before {
           </summary>
 
           <p>
-            A resolução padrão anunciada é HD 720p,
-            com 1280 × 720 pixels no formato horizontal.
-            Para vídeos verticais, as dimensões
-            são adaptadas à orientação 9:16.
-            A produção em Full HD 1080p
-            não está incluída nos valores anunciados.
+            A resolução dos vídeos é definida conforme
+            as necessidades de cada projeto, respeitando
+            o formato horizontal (16:9) ou vertical (9:16).
           </p>
 
         </details>
+
+        <!-- FORMATOS -->
 
         <details>
 
@@ -1720,15 +2072,16 @@ body::before {
           </summary>
 
           <p>
-            Sim. Trabalhamos com vídeos horizontais
-            16:9 e verticais 9:16.
-            O formato desejado deve ser definido
-            durante a contratação.
-            A produção de versões adicionais
-            deve ser consultada separadamente.
+            Sim. Trabalhamos com vídeos horizontais 16:9
+            e verticais 9:16. O formato desejado deve ser
+            definido durante a contratação. A produção
+            de versões adicionais deve ser consultada
+            separadamente.
           </p>
 
         </details>
+
+        <!-- REVISÕES -->
 
         <details>
 
@@ -1737,16 +2090,16 @@ body::before {
           </summary>
 
           <p>
-            Cada compra inclui duas rodadas
-            de revisão dentro da proposta contratada.
-            Uma rodada corresponde a um conjunto
-            de solicitações de ajustes apresentado
-            pelo cliente.
-            Revisões adicionais são orçadas
-            separadamente.
+            Cada compra inclui duas rodadas de revisão
+            dentro da proposta contratada. Uma rodada
+            corresponde a um conjunto de solicitações
+            de ajustes apresentado pelo cliente.
+            Revisões adicionais são orçadas separadamente.
           </p>
 
         </details>
+
+        <!-- CORREÇÕES DE ERROS -->
 
         <details>
 
@@ -1756,12 +2109,13 @@ body::before {
 
           <p>
             Erros de responsabilidade da HYPERBOREA
-            são corrigidos gratuitamente e não
-            consomem as rodadas de revisão
-            incluídas na contratação.
+            são corrigidos gratuitamente e não consomem
+            as rodadas de revisão incluídas na contratação.
           </p>
 
         </details>
+
+        <!-- ALTERAÇÃO DA PROPOSTA -->
 
         <details>
 
@@ -1770,16 +2124,16 @@ body::before {
           </summary>
 
           <p>
-            As revisões contemplam ajustes
-            dentro do conceito contratado.
-            Uma reformulação completa da proposta
-            caracteriza um novo serviço,
-            sujeito a uma nova contratação,
-            observados os direitos legais
-            do consumidor.
+            As revisões contemplam ajustes dentro
+            do conceito contratado. Uma reformulação
+            completa da proposta caracteriza um novo
+            serviço, sujeito a uma nova contratação,
+            observados os direitos legais do consumidor.
           </p>
 
         </details>
+
+        <!-- PAGAMENTO -->
 
         <details>
 
@@ -1792,11 +2146,13 @@ body::before {
             por meio do Pix, após o alinhamento
             das condições comerciais do projeto.
             A produção começa após a confirmação
-            do pagamento e o recebimento
-            dos materiais necessários.
+            do pagamento e o recebimento dos
+            materiais necessários.
           </p>
 
         </details>
+
+        <!-- FILMAGENS PRESENCIAIS -->
 
         <details>
 
@@ -1814,6 +2170,8 @@ body::before {
 
         </details>
 
+        <!-- INTELIGÊNCIA ARTIFICIAL -->
+
         <details>
 
           <summary>
@@ -1821,16 +2179,16 @@ body::before {
           </summary>
 
           <p>
-            Sim. Utilizamos ferramentas
-            de inteligência artificial como apoio
-            à produção visual, juntamente com
-            o trabalho de roteiro e edição.
-            Buscamos preservar as características
-            essenciais dos produtos e materiais
-            apresentados pelo cliente.
+            Sim. Utilizamos ferramentas de inteligência
+            artificial como apoio à produção visual,
+            juntamente com o trabalho de roteiro e edição.
+            Buscamos preservar as características essenciais
+            dos produtos e materiais apresentados pelo cliente.
           </p>
 
         </details>
+
+        <!-- DURAÇÕES SUPERIORES -->
 
         <details>
 
@@ -1846,6 +2204,8 @@ body::before {
 
         </details>
 
+        <!-- PUBLICAÇÃO NO PORTFÓLIO -->
+
         <details>
 
           <summary>
@@ -1853,11 +2213,10 @@ body::before {
           </summary>
 
           <p>
-            Não automaticamente.
-            Os trabalhos contratados
-            são entregues ao cliente.
-            A publicação no portfólio da HYPERBOREA
-            depende de autorização específica.
+            Não automaticamente. Os trabalhos contratados
+            são entregues ao cliente. A publicação
+            no portfólio da HYPERBOREA depende
+            de autorização específica.
           </p>
 
         </details>
@@ -1868,26 +2227,35 @@ body::before {
 
   </main>
 
-  <!-- RODAPÉ -->
+  <!-- =====================================
+       RODAPÉ
+       ===================================== -->
 
   <footer>
 
     <div class="container footer-row">
 
       <p>
+
         © <span id="ano">2026</span>
+
         HYPERBOREA · Agência Criativa
+
       </p>
 
       <a href="/index.html">
+
         Voltar ao início ↑
+
       </a>
 
     </div>
 
   </footer>
 
-  <!-- WHATSAPP FLUTUANTE -->
+  <!-- =====================================
+       WHATSAPP FLUTUANTE
+       ===================================== -->
 
   <a class="whatsapp"
      href="https://wa.me/message/FHWOVDSQ3AKCO1"
@@ -1896,11 +2264,15 @@ body::before {
      aria-label="Conversar com a HYPERBOREA pelo WhatsApp">
 
     <img src="/assets/img/whats-icon.svg"
-         alt="" width="48" height="48">
+         alt=""
+         width="48"
+         height="48">
 
   </a>
 
-  <!-- PLAYER DOS VÍDEOS -->
+  <!-- =====================================
+       PLAYER DOS VÍDEOS
+       ===================================== -->
 
   <dialog class="player-dialog"
           id="playerDialog"
@@ -1909,32 +2281,40 @@ body::before {
     <div class="dialog-top">
 
       <h3 id="playerTitle">
+
         Vídeo comercial
+
       </h3>
 
       <button class="dialog-close"
               id="closePlayer"
               type="button"
               aria-label="Fechar vídeo">
+
         Fechar ×
+
       </button>
 
     </div>
 
     <div class="player-slot"
-         id="portfolioPlayer">
-    </div>
+         id="portfolioPlayer"></div>
 
     <p class="dialog-note"
        id="playerNote">
+
       Produção visual HYPERBOREA.
+
     </p>
 
   </dialog>
 
-  <!-- JAVASCRIPT -->
+  <!-- =====================================
+       JAVASCRIPT
+       ===================================== -->
 
   <script>
+
     (() => {
 
       "use strict";
@@ -1946,11 +2326,8 @@ body::before {
 
       /* =====================================
          CATÁLOGO DE VÍDEOS
-         ATUALIZAÇÃO — 29/11/2026
-
          Horizontal: 16:9
          Vertical: 9:16
-
          Reprodução automática desativada.
          ===================================== */
 
@@ -1964,12 +2341,18 @@ body::before {
           id:"brownie-horizontal",
           categorias:["alimentos"],
           categoriaTexto:"ALIMENTOS E BEBIDAS",
+
           titulo:"Brownie — Horizontal",
+
           descricao:"Comercial demonstrativo em formato horizontal 16:9, ideal para sites, YouTube e apresentações.",
+
           formato:"horizontal",
           formatoTexto:"HORIZONTAL · 16:9",
+
           video:"https://www.youtube.com/embed/RaY5M4ILHOk?autoplay=0&playsinline=1&rel=0",
+
           youtube:"https://youtu.be/RaY5M4ILHOk",
+
           poster:"https://i.ytimg.com/vi/RaY5M4ILHOk/hqdefault.jpg"
         },
 
@@ -1977,32 +2360,41 @@ body::before {
           id:"marajoara-iii",
           categorias:["imoveis"],
           categoriaTexto:"IMÓVEIS E AMBIENTES",
+
           titulo:"Edifício Marajoara III",
+
           descricao:"Produção institucional apresentando o condomínio e as possibilidades da comunicação audiovisual para imóveis.",
+
           formato:"horizontal",
           formatoTexto:"HORIZONTAL · 16:9",
+
           video:"https://www.youtube.com/embed/HsGtVSaM8K4?autoplay=0&playsinline=1&rel=0",
+
           youtube:"https://youtu.be/HsGtVSaM8K4",
+
           poster:"https://i.ytimg.com/vi/HsGtVSaM8K4/hqdefault.jpg"
         },
 
         /* ==================================
            VÍDEOS VERTICAIS — 9:16
-
-           Conferir correspondência dos
-           títulos dos Shorts antes do commit.
            ================================== */
 
         {
           id:"marajoara-apartamento-vertical",
           categorias:["imoveis"],
           categoriaTexto:"IMÓVEIS E AMBIENTES",
+
           titulo:"Marajoara III — Apartamento",
+
           descricao:"Produção audiovisual imobiliária em formato vertical 9:16.",
+
           formato:"vertical",
           formatoTexto:"VERTICAL · 9:16",
+
           video:"https://www.youtube.com/embed/h_v2ZwCN13Y?autoplay=0&playsinline=1&rel=0",
+
           youtube:"https://youtube.com/shorts/h_v2ZwCN13Y",
+
           poster:"https://i.ytimg.com/vi/h_v2ZwCN13Y/hqdefault.jpg"
         },
 
@@ -2010,18 +2402,26 @@ body::before {
           id:"browning-vertical",
           categorias:["comercio"],
           categoriaTexto:"PRODUÇÃO PUBLICITÁRIA",
+
           titulo:"Browning — Comercial",
+
           descricao:"Produção audiovisual publicitária em formato vertical 9:16, destinada a Reels, Shorts e Stories.",
+
           formato:"vertical",
           formatoTexto:"VERTICAL · 9:16",
+
           video:"https://www.youtube.com/embed/NloqYRWu8CE?autoplay=0&playsinline=1&rel=0",
+
           youtube:"https://youtube.com/shorts/NloqYRWu8CE",
+
           poster:"https://i.ytimg.com/vi/NloqYRWu8CE/hqdefault.jpg"
         }
 
       ];
 
-      /* ELEMENTOS DA PÁGINA */
+      /* =====================================
+         ELEMENTOS DA PÁGINA
+         ===================================== */
 
       const grid =
         document.getElementById("portfolioGrid");
@@ -2044,7 +2444,9 @@ body::before {
 
       let ultimoBotao = null;
 
-      /* CRIAR CARDS DOS VÍDEOS */
+      /* =====================================
+         CRIAR CARDS DOS VÍDEOS
+         ===================================== */
 
       function criarProjeto(projeto) {
 
@@ -2073,7 +2475,10 @@ body::before {
 
         mark.className = "thumb-mark";
 
-        mark.setAttribute("aria-hidden","true");
+        mark.setAttribute(
+          "aria-hidden",
+          "true"
+        );
 
         const letter =
           document.createElement("strong");
@@ -2086,6 +2491,7 @@ body::before {
         brand.textContent = "HYPERBOREA";
 
         mark.append(letter,brand);
+
         thumb.appendChild(mark);
 
         /* IMAGEM DO VÍDEO */
@@ -2096,12 +2502,17 @@ body::before {
             document.createElement("img");
 
           image.src = projeto.poster;
+
           image.alt = "";
+
           image.loading = "lazy";
+
           image.decoding = "async";
 
           image.addEventListener("error",() => {
+
             image.hidden = true;
+
           });
 
           thumb.appendChild(image);
@@ -2128,6 +2539,7 @@ body::before {
             document.createElement("button");
 
           play.type = "button";
+
           play.className = "play-overlay";
 
           play.setAttribute(
@@ -2139,15 +2551,20 @@ body::before {
             document.createElement("span");
 
           icon.className = "play-icon";
+
           icon.textContent = "▶";
 
-          icon.setAttribute("aria-hidden","true");
+          icon.setAttribute(
+            "aria-hidden",
+            "true"
+          );
 
           play.appendChild(icon);
 
           play.addEventListener("click",() => {
 
             ultimoBotao = play;
+
             abrirVideo(projeto);
 
           });
@@ -2194,7 +2611,9 @@ body::before {
           document.createElement("a");
 
         contratar.href = whatsapp;
+
         contratar.target = "_blank";
+
         contratar.rel = "noopener noreferrer";
 
         contratar.textContent =
@@ -2208,7 +2627,9 @@ body::before {
             document.createElement("a");
 
           youtubeLink.href = projeto.youtube;
+
           youtubeLink.target = "_blank";
+
           youtubeLink.rel = "noopener noreferrer";
 
           youtubeLink.textContent =
@@ -2225,13 +2646,18 @@ body::before {
           links
         );
 
-        article.append(thumb,body);
+        article.append(
+          thumb,
+          body
+        );
 
         return article;
 
       }
 
-      /* FILTROS DO PORTFÓLIO */
+      /* =====================================
+         FILTROS DO PORTFÓLIO
+         ===================================== */
 
       function filtrar(categoria) {
 
@@ -2263,10 +2689,13 @@ body::before {
         filters.forEach(button => {
 
           button.setAttribute(
+
             "aria-pressed",
+
             String(
               button.dataset.filter === categoria
             )
+
           );
 
         });
@@ -2297,11 +2726,15 @@ body::before {
 
         document.getElementById("playerNote")
           .textContent = vertical
+
             ? "Formato vertical 9:16 · Produção HYPERBOREA."
+
             : "Formato horizontal 16:9 · Produção HYPERBOREA.";
 
         const youtube =
-          projeto.video.includes("youtube.com/embed/");
+          projeto.video.includes(
+            "youtube.com/embed/"
+          );
 
         const midia =
           document.createElement(
@@ -2321,22 +2754,35 @@ body::before {
           midia.referrerPolicy =
             "strict-origin-when-cross-origin";
 
-          const url = new URL(projeto.video);
+          const url =
+            new URL(projeto.video);
 
-          url.searchParams.set("autoplay","0");
-          url.searchParams.set("playsinline","1");
+          url.searchParams.set(
+            "autoplay",
+            "0"
+          );
+
+          url.searchParams.set(
+            "playsinline",
+            "1"
+          );
 
           midia.src = url.toString();
 
         } else {
 
           midia.controls = true;
+
           midia.playsInline = true;
+
           midia.preload = "metadata";
+
           midia.autoplay = false;
 
           if(projeto.poster) {
+
             midia.poster = projeto.poster;
+
           }
 
           midia.src = projeto.video;
@@ -2362,7 +2808,9 @@ body::before {
 
       }
 
-      /* PARAR A REPRODUÇÃO */
+      /* =====================================
+         PARAR A REPRODUÇÃO
+         ===================================== */
 
       function pararVideo() {
 
@@ -2370,7 +2818,9 @@ body::before {
           player.querySelector("video");
 
         if(video) {
+
           video.pause();
+
         }
 
         player.replaceChildren();
@@ -2384,6 +2834,7 @@ body::before {
         if(ultimoBotao) {
 
           ultimoBotao.focus();
+
           ultimoBotao = null;
 
         }
@@ -2399,13 +2850,16 @@ body::before {
         } else {
 
           dialog.removeAttribute("open");
+
           finalizarPlayer();
 
         }
 
       }
 
-      /* INICIALIZAR PORTFÓLIO */
+      /* =====================================
+         INICIALIZAR PORTFÓLIO
+         ===================================== */
 
       projetos.forEach(projeto => {
 
@@ -2419,7 +2873,9 @@ body::before {
 
         button.addEventListener("click",() => {
 
-          filtrar(button.dataset.filter);
+          filtrar(
+            button.dataset.filter
+          );
 
         });
 
@@ -2427,7 +2883,9 @@ body::before {
 
       filtrar("todos");
 
-      /* CONTROLES DO PLAYER */
+      /* =====================================
+         CONTROLES DO PLAYER
+         ===================================== */
 
       document.getElementById("closePlayer")
         .addEventListener(
@@ -2448,9 +2906,13 @@ body::before {
             dialog.getBoundingClientRect();
 
           const fora =
+
             event.clientX < rect.left ||
+
             event.clientX > rect.right ||
+
             event.clientY < rect.top ||
+
             event.clientY > rect.bottom;
 
           if(fora) fecharVideo();
@@ -2459,7 +2921,9 @@ body::before {
 
       });
 
-      /* MENU MOBILE */
+      /* =====================================
+         MENU MOBILE
+         ===================================== */
 
       const menu =
         document.querySelector(".mobile-menu");
@@ -2478,20 +2942,28 @@ body::before {
       document.addEventListener("keydown",event => {
 
         if(event.key === "Escape") {
+
           menu.open = false;
+
         }
 
       });
 
       document.addEventListener("click",event => {
 
-        if(menu.open && !menu.contains(event.target)) {
+        if(
+          menu.open &&
+          !menu.contains(event.target)
+        ) {
+
           menu.open = false;
+
         }
 
       });
 
     })();
+
   </script>
 
 </body>
