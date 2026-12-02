@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Respostas sobre prazos, formatos, revisões e contratação de vídeos comerciais na HYPERBOREA.">
+  <title>Perguntas e Respostas | HYPERBOREA</title>
+  <link rel="icon" href="/assets/img/monograma-h.svg" type="image/svg+xml">
+
+  <style>
+
+    /* 01 — PALETA INSTITUCIONAL */
+
+    :root {
+      --verde:#005B33;
+      --preto:#000000;
+      --marmore-grego:#F5EFE4;
+      --branco-polar:#FEF9EF;
+      --marfim:#FEF7EE;
+      --dourado-solar:#F7AE08;
+      --dourado-radar:#C68301;
+      --dourado-contraste:#805400;
+      --texto:#000000;
+      --suave:rgba(0,0,0,.78);
+      --linha:rgba(0,91,51,.22);
+      --linha-solar:rgba(198,131,1,.35);
+    }
+
+    /* 02 — BASE E FUNDO VETORIAL */
+
+    *,*::before,*::after {
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:90px;
+    }
+
+    body {
+      margin:0;
+      min-width:320px;
+      overflow-x:clip;
+      background:var(--marmore-grego);
+      color:var(--texto);
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+
+    img {display:block;max-width:100%}
+    a {color:inherit;text-decoration:none}
+    button,summary {cursor:pointer;font:inherit}
+    [hidden] {display:none!important}
+    h1,h2,h3,p {margin:0}
+
+    h1,h2,h3 {
+      font-family:Georgia,"Times New Roman",serif;
+      font-weight:500;
+      color:var(--texto);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline:2px solid var(--dourado-contraste);
+      outline-offset:4px;
+    }
+
+    .container {
+      width:min(1160px,calc(100% - 40px));
+      margin-inline:auto;
+    }
+
+    .page-shell {
+      position:relative;
+      isolation:isolate;
+      overflow:clip;
+    }
+
+    .site-background {
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      background:var(--marmore-grego);
+    }
+
+    .site-background::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+
+      background-image:
+        url("/assets/img/camera-video.svg"),
+        url("/assets/img/claquete.svg"),
+        url("/assets/img/filme.svg"),
+        url("/assets/img/play.svg"),
+        url("/assets/img/microfone.svg");
+
+      background-position:
+        right -60px top 5%,
+        left -60px top 25%,
+        right -60px top 45%,
+        left -60px top 65%,
+        right -60px top 85%;
+
+      background-size:
+        380px auto,
+        320px auto,
+        360px auto,
+        280px auto,
+        320px auto;
+
+      background-repeat:no-repeat;
+      opacity:.16;
+    }
+
+    .site-header,
+    .hero,
+    .price-card,
+    .contact-panel,
+    footer {
+      --texto:var(--branco-polar);
+      --suave:rgba(254,249,239,.80);
+      --linha:rgba(254,249,239,.22);
+      --linha-solar:rgba(247,174,8,.35);
+      color:var(--texto);
+    }
+
+    .site-header a:focus-visible,
+    .site-header summary:focus-visible,
+    .price-card a:focus-visible,
+    .contact-panel a:focus-visible,
+    footer a:focus-visible {
+      outline-color:var(--dourado-solar);
+    }
+
+    /* 03 — CABEÇALHO INSTITUCIONAL */
+
+    .site-header {
+      position:sticky;
+      top:0;
+      z-index:30;
+      background:var(--preto);
+      border-bottom:1px solid var(--linha-solar);
+      backdrop-filter:blur(12px);
+    }
+
+    .nav-row {
+      min-height:75px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand {
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+      color:var(--marfim);
+    }
+
+    .brand img {
+      width:43px;
+      height:48px;
+      object-fit:contain;
+      flex:none;
+    }
+
+    .brand strong {
+      display:block;
+      font:600 clamp(.99rem,2vw,1.45rem) Georgia,serif;
+      letter-spacing:.16em;
+      white-space:nowrap;
+    }
+
+    .brand small {
+      display:block;
+      margin-top:5px;
+      color:var(--dourado-solar);
+      font-size:.55rem;
+      font-weight:600;
+      letter-spacing:.30em;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:22px;
+      font-size:.86rem;
+    }
+
+    .nav-links a {
+      text-align:center;
+    }
+
+    .nav-links a:hover {
+      color:var(--dourado-solar);
+    }
+
+    .nav-cta {
+      padding:10px 15px;
+      border:1px solid var(--dourado-radar);
+    }
+
+    .mobile-menu {
+      display:none;
+      position:relative;
+      flex:none;
+    }
+
+    .mobile-menu summary {
+      list-style:none;
+      padding:10px 13px;
+      border:1px solid var(--marfim);
+      color:var(--marfim);
+      font-size:.85rem;
+      font-weight:700;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+      display:none;
+    }
+
+    .mobile-menu nav {
+      position:absolute;
+      top:calc(100% + 12px);
+      right:0;
+      min-width:205px;
+      display:grid;
+      gap:8px;
+      padding:12px;
+      max-height:75vh;
+      max-height:75dvh;
+      overflow-y:auto;
+      background:var(--preto);
+      border:1px solid var(--dourado-radar);
+      box-shadow:0 18px 40px #000A;
+    }
+
+    .mobile-menu:not([open]) nav {
+      display:none;
+    }
+
+    .mobile-menu nav a {
+      padding:12px;
+      border:1px solid var(--linha);
+      text-align:center;
+      white-space:nowrap;
+      font-size:.85rem;
+    }
+
+    .mobile-menu nav a:hover {
+      background:var(--verde);
+      border-color:var(--dourado-solar);
+    }
+
+    /* 04 — BANNER DE ENTRADA RESPONSIVO */
+
+    .page-content {
+      display:grid;
+      gap:22px;
+      padding:30px 0 55px;
+    }
+
+    .hero {
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      background:linear-gradient(
+        135deg,
+        var(--verde),
+        #002B19
+      );
+      border:1px solid var(--dourado-radar);
+    }
+
+    .hero::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      background:
+        url("/assets/img/camera-video.svg")
+        no-repeat right 5% center /
+        min(34%,230px) auto;
+      opacity:.20;
+    }
+
+    .hero-copy {
+      padding:clamp(26px,5vw,48px);
+    }
+
+    .hero .eyebrow {
+      color:var(--dourado-solar);
+      font-size:.69rem;
+      font-weight:750;
+      letter-spacing:.20em;
+      text-transform:uppercase;
+    }
+
+    .hero h1 {
+      font-size:clamp(2.1rem,5vw,4.1rem);
+      line-height:1.06;
+      margin:13px 0 12px;
+      max-width:75%;
+    }
+
+    .hero-subtitle {
+      color:var(--branco-polar);
+      font-size:clamp(.95rem,2vw,1.15rem);
+      line-height:1.5;
+    }
+
+    .hero-rule {
+      width:72px;
+      height:1px;
+      margin-top:20px;
+      background:linear-gradient(
+        90deg,
+        var(--dourado-solar),
+        transparent
+      );
+    }
+
+    /* SVG responsivo: substitua as artes de teste mantendo os caminhos. */
+
+    .hero-art {
+      margin:0;
+    }
+
+    .hero-art picture,
+    .hero-art img {
+      display:block;
+      width:100%;
+      height:auto;
+    }
+
+    .hero:has(.hero-art:not([hidden]))::before {
+      display:none;
+    }
+
+    /* 05 — NAVEGAÇÃO INTERNA DO AUDIOVISUAL */
+
+    .sector-nav {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:1px;
+      padding:1px;
+      background:var(--dourado-radar);
+    }
+
+    .sector-nav a {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:52px;
+      padding:12px 10px;
+      text-align:center;
+      line-height:1.3;
+      color:var(--verde);
+      background:var(--branco-polar);
+      font-size:.88rem;
+      font-weight:700;
+      transition:background .2s,color .2s;
+    }
+
+    .sector-nav a[aria-current="page"] {
+      background:var(--verde);
+      color:var(--branco-polar);
+      box-shadow:inset 0 -3px 0 var(--dourado-solar);
+    }
+
+    .sector-nav a:not([aria-current]):hover {
+      background:var(--marmore-grego);
+      color:var(--dourado-contraste);
+    }
+
+    .sector-nav a:focus-visible {
+      position:relative;
+      z-index:1;
+      outline-offset:-4px;
+    }
+
+    /* 06 — APRESENTAÇÃO E INFORMAÇÕES ESSENCIAIS */
+
+    .intro {
+      padding:6px 2px 0;
+    }
+
+    .intro h2,
+    .panel-heading h2 {
+      font-size:clamp(1.55rem,3.5vw,2.5rem);
+      line-height:1.15;
+      margin-bottom:10px;
+    }
+
+    .intro p,
+    .panel-heading p {
+      color:var(--suave);
+      font-size:.91rem;
+      line-height:1.7;
+    }
+
+    .essentials {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:8px;
+      margin-top:16px;
+    }
+
+    .essential {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      text-align:center;
+      min-height:48px;
+      padding:10px 8px;
+      background:var(--branco-polar);
+      border:1px solid var(--linha);
+      color:var(--verde);
+      font-size:.78rem;
+      font-weight:650;
+      line-height:1.4;
+    }
+
+    .essential span {
+      font-weight:800;
+      flex:none;
+    }
+
+    /* 07 — VALORES E DURAÇÕES */
+
+    .content-panel {
+      padding:clamp(20px,4vw,38px);
+      border:1px solid var(--dourado-radar);
+      background:var(--branco-polar);
+      min-width:0;
+    }
+
+    .panel-heading {
+      margin-bottom:22px;
+    }
+
+    .prices-grid {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:15px;
+    }
+
+    .price-card {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      min-width:0;
+      text-align:center;
+      padding:25px 15px 18px;
+
+      background:linear-gradient(
+        145deg,
+        var(--verde),
+        #002B19
+      );
+
+      border:1px solid var(--dourado-radar);
+      transition:border-color .25s,transform .25s;
+    }
+
+    .price-duration {
+      font-size:clamp(1rem,2vw,1.4rem);
+      margin-bottom:14px;
+    }
+
+    .price-value {
+      color:var(--branco-polar);
+      font-size:clamp(1.4rem,3vw,2.15rem);
+      font-weight:750;
+      letter-spacing:-.05em;
+      white-space:nowrap;
+    }
+
+    .price-unit {
+      margin:5px 0 19px;
+      color:var(--suave);
+      font-size:.70rem;
+    }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:44px;
+      padding:13px 19px;
+      font-size:.86rem;
+      font-weight:700;
+      text-align:center;
+      border:1px solid var(--marfim);
+      transition:
+        background .2s,
+        border-color .2s,
+        transform .2s;
+    }
+
+    .price-card .btn {
+      width:100%;
+      margin-top:auto;
+      border-color:var(--dourado-radar);
+      background:#00000035;
+      color:var(--marfim);
+    }
+
+    .price-card .btn:hover {
+      background:var(--branco-polar);
+      color:var(--verde);
+      border-color:var(--branco-polar);
+    }
+
+    @media (hover:hover) and (pointer:fine) {
+
+      .price-card:hover {
+        transform:translateY(-4px);
+        border-color:var(--dourado-solar);
+      }
+
+    }
+
+    /* 08 — CONDIÇÕES INICIAIS */
+
+    .conditions .panel-heading {
+      margin-bottom:12px;
+    }
+
+    .conditions-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:18px;
+    }
+
+    .condition {
+      padding-left:12px;
+      border-left:2px solid var(--dourado-radar);
+    }
+
+    .condition h3 {
+      color:var(--verde);
+      font-size:1.12rem;
+      margin-bottom:6px;
+    }
+
+    .condition p {
+      color:var(--suave);
+      font-size:.84rem;
+      line-height:1.7;
+    }
+
+    .conditions-note {
+      margin-top:15px;
+      font-size:.8rem;
+      color:var(--suave);
+      line-height:1.65;
+    }
+
+    .conditions-note a {
+      color:var(--verde);
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+
+    /* 09 — BLOCO COMERCIAL FINAL
+       PADRÃO EXISTENTE */
+
+    .contact-panel {
+      padding:clamp(28px,5vw,42px);
+      background:var(--verde);
+      border:1px solid var(--dourado-radar);
+      text-align:center;
+    }
+
+    .contact-panel h2 {
+      font-size:clamp(1.65rem,4vw,2.8rem);
+      margin-bottom:12px;
+    }
+
+    .contact-panel p {
+      color:var(--branco-polar);
+      font-size:.91rem;
+      line-height:1.7;
+      max-width:620px;
+      margin:0 auto 22px;
+    }
+
+    .btn-primary {
+      background:var(--branco-polar);
+      color:var(--verde);
+    }
+
+    .btn-primary:hover {
+      background:var(--dourado-solar);
+      color:var(--preto);
+      border-color:var(--dourado-solar);
+      transform:translateY(-2px);
+    }
+
+    .contact-panel .btn {
+      min-width:min(100%,320px);
+      padding:16px 25px;
+    }
+
+    .contact-panel .btn img {
+      width:27px;
+      height:27px;
+      object-fit:contain;
+      flex:none;
+    }
+
+    /* 10 — RODAPÉ E WHATSAPP FLUTUANTE */
+
+    footer {
+      border-top:1px solid var(--linha-solar);
+      background:var(--preto);
+      padding:27px 0 85px;
+    }
+
+    .footer-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:15px;
+      font-size:.78rem;
+      color:var(--suave);
+    }
+
+    .footer-row a:hover {
+      color:var(--dourado-solar);
+    }
+
+    .whatsapp {
+      position:fixed;
+      right:calc(20px + env(safe-area-inset-right,0px));
+      bottom:calc(20px + env(safe-area-inset-bottom,0px));
+      z-index:40;
+      width:66px;
+      height:66px;
+      padding:6px;
+      background:var(--preto);
+      border:2px solid var(--dourado-radar);
+      border-radius:50%;
+      box-shadow:0 7px 24px #0008;
+      transition:transform .2s;
+    }
+
+    .whatsapp:hover {
+      transform:translateY(-3px);
+    }
+
+    .whatsapp img {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+    }
+
+    /* 11 — TABLETS E SMARTPHONES */
+
+    @media (max-width:900px) {
+
+      .nav-links {
+        display:none;
+      }
+
+      .mobile-menu {
+        display:block;
+      }
+
+    }
+
+    @media (max-width:850px) {
+
+      .prices-grid,
+      .essentials {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+
+      .site-background::before {
+
+        background-position:
+          right -30px top 5%,
+          left -30px top 25%,
+          right -30px top 45%,
+          left -30px top 65%,
+          right -30px top 85%;
+
+        background-size:
+          190px auto,
+          160px auto,
+          180px auto,
+          140px auto,
+          160px auto;
+
+        opacity:.12;
+      }
+
+    }
+
+    @media (max-width:570px) {
+
+      html {
+        scroll-padding-top:80px;
+      }
+
+      .container {
+        width:calc(100% - 28px);
+      }
+
+      .nav-row {
+        min-height:66px;
+        gap:10px;
+      }
+
+      .brand {
+        gap:8px;
+      }
+
+      .brand img {
+        width:35px;
+        height:42px;
+      }
+
+      .brand strong {
+        font-size:1.02rem;
+        letter-spacing:.13em;
+      }
+
+      .brand small {
+        font-size:.48rem;
+      }
+
+      .page-content {
+        gap:16px;
+        padding:18px 0 30px;
+      }
+
+      .hero-copy {
+        padding:24px 19px;
+      }
+
+      .hero h1 {
+        font-size:clamp(2rem,9vw,2.6rem);
+        max-width:100%;
+      }
+
+      .hero .eyebrow {
+        font-size:.6rem;
+        letter-spacing:.14em;
+      }
+
+      .hero::before {
+        background-size:112px auto;
+        background-position:right 8px bottom 12px;
+        opacity:.13;
+      }
+
+      .hero-rule {
+        margin-top:14px;
+      }
+
+      .sector-nav a {
+        font-size:.73rem;
+        padding:10px 5px;
+        min-height:54px;
+      }
+
+      .intro {
+        padding:3px 2px 0;
+      }
+
+      .intro p,
+      .panel-heading p {
+        font-size:.84rem;
+      }
+
+      .essentials {
+        gap:6px;
+        margin-top:12px;
+      }
+
+      .essential {
+        font-size:.72rem;
+        padding:9px 5px;
+      }
+
+      .content-panel {
+        padding:17px 13px;
+      }
+
+      .panel-heading {
+        margin-bottom:15px;
+      }
+
+      .prices-grid {
+        gap:9px;
+      }
+
+      .price-card {
+        padding:19px 9px 12px;
+      }
+
+      .price-duration {
+        margin-bottom:9px;
+      }
+
+      .price-value {
+        font-size:clamp(1.25rem,5vw,1.58rem);
+      }
+
+      .price-unit {
+        margin-bottom:13px;
+      }
+
+      .price-card .btn {
+        font-size:.75rem;
+        padding:10px 5px;
+      }
+
+      .conditions-grid {
+        grid-template-columns:1fr;
+        gap:13px;
+      }
+
+      .contact-panel {
+        padding:27px 16px;
+      }
+
+      .contact-panel .btn {
+        width:100%;
+        padding-inline:12px;
+      }
+
+      .footer-row {
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .whatsapp {
+        width:60px;
+        height:60px;
+        right:calc(14px + env(safe-area-inset-right,0px));
+        bottom:calc(14px + env(safe-area-inset-bottom,0px));
+      }
+
+    }
+
+    @media (max-width:360px) {
+
+      .brand {
+        gap:7px;
+      }
+
+      .brand strong {
+        font-size:.88rem;
+      }
+
+      .brand small {
+        font-size:.42rem;
+      }
+
+      .mobile-menu summary {
+        padding:9px;
+      }
+
+      .price-value {
+        font-size:1.25rem;
+      }
+
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      html {
+        scroll-behavior:auto;
+      }
+
+      *,*::before,*::after {
+        transition-duration:.01ms!important;
+        animation-duration:.01ms!important;
+      }
+
+    }
+
+      .faq-list {
+      display:grid;
+      gap:9px;
+    }
+
+    .faq-list details {
+      background:#005B330C;
+      border:1px solid var(--linha);
+    }
+
+    .faq-list summary {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      list-style:none;
+      padding:18px;
+      color:var(--verde);
+      font-size:.88rem;
+      font-weight:650;
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display:none;
+    }
+
+    .faq-list summary::after {
+      content:"+";
+      color:var(--dourado-contraste);
+      font-size:1.3rem;
+      font-weight:400;
+      flex:none;
+    }
+
+    .faq-list details[open] {
+      border-color:var(--dourado-radar);
+    }
+
+    .faq-list details[open] summary::after {
+      content:"−";
+    }
+
+    .faq-list details p {
+      padding:0 18px 20px;
+      color:var(--suave);
+      font-size:.85rem;
+      line-height:1.8;
+    }
+  .faq-list summary:focus-visible {outline-offset:-3px}
+
+  </style>
+</head>
+
+<body>
+
+<div class="page-shell">
+
+  <div class="site-background"
+       aria-hidden="true"></div>
+
+  <!-- =====================================
+       CABEÇALHO INSTITUCIONAL
+       LINKS TRANSITÓRIOS
+       ===================================== -->
+
+  <header class="site-header">
+
+    <div class="container nav-row">
+
+      <a class="brand"
+         href="/index.html"
+         aria-label="HYPERBOREA — voltar ao início">
+
+        <img src="/assets/img/monograma-h.svg"
+             alt=""
+             width="43"
+             height="48">
+
+        <span>
+
+          <strong>HYPERBOREA</strong>
+          <small>AGÊNCIA CRIATIVA</small>
+
+        </span>
+
+      </a>
+
+      <nav class="nav-links"
+           aria-label="Navegação principal">
+
+        <a href="/index.html">Início</a>
+
+        <a href="#precos">Preços</a>
+
+        <a href="/videos.html#portfolio">
+          Exemplos
+        </a>
+
+        <a href="/videos.html#incluso">
+          O que está incluso
+        </a>
+
+        <a href="/videos.html#duvidas">
+          Dúvidas
+        </a>
+
+        <a class="nav-cta" href="#contato">
+          Contratar
+        </a>
+
+      </nav>
+
+      <details class="mobile-menu">
+
+        <summary>☰ Menu</summary>
+
+        <nav aria-label="Navegação móvel">
+
+          <a href="/index.html">Início</a>
+          <a href="#precos">Preços</a>
+          <a href="/videos.html#portfolio">Exemplos</a>
+          <a href="/videos.html#incluso">O que está incluso</a>
+          <a href="/videos.html#processo">Como contratar</a>
+          <a href="/videos.html#duvidas">Dúvidas</a>
+          <a href="#contato">Contratar</a>
+
+        </nav>
+
+      </details>
+
+    </div>
+
+  </header>
+
+  <main class="container page-content">
+
+    <!-- =====================================
+         BANNER 03 — PERGUNTAS E RESPOSTAS
+         ARTE SVG RESPONSIVA
+         ===================================== -->
+
+    <section class="hero"
+             aria-labelledby="heroTitle">
+
+      <div class="hero-art">
+        <picture>
+          <source media="(max-width: 570px)"
+                  srcset="/assets/img/banner-videos03-mobile.svg"
+                  width="1080" height="720">
+          <img src="/assets/img/banner-videos03-desktop.svg"
+               width="1920" height="640"
+               alt="">
+        </picture>
+      </div>
+
+      <div class="hero-copy">
+
+        <p class="eyebrow">
+          HYPERBOREA · PRODUÇÃO AUDIOVISUAL
+        </p>
+
+        <h1 id="heroTitle">
+          Perguntas e Respostas
+        </h1>
+
+        <p class="hero-subtitle">
+          O que saber antes de contratar
+        </p>
+
+        <div class="hero-rule"
+             aria-hidden="true"></div>
+
+      </div>
+
+    </section>
+
+    <nav class="sector-nav" aria-label="Navegação do setor audiovisual">
+      <a href="/videos01.html">Valores e duração</a>
+      <a href="/videos02.html">Portfólio</a>
+      <a href="/videos03.html" aria-current="page">Perguntas e respostas</a>
+    </nav>
+
+    <section class="content-panel"
+             id="duvidas"
+             aria-labelledby="faqTitle">
+
+      <div class="panel-heading">
+
+        <h2 id="faqTitle">
+
+          <span class="section-number">05</span>
+
+          Esclarecimentos
+
+        </h2>
+
+        <p>
+          Informações importantes antes da contratação.
+        </p>
+
+      </div>
+
+      <div class="faq-list">
+
+        <!-- PRAZO DE PRODUÇÃO -->
+
+        <details>
+
+          <summary>
+            Qual é o prazo de produção?
+          </summary>
+
+          <p>
+            O prazo comercial padrão é de 1 a 3 dias úteis,
+            contado após a confirmação do pagamento
+            e o recebimento dos materiais necessários.
+            As condições de revisão e conclusão são
+            alinhadas durante a contratação.
+          </p>
+
+        </details>
+
+        <!-- PREÇOS -->
+
+        <details>
+
+          <summary>
+            Os preços são iguais para qualquer empresa?
+          </summary>
+
+          <p>
+            Sim. Os valores anunciados são os mesmos
+            para todos os clientes que contratarem
+            o serviço dentro das condições apresentadas.
+            O preço é definido pela duração escolhida.
+          </p>
+
+        </details>
+
+        <!-- =================================
+             RESOLUÇÃO DOS VÍDEOS
+             ATUALIZADO EM 02/12/2026
+             ================================= -->
+
+        <details>
+
+          <summary>
+            Qual é a resolução dos vídeos?
+          </summary>
+
+          <p>
+            A resolução dos vídeos é definida conforme
+            as necessidades de cada projeto, respeitando
+            o formato horizontal (16:9) ou vertical (9:16).
+          </p>
+
+        </details>
+
+        <!-- FORMATOS -->
+
+        <details>
+
+          <summary>
+            Vocês produzem vídeos horizontais e verticais?
+          </summary>
+
+          <p>
+            Sim. Trabalhamos com vídeos horizontais 16:9
+            e verticais 9:16. O formato desejado deve ser
+            definido durante a contratação. A produção
+            de versões adicionais deve ser consultada
+            separadamente.
+          </p>
+
+        </details>
+
+        <!-- REVISÕES -->
+
+        <details>
+
+          <summary>
+            Como funcionam as revisões?
+          </summary>
+
+          <p>
+            Cada compra inclui duas rodadas de revisão
+            dentro da proposta contratada. Uma rodada
+            corresponde a um conjunto de solicitações
+            de ajustes apresentado pelo cliente.
+            Revisões adicionais são orçadas separadamente.
+          </p>
+
+        </details>
+
+        <!-- CORREÇÕES DE ERROS -->
+
+        <details>
+
+          <summary>
+            E se houver algum erro da HYPERBOREA?
+          </summary>
+
+          <p>
+            Erros de responsabilidade da HYPERBOREA
+            são corrigidos gratuitamente e não consomem
+            as rodadas de revisão incluídas na contratação.
+          </p>
+
+        </details>
+
+        <!-- ALTERAÇÃO DA PROPOSTA -->
+
+        <details>
+
+          <summary>
+            Posso mudar completamente a proposta?
+          </summary>
+
+          <p>
+            As revisões contemplam ajustes dentro
+            do conceito contratado. Uma reformulação
+            completa da proposta caracteriza um novo
+            serviço, sujeito a uma nova contratação,
+            observados os direitos legais do consumidor.
+          </p>
+
+        </details>
+
+        <!-- PAGAMENTO -->
+
+        <details>
+
+          <summary>
+            Qual é a forma de pagamento?
+          </summary>
+
+          <p>
+            O pagamento é realizado antecipadamente
+            por meio do Pix, após o alinhamento
+            das condições comerciais do projeto.
+            A produção começa após a confirmação
+            do pagamento e o recebimento dos
+            materiais necessários.
+          </p>
+
+        </details>
+
+        <!-- FILMAGENS PRESENCIAIS -->
+
+        <details>
+
+          <summary>
+            Vocês realizam filmagens presenciais?
+          </summary>
+
+          <p>
+            Não. Nossa modalidade atual trabalha
+            com produção visual apoiada por
+            inteligência artificial e edição audiovisual.
+            Utilizamos fotografias, informações
+            e referências encaminhadas pelo cliente.
+          </p>
+
+        </details>
+
+        <!-- INTELIGÊNCIA ARTIFICIAL -->
+
+        <details>
+
+          <summary>
+            Vocês utilizam inteligência artificial?
+          </summary>
+
+          <p>
+            Sim. Utilizamos ferramentas de inteligência
+            artificial como apoio à produção visual,
+            juntamente com o trabalho de roteiro e edição.
+            Buscamos preservar as características essenciais
+            dos produtos e materiais apresentados pelo cliente.
+          </p>
+
+        </details>
+
+        <!-- DURAÇÕES SUPERIORES -->
+
+        <details>
+
+          <summary>
+            Posso contratar um vídeo maior que 2 minutos?
+          </summary>
+
+          <p>
+            Para produções com duração superior
+            a 2 minutos, consulte a disponibilidade
+            e as condições pelo WhatsApp.
+          </p>
+
+        </details>
+
+        <!-- PUBLICAÇÃO NO PORTFÓLIO -->
+
+        <details>
+
+          <summary>
+            Meu vídeo será publicado no portfólio?
+          </summary>
+
+          <p>
+            Não automaticamente. Os trabalhos contratados
+            são entregues ao cliente. A publicação
+            no portfólio da HYPERBOREA depende
+            de autorização específica.
+          </p>
+
+        </details>
+
+      </div>
+
+    </section>
+
+    <section class="contact-panel"
+             id="contato"
+             aria-labelledby="contactTitle">
+
+      <h2 id="contactTitle">
+        Contrate seu vídeo comercial
+      </h2>
+
+      <p>
+        Escolha a duração desejada e entre em contato
+        para desenvolvermos seu projeto.
+      </p>
+
+      <a class="btn btn-primary"
+         href="https://wa.me/message/FHWOVDSQ3AKCO1"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <img src="/assets/img/whats-icon.svg"
+             alt=""
+             width="27"
+             height="27">
+
+        Contatar pelo WhatsApp ↗
+
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================
+       RODAPÉ INSTITUCIONAL
+       ===================================== -->
+
+  <footer>
+
+    <div class="container footer-row">
+
+      <p>
+
+        © <span id="ano">2026</span>
+
+        HYPERBOREA · Agência Criativa
+
+      </p>
+
+      <a href="/index.html">
+
+        Voltar ao início ↑
+
+      </a>
+
+    </div>
+
+  </footer>
+
+</div>
+
+<!-- =====================================
+     WHATSAPP FLUTUANTE
+     ===================================== -->
+
+<a class="whatsapp"
+   href="https://wa.me/message/FHWOVDSQ3AKCO1"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Conversar com a HYPERBOREA pelo WhatsApp">
+
+  <img src="/assets/img/whats-icon.svg"
+       alt=""
+       width="48"
+       height="48">
+
+</a>
+
+<!-- =====================================
+     JAVASCRIPT
+     APENAS ANO E MENU MOBILE
+     ===================================== -->
+
+<script>
+
+  (() => {
+
+    "use strict";
+
+    document.getElementById("ano").textContent =
+      new Date().getFullYear();
+
+    const menu =
+      document.querySelector(".mobile-menu");
+
+    if (!menu) return;
+
+    menu.querySelectorAll("nav a")
+      .forEach(link => {
+
+        link.addEventListener("click", () => {
+
+          menu.open = false;
+
+        });
+
+      });
+
+    document.addEventListener("click", event => {
+
+      if (menu.open && !menu.contains(event.target)) {
+
+        menu.open = false;
+
+      }
+
+    });
+
+    document.addEventListener("keydown", event => {
+
+      if (event.key === "Escape" && menu.open) {
+
+        menu.open = false;
+
+        menu.querySelector("summary").focus();
+
+      }
+
+    });
+
+  })();
+
+</script>
+
+</body>
+</html>
