@@ -1540,14 +1540,14 @@
       background:var(--vinho);
     }
 
-  
     .design-hero { position:relative; }
 
-    .design-hero picture,
     .design-hero img {
       display:block;
       width:100%;
+      max-width:720px;
       height:auto;
+      margin-inline:auto;
     }
 
     .design-hero-copy {
@@ -1627,19 +1627,15 @@
   <main class="container page-content" id="conteudo">
 
     <section class="design-hero" aria-labelledby="heroTitle">
-      <picture>
-        <source media="(max-width: 570px)" srcset="/assets/img/banner-design03-mobile.svg" width="1080" height="720">
-        <img src="/assets/img/banner-design03-desktop.svg" width="1920" height="640" alt="">
-      </picture>
+      <img src="/assets/img/banner-design03-mobile.svg" width="1080" height="720" fetchpriority="high" alt="">
       <div class="design-hero-copy">
+        <p class="eyebrow">
+          HYPERBOREA · CRIAÇÃO VISUAL
+        </p>
 
-      <p class="eyebrow">
-        HYPERBOREA · CRIAÇÃO VISUAL
-      </p>
+        <h1 id="heroTitle">Esclarecimentos</h1>
 
-      <h1 id="heroTitle">Esclarecimentos</h1>
-
-      <p class="lead">Veja o que está incluso, como contratar e as dúvidas frequentes.</p>
+        <p class="lead">Veja o que está incluso, como contratar e as dúvidas frequentes.</p>
       </div>
     </section>
 
