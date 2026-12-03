@@ -1542,10 +1542,10 @@
 
     .design-hero { position:relative; }
 
+    .design-hero picture,
     .design-hero img {
       display:block;
       width:100%;
-      max-width:720px;
       height:auto;
       margin-inline:auto;
     }
@@ -1627,7 +1627,10 @@
   <main class="container page-content" id="conteudo">
 
     <section class="design-hero" aria-labelledby="heroTitle">
-      <img src="/assets/img/banner-design01-mobile.svg" width="1080" height="720" fetchpriority="high" alt="">
+      <picture>
+        <source media="(max-width: 570px)" srcset="/assets/img/banner-design01-mobile.svg" width="1080" height="720">
+        <img src="/assets/img/banner-design01-desktop.svg" width="1920" height="640" fetchpriority="high" alt="">
+      </picture>
       <div class="design-hero-copy">
         <p class="eyebrow">
           HYPERBOREA · CRIAÇÃO VISUAL
