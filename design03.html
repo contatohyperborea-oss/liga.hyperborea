@@ -1540,6 +1540,27 @@
       background:var(--vinho);
     }
 
+  
+    .design-hero { position:relative; }
+
+    .design-hero picture,
+    .design-hero img {
+      display:block;
+      width:100%;
+      height:auto;
+    }
+
+    .design-hero-copy {
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip-path:inset(50%);
+      border:0;
+    }
+
   </style>
 </head>
 
@@ -1605,7 +1626,12 @@
 
   <main class="container page-content" id="conteudo">
 
-    <section class="hero" aria-labelledby="heroTitle">
+    <section class="design-hero" aria-labelledby="heroTitle">
+      <picture>
+        <source media="(max-width: 570px)" srcset="/assets/img/banner-design03-mobile.svg" width="1080" height="720">
+        <img src="/assets/img/banner-design03-desktop.svg" width="1920" height="640" alt="">
+      </picture>
+      <div class="design-hero-copy">
 
       <p class="eyebrow">
         HYPERBOREA · CRIAÇÃO VISUAL
@@ -1614,7 +1640,7 @@
       <h1 id="heroTitle">Esclarecimentos</h1>
 
       <p class="lead">Veja o que está incluso, como contratar e as dúvidas frequentes.</p>
-
+      </div>
     </section>
 
     <nav class="design-sections" aria-label="Navegação de Design e Identidade Visual">
