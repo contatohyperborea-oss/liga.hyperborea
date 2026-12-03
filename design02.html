@@ -1,0 +1,2311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Conheça o portfólio de Design e Identidade Visual da HYPERBOREA.">
+
+  <title>Portfólio de design | Design &amp; Identidade Visual | HYPERBOREA</title>
+
+  <link rel="icon" href="/assets/img/monograma-h.svg" type="image/svg+xml">
+
+  <style>
+
+    /* ========================================
+       PALETA OFICIAL — HYPERBOREA
+       ======================================== */
+
+    :root {
+      --vinho:#810123;
+      --vinho-profundo:#3C0F1E;
+      --azul-boreal:#002161;
+      --verde:#005B33;
+      --preto:#000000;
+      --marmore-grego:#F5EFE4;
+      --branco-polar:#FEF9EF;
+      --marfim:#FEF7EE;
+      --ambar-solar:#FAC002;
+      --dourado-solar:#F7AE08;
+      --dourado-radar:#C68301;
+      --dourado-contraste:#805400;
+      --texto:#000000;
+      --suave:rgba(0,0,0,.78);
+      --linha:rgba(129,1,35,.22);
+      --linha-solar:rgba(198,131,1,.35);
+      --opacidade-decorativa:.10;
+    }
+
+    /* ========================================
+       CONFIGURAÇÕES GERAIS
+       ======================================== */
+
+    *,*::before,*::after {
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:95px;
+    }
+
+    body {
+      margin:0;
+      min-width:320px;
+      position:relative;
+      isolation:isolate;
+      overflow-x:clip;
+      background:var(--marmore-grego);
+      color:var(--texto);
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+
+    img {
+      display:block;
+      max-width:100%;
+    }
+
+    a {
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button,summary {
+      cursor:pointer;
+    }
+
+    button {
+      font:inherit;
+    }
+
+    [hidden] {
+      display:none!important;
+    }
+
+    h1,h2,h3,h4,p {
+      margin:0;
+    }
+
+    h1,h2,h3,h4 {
+      font-family:Georgia,"Times New Roman",serif;
+      font-weight:500;
+      color:var(--texto);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline:2px solid var(--dourado-contraste);
+      outline-offset:4px;
+    }
+
+    .container {
+      width:min(1160px,calc(100% - 40px));
+      margin-inline:auto;
+    }
+
+    .gold {
+      color:var(--dourado-contraste);
+    }
+
+    .eyebrow {
+      color:var(--dourado-contraste);
+      font-size:.69rem;
+      font-weight:750;
+      letter-spacing:.20em;
+      text-transform:uppercase;
+    }
+
+    .skip {
+      position:absolute;
+      top:-100px;
+      left:15px;
+      z-index:100;
+      padding:12px;
+      background:var(--marfim);
+      color:var(--preto);
+    }
+
+    .skip:focus {
+      top:10px;
+    }
+
+    /* ========================================
+       FUNDO DECORATIVO — DESIGN E IDENTIDADE
+       ======================================== */
+
+    body::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+
+      background-image:
+        url("/assets/img/hyperborea-cartao-polar-v2.svg"),
+        url("/assets/img/hyperborea-selo-identidade.svg"),
+        url("/assets/img/hyperborea-paleta-boreal.svg"),
+        url("/assets/img/lapis-solar.svg"),
+        url("/assets/img/hyperborea-quadros-criacao.svg");
+
+      background-position:
+        right -60px top 5%,
+        left -60px top 25%,
+        right -60px top 45%,
+        left -60px top 65%,
+        right -60px top 85%;
+
+      background-size:
+        380px auto,
+        340px auto,
+        380px auto,
+        300px auto,
+        420px auto;
+
+      background-repeat:no-repeat;
+
+      opacity:var(--opacidade-decorativa);
+    }
+
+    /* ========================================
+       CONTRASTE — ÁREAS ESCURAS
+       ======================================== */
+
+    .site-header,
+    .hero,
+    .service-card,
+    .print-panel,
+    .department-card,
+    .contact-panel,
+    footer {
+      --texto:var(--branco-polar);
+      --suave:rgba(254,249,239,.80);
+      --linha:rgba(254,249,239,.22);
+      --linha-solar:rgba(247,174,8,.35);
+      color:var(--texto);
+    }
+
+    .site-header .gold,
+    .hero .eyebrow,
+    .service-card .gold,
+    .print-panel .eyebrow,
+    .department-card .eyebrow,
+    .contact-panel .gold {
+      color:var(--dourado-solar);
+    }
+
+    .site-header a:focus-visible,
+    .site-header summary:focus-visible,
+    .service-card a:focus-visible,
+    .print-panel a:focus-visible,
+    .department-card:focus-visible,
+    .contact-panel a:focus-visible {
+      outline-color:var(--dourado-solar);
+    }
+
+    /* ========================================
+       CABEÇALHO — PRETO INSTITUCIONAL
+       ======================================== */
+
+    .site-header {
+      position:sticky;
+      top:0;
+      z-index:30;
+      background:var(--preto);
+      border-bottom:1px solid var(--linha-solar);
+      backdrop-filter:blur(12px);
+    }
+
+    .nav-row {
+      min-height:75px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand {
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+      color:var(--marfim);
+    }
+
+    .brand img {
+      width:43px;
+      height:48px;
+      flex:none;
+      object-fit:contain;
+    }
+
+    .brand strong {
+      display:block;
+      font:600 clamp(.99rem,2vw,1.45rem) Georgia,serif;
+      letter-spacing:.16em;
+      white-space:nowrap;
+    }
+
+    .brand small {
+      display:block;
+      margin-top:5px;
+      color:var(--dourado-solar);
+      font-size:.55rem;
+      font-weight:600;
+      letter-spacing:.30em;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:22px;
+      font-size:.86rem;
+    }
+
+    .nav-links a:hover {
+      color:var(--dourado-solar);
+    }
+
+    .nav-cta {
+      padding:10px 15px;
+      border:1px solid var(--dourado-radar);
+    }
+
+    /* MENU MOBILE */
+
+    .mobile-menu {
+      display:none;
+      position:relative;
+      flex:none;
+    }
+
+    .mobile-menu summary {
+      list-style:none;
+      padding:10px 13px;
+      border:1px solid var(--marfim);
+      color:var(--marfim);
+      font-size:.85rem;
+      font-weight:700;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+      display:none;
+    }
+
+    .mobile-menu nav {
+      position:absolute;
+      right:0;
+      top:calc(100% + 12px);
+      min-width:205px;
+      display:grid;
+      gap:8px;
+      padding:12px;
+      max-height:75vh;
+      max-height:75dvh;
+      overflow-y:auto;
+      background:var(--preto);
+      border:1px solid var(--dourado-radar);
+      box-shadow:0 18px 40px #000A;
+    }
+
+    .mobile-menu:not([open]) nav {
+      display:none;
+    }
+
+    .mobile-menu nav a {
+      padding:12px;
+      border:1px solid var(--linha);
+      text-align:center;
+      white-space:nowrap;
+      font-size:.85rem;
+    }
+
+    .mobile-menu nav a:hover,
+    .mobile-menu nav a:focus-visible {
+      background:var(--vinho);
+      border-color:var(--dourado-solar);
+    }
+
+    /* ========================================
+       CONTAINERS — MÁRMORE GREGO
+       ======================================== */
+
+    .page-content {
+      display:grid;
+      gap:26px;
+      padding-top:30px;
+      padding-bottom:60px;
+    }
+
+    .content-panel {
+      min-width:0;
+      padding:clamp(20px,4vw,38px);
+      background:var(--branco-polar);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .panel-heading {
+      margin-bottom:25px;
+    }
+
+    .panel-heading h2 {
+      font-size:clamp(1.65rem,3.5vw,2.6rem);
+      line-height:1.15;
+      margin-bottom:10px;
+    }
+
+    .panel-heading p {
+      color:var(--suave);
+      font-size:.91rem;
+      line-height:1.7;
+    }
+
+    .section-number {
+      color:var(--dourado-contraste);
+      margin-right:7px;
+    }
+
+    /* ========================================
+       ABERTURA COMERCIAL — VINHO
+       ======================================== */
+
+    .hero {
+      padding:clamp(26px,5vw,48px);
+      background:linear-gradient(
+        135deg,
+        var(--vinho),
+        var(--vinho-profundo)
+      );
+      border:1px solid var(--dourado-radar);
+    }
+
+    .hero h1 {
+      font-size:clamp(2.5rem,6vw,4.5rem);
+      line-height:1.05;
+      margin:14px 0 16px;
+    }
+
+    .hero .lead {
+      max-width:790px;
+      font-size:clamp(.91rem,1.3vw,1.05rem);
+      line-height:1.75;
+      color:var(--branco-polar);
+    }
+
+    .hero-info {
+      display:flex;
+      flex-wrap:wrap;
+      gap:9px;
+      margin-top:23px;
+    }
+
+    .hero-info span {
+      padding:9px 13px;
+      border:1px solid var(--linha);
+      background:#00000025;
+      font-size:.75rem;
+    }
+
+    /* ========================================
+       BOTÕES
+       ======================================== */
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:13px 19px;
+      font-size:.86rem;
+      font-weight:700;
+      text-align:center;
+      border:1px solid var(--dourado-radar);
+      transition:background .2s,border-color .2s,transform .2s;
+    }
+
+    .btn-primary {
+      background:var(--branco-polar);
+      color:var(--vinho);
+    }
+
+    .btn-primary:hover {
+      background:var(--dourado-solar);
+      color:var(--preto);
+      border-color:var(--dourado-solar);
+      transform:translateY(-2px);
+    }
+
+    .btn-outline {
+      background:transparent;
+      color:var(--texto);
+    }
+
+    .btn-outline:hover {
+      background:#81012310;
+      border-color:var(--dourado-contraste);
+    }
+
+    .print-panel .btn-outline:hover {
+      background:var(--branco-polar);
+      color:var(--vinho);
+      border-color:var(--branco-polar);
+    }
+
+    /* ========================================
+       01 — SERVIÇOS E VALORES
+       ======================================== */
+
+    .service-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:15px;
+    }
+
+    .service-card {
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      padding:23px 19px;
+      background:linear-gradient(
+        145deg,
+        var(--vinho),
+        var(--vinho-profundo)
+      );
+      border:1px solid var(--dourado-radar);
+      transition:transform .25s,border-color .25s;
+    }
+
+    .service-card:hover {
+      transform:translateY(-3px);
+      border-color:var(--dourado-solar);
+    }
+
+    .service-type {
+      font-size:.65rem;
+      font-weight:700;
+      letter-spacing:.12em;
+      color:var(--dourado-solar);
+      margin-bottom:12px;
+    }
+
+    .service-card h3 {
+      font-size:clamp(1.15rem,2.2vw,1.55rem);
+      line-height:1.2;
+      margin-bottom:12px;
+      overflow-wrap:anywhere;
+    }
+
+    .service-description {
+      font-size:.83rem;
+      color:var(--suave);
+      line-height:1.65;
+      margin-bottom:19px;
+    }
+
+    .service-price {
+      color:var(--branco-polar);
+      font-size:clamp(1.6rem,3vw,2.4rem);
+      font-weight:750;
+      letter-spacing:-.05em;
+      white-space:nowrap;
+      margin-top:auto;
+    }
+
+    .service-unit {
+      color:var(--suave);
+      font-size:.71rem;
+      margin-top:5px;
+      margin-bottom:17px;
+    }
+
+    .service-card .btn {
+      width:100%;
+      background:#00000035;
+      border-color:var(--dourado-radar);
+      color:var(--branco-polar);
+    }
+
+    .service-card .btn:hover {
+      background:var(--branco-polar);
+      color:var(--vinho);
+      border-color:var(--branco-polar);
+    }
+
+    .pricing-summary {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:13px 25px;
+      margin-top:24px;
+      padding:18px 12px;
+      background:#8101230C;
+      border:1px solid var(--linha);
+      font-size:.82rem;
+      color:var(--vinho);
+    }
+
+    .pricing-summary span::before {
+      content:"✓";
+      color:var(--vinho);
+      font-weight:700;
+      margin-right:7px;
+    }
+
+    .pricing-note {
+      margin-top:18px;
+      color:var(--suave);
+      font-size:.79rem;
+      line-height:1.7;
+    }
+
+    /* ========================================
+       IMPRESSÃO — A COMBINAR
+       ======================================== */
+
+    .print-panel {
+      display:grid;
+      grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+      align-items:center;
+      gap:25px;
+      margin-top:25px;
+      padding:clamp(20px,4vw,30px);
+      background:var(--preto);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .print-copy {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .print-heading {
+      display:flex;
+      align-items:center;
+      gap:13px;
+    }
+
+    .print-icon {
+      width:38px;
+      height:38px;
+      flex:none;
+      color:var(--dourado-solar);
+    }
+
+    .print-heading h3 {
+      font-size:clamp(1.3rem,3vw,1.9rem);
+      line-height:1.2;
+    }
+
+    .print-copy p {
+      font-size:.85rem;
+      line-height:1.75;
+      color:var(--suave);
+    }
+
+    .print-offer {
+      display:grid;
+      gap:13px;
+      text-align:center;
+    }
+
+    .print-price {
+      padding:19px 12px;
+      background:var(--vinho);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .print-price strong {
+      display:block;
+      font:500 clamp(1.2rem,3vw,1.6rem) Georgia,serif;
+      color:var(--marfim);
+    }
+
+    .print-price small {
+      display:block;
+      margin-top:7px;
+      color:var(--suave);
+      font-size:.73rem;
+    }
+
+    /* ========================================
+       02 — PORTFÓLIO DE DESIGN
+       ======================================== */
+
+    .filters {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .filter {
+      padding:10px 14px;
+      color:var(--vinho);
+      background:var(--marmore-grego);
+      border:1px solid var(--linha);
+      font-size:.79rem;
+      transition:background .2s,border-color .2s;
+    }
+
+    .filter[aria-pressed="true"] {
+      background:var(--vinho);
+      border-color:var(--dourado-radar);
+      color:var(--branco-polar);
+    }
+
+    .filter:hover {
+      border-color:var(--dourado-radar);
+    }
+
+    .portfolio-count {
+      color:var(--suave);
+      font-size:.75rem;
+      margin:15px 0;
+    }
+
+    .portfolio-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:17px;
+    }
+
+    .work-card {
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      background:var(--marmore-grego);
+      border:1px solid var(--linha);
+      transition:border-color .2s;
+    }
+
+    .work-card:hover {
+      border-color:var(--dourado-radar);
+    }
+
+    .work-art {
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      aspect-ratio:4/3;
+      padding:20px;
+      overflow:hidden;
+      background:var(--vinho);
+      text-align:center;
+    }
+
+    .work-art img {
+      max-width:75%;
+      max-height:75%;
+      object-fit:contain;
+    }
+
+    .work-caption {
+      display:flex;
+      flex-direction:column;
+      flex:1;
+      padding:17px;
+    }
+
+    .work-category {
+      color:var(--dourado-contraste);
+      font-size:.62rem;
+      font-weight:650;
+      letter-spacing:.08em;
+      margin-bottom:8px;
+    }
+
+    .work-caption h3 {
+      font-size:clamp(1.05rem,2vw,1.4rem);
+      line-height:1.2;
+      margin-bottom:8px;
+      color:var(--vinho);
+    }
+
+    .work-caption p {
+      color:var(--suave);
+      font-size:.79rem;
+      line-height:1.65;
+    }
+
+    .portfolio-note {
+      color:var(--suave);
+      font-size:.78rem;
+      line-height:1.7;
+      margin-top:23px;
+    }
+
+    /* REALIZAÇÕES */
+
+    .art-marajoara {
+      background:var(--marfim);
+    }
+
+    .art-hyperborea {
+      background:var(--preto);
+      gap:7px;
+    }
+
+    .art-hyperborea img {
+      width:65px;
+      height:80px;
+    }
+
+    .art-hyperborea strong {
+      font-family:Georgia,serif;
+      font-size:clamp(.8rem,2vw,1.35rem);
+      letter-spacing:.12em;
+      color:var(--marfim);
+    }
+
+    .art-hyperborea small {
+      font-size:.48rem;
+      letter-spacing:.18em;
+      color:var(--dourado-solar);
+    }
+
+    /* FLORA ESTÚDIO */
+
+    .art-flora {
+      background:#E9E6D8;
+      color:#304B40;
+      gap:8px;
+    }
+
+    .flora-symbol {
+      font-size:clamp(3rem,7vw,5rem);
+      line-height:1;
+    }
+
+    .art-flora strong {
+      font:500 1.5rem Georgia,serif;
+      letter-spacing:.18em;
+    }
+
+    .art-flora small {
+      font-size:.55rem;
+      letter-spacing:.14em;
+    }
+
+    /* BANNER DEMONSTRATIVO */
+
+    .art-banner {
+      background:#2D201A;
+    }
+
+    .banner-demo {
+      width:100%;
+      padding:18px 12px;
+      background:linear-gradient(110deg,#7B4A2D,#362219);
+      border:1px solid #E5B98255;
+      text-align:left;
+      color:#FFF2D9;
+    }
+
+    .banner-demo small {
+      font-size:.48rem;
+      letter-spacing:.10em;
+    }
+
+    .banner-demo strong {
+      display:block;
+      font:500 clamp(.85rem,2.5vw,1.8rem) Georgia,serif;
+      margin:7px 0;
+    }
+
+    .banner-demo b {
+      display:inline-block;
+      padding:5px 8px;
+      background:#FFF2D9;
+      color:#362219;
+      font-size:.46rem;
+    }
+
+    /* POST DEMONSTRATIVO */
+
+    .art-post {
+      background:#D6DFC9;
+    }
+
+    .post-demo {
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      width:76%;
+      aspect-ratio:1;
+      padding:8px;
+      background:#304B40;
+      color:#EEE0C7;
+    }
+
+    .post-demo small {
+      font-size:.48rem;
+      letter-spacing:.10em;
+    }
+
+    .post-demo span {
+      font-size:clamp(1.7rem,4vw,3rem);
+    }
+
+    .post-demo strong {
+      font:500 clamp(.72rem,2vw,1.2rem) Georgia,serif;
+    }
+
+    /* CARROSSEL DEMONSTRATIVO */
+
+    .art-carousel {
+      flex-direction:row;
+      gap:4px;
+      background:#E9D5BC;
+    }
+
+    .carousel-slide {
+      display:flex;
+      flex:1;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      min-width:0;
+      aspect-ratio:3/5;
+      background:var(--vinho);
+      color:var(--marfim);
+    }
+
+    .carousel-slide:nth-child(even) {
+      background:#B88C6A;
+      color:#2B1519;
+    }
+
+    .carousel-slide strong {
+      font:500 clamp(.7rem,2vw,1.4rem) Georgia,serif;
+    }
+
+    /* IDENTIDADE VISUAL DEMONSTRATIVA */
+
+    .art-identity {
+      background:#EEE0C7;
+      color:#304B40;
+      gap:12px;
+    }
+
+    .art-identity strong {
+      font:500 clamp(1rem,3vw,1.8rem) Georgia,serif;
+      letter-spacing:.12em;
+    }
+
+    .identity-swatches {
+      display:flex;
+      gap:5px;
+    }
+
+    .identity-swatches span {
+      width:clamp(18px,4vw,40px);
+      height:clamp(18px,4vw,40px);
+      border:1px solid #0002;
+    }
+
+    /* AMOSTRAS EM PREPARAÇÃO */
+
+    .art-placeholder {
+      background:#8101230D;
+      color:var(--vinho);
+      gap:12px;
+    }
+
+    .placeholder-symbol {
+      font:500 clamp(2.2rem,5vw,4rem) Georgia,serif;
+      color:var(--dourado-contraste);
+    }
+
+    .placeholder-label {
+      font-size:.60rem;
+      letter-spacing:.10em;
+    }
+
+    /* ========================================
+       03 — O QUE ESTÁ INCLUSO?
+       ======================================== */
+
+    .included-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:13px;
+    }
+
+    .included-item {
+      display:flex;
+      align-items:flex-start;
+      gap:13px;
+      padding:18px;
+      background:#8101230C;
+      border:1px solid var(--linha);
+    }
+
+    .included-check {
+      color:var(--vinho);
+      font-size:1.25rem;
+      font-weight:700;
+      line-height:1.2;
+      flex:none;
+    }
+
+    .included-item h3 {
+      font-size:1.12rem;
+      margin-bottom:6px;
+      color:var(--vinho);
+    }
+
+    .included-item p {
+      color:var(--suave);
+      font-size:.82rem;
+      line-height:1.6;
+    }
+
+    /* ========================================
+       04 — COMO CONTRATAR
+       ======================================== */
+
+    .steps {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:13px;
+    }
+
+    .step {
+      padding:21px 17px;
+      background:#8101230C;
+      border:1px solid var(--linha);
+    }
+
+    .step-number {
+      display:grid;
+      place-items:center;
+      width:38px;
+      height:38px;
+      background:var(--vinho);
+      border:1px solid var(--dourado-radar);
+      color:var(--dourado-solar);
+      font:500 1.2rem Georgia,serif;
+      margin-bottom:17px;
+    }
+
+    .step h3 {
+      font-size:1.2rem;
+      margin-bottom:10px;
+      color:var(--vinho);
+    }
+
+    .step p {
+      color:var(--suave);
+      font-size:.82rem;
+      line-height:1.65;
+    }
+
+    /* ========================================
+       05 — ESCLARECIMENTOS
+       ======================================== */
+
+    .faq-list {
+      display:grid;
+      gap:9px;
+    }
+
+    .faq-list details {
+      background:#8101230C;
+      border:1px solid var(--linha);
+    }
+
+    .faq-list summary {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:18px;
+      list-style:none;
+      color:var(--vinho);
+      font-size:.88rem;
+      font-weight:650;
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display:none;
+    }
+
+    .faq-list summary::after {
+      content:"+";
+      color:var(--dourado-contraste);
+      font-size:1.3rem;
+      font-weight:400;
+      flex:none;
+    }
+
+    .faq-list details[open] {
+      border-color:var(--dourado-radar);
+    }
+
+    .faq-list details[open] summary::after {
+      content:"−";
+    }
+
+    .faq-list details p {
+      padding:0 18px 20px;
+      color:var(--suave);
+      font-size:.85rem;
+      line-height:1.8;
+    }
+
+    /* ========================================
+       06 — OUTROS DEPARTAMENTOS
+       ======================================== */
+
+    .departments-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:15px;
+    }
+
+    .department-card {
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+      min-width:0;
+      padding:24px;
+      border:1px solid var(--dourado-radar);
+      transition:transform .25s,border-color .25s;
+    }
+
+    .department-card:hover {
+      transform:translateY(-3px);
+      border-color:var(--dourado-solar);
+    }
+
+    .department-sites {
+      background:var(--azul-boreal);
+    }
+
+    .department-videos {
+      background:var(--verde);
+    }
+
+    .department-card h3 {
+      font-size:clamp(1.4rem,3vw,2rem);
+    }
+
+    .department-card p {
+      font-size:.87rem;
+      line-height:1.65;
+      color:var(--suave);
+    }
+
+    .department-price {
+      color:var(--branco-polar);
+      font-size:clamp(1.5rem,3vw,2.2rem);
+      font-weight:750;
+      margin-top:auto;
+    }
+
+    .department-details {
+      font-size:.83rem;
+      color:var(--dourado-solar);
+      font-weight:700;
+      padding-top:12px;
+      border-top:1px solid var(--linha);
+    }
+
+    /* ========================================
+       CONTRATAÇÃO PELO WHATSAPP
+       ======================================== */
+
+    .contact-panel {
+      padding:clamp(28px,5vw,42px);
+      background:var(--vinho);
+      border:1px solid var(--dourado-radar);
+      text-align:center;
+    }
+
+    .contact-panel h2 {
+      font-size:clamp(1.65rem,4vw,2.8rem);
+      margin-bottom:12px;
+    }
+
+    .contact-panel p {
+      color:var(--branco-polar);
+      font-size:.91rem;
+      line-height:1.7;
+      max-width:620px;
+      margin:0 auto 22px;
+    }
+
+    .contact-panel .btn {
+      min-width:min(100%,320px);
+      padding:16px 25px;
+    }
+
+    .contact-panel .btn img {
+      width:27px;
+      height:27px;
+      flex:none;
+      object-fit:contain;
+    }
+
+    /* ========================================
+       RODAPÉ — PRETO INSTITUCIONAL
+       ======================================== */
+
+    footer {
+      border-top:1px solid var(--linha-solar);
+      background:var(--preto);
+      padding:27px 0 85px;
+    }
+
+    .footer-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:15px;
+      color:var(--suave);
+      font-size:.78rem;
+    }
+
+    .footer-row a:hover {
+      color:var(--dourado-solar);
+    }
+
+    /* ========================================
+       WHATSAPP FLUTUANTE
+       ======================================== */
+
+    .whatsapp {
+      position:fixed;
+      z-index:40;
+      right:calc(20px + env(safe-area-inset-right,0px));
+      bottom:calc(20px + env(safe-area-inset-bottom,0px));
+      width:66px;
+      height:66px;
+      padding:6px;
+      background:var(--preto);
+      border:2px solid var(--dourado-radar);
+      border-radius:50%;
+      box-shadow:0 7px 24px #0008;
+      transition:transform .2s;
+    }
+
+    .whatsapp:hover {
+      transform:translateY(-3px);
+    }
+
+    .whatsapp img {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+    }
+
+    /* ========================================
+       RESPONSIVIDADE — MENU
+       ======================================== */
+
+    @media(max-width:1000px) {
+
+      .nav-links {
+        display:none;
+      }
+
+      .mobile-menu {
+        display:block;
+      }
+
+    }
+
+    /* ========================================
+       RESPONSIVIDADE — TABLET E MOBILE
+       ======================================== */
+
+    @media(max-width:850px) {
+
+      /* FUNDO DECORATIVO */
+
+      body::before {
+
+        background-position:
+          right -30px top 5%,
+          left -30px top 25%,
+          right -30px top 45%,
+          left -30px top 65%,
+          right -30px top 85%;
+
+        background-size:
+          190px auto,
+          170px auto,
+          190px auto,
+          150px auto,
+          210px auto;
+
+      }
+
+      .service-grid,
+      .portfolio-grid,
+      .steps {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+
+    }
+
+    /* ========================================
+       RESPONSIVIDADE — SMARTPHONES
+       ======================================== */
+
+    @media(max-width:570px) {
+
+      html {
+        scroll-padding-top:80px;
+      }
+
+      .container {
+        width:calc(100% - 28px);
+      }
+
+      .nav-row {
+        min-height:66px;
+        gap:10px;
+      }
+
+      .brand {
+        gap:8px;
+      }
+
+      .brand img {
+        width:35px;
+        height:42px;
+      }
+
+      .brand strong {
+        font-size:1.02rem;
+        letter-spacing:.13em;
+      }
+
+      .brand small {
+        font-size:.48rem;
+      }
+
+      .page-content {
+        gap:18px;
+        padding-top:18px;
+      }
+
+      .content-panel {
+        padding:17px 13px;
+      }
+
+      .hero {
+        padding:26px 19px;
+      }
+
+      .hero h1 {
+        font-size:clamp(2rem,8vw,2.6rem);
+      }
+
+      .hero-info {
+        gap:6px;
+      }
+
+      .hero-info span {
+        font-size:.65rem;
+        padding:7px 8px;
+      }
+
+      .service-grid,
+      .portfolio-grid {
+        gap:9px;
+      }
+
+      .service-card {
+        padding:17px 11px 12px;
+      }
+
+      .service-type {
+        font-size:.55rem;
+        letter-spacing:.05em;
+      }
+
+      .service-card h3 {
+        font-size:1.08rem;
+      }
+
+      .service-description {
+        font-size:.75rem;
+        line-height:1.6;
+      }
+
+      .service-price {
+        font-size:1.55rem;
+      }
+
+      .service-unit {
+        font-size:.65rem;
+      }
+
+      .service-card .btn {
+        font-size:.75rem;
+        padding:11px 5px;
+      }
+
+      .pricing-summary {
+        justify-content:flex-start;
+        gap:10px;
+        font-size:.77rem;
+      }
+
+      .print-panel {
+        grid-template-columns:1fr;
+        padding:18px;
+        gap:17px;
+      }
+
+      .print-icon {
+        width:30px;
+        height:30px;
+      }
+
+      .print-copy p {
+        font-size:.79rem;
+      }
+
+      .filters {
+        gap:6px;
+      }
+
+      .filter {
+        font-size:.70rem;
+        padding:9px 10px;
+      }
+
+      .work-art {
+        padding:9px;
+      }
+
+      .work-caption {
+        padding:12px 10px;
+      }
+
+      .work-category {
+        font-size:.53rem;
+      }
+
+      .work-caption h3 {
+        font-size:1.05rem;
+      }
+
+      .work-caption p {
+        font-size:.74rem;
+      }
+
+      .art-hyperborea img {
+        width:43px;
+        height:50px;
+      }
+
+      .art-hyperborea strong {
+        font-size:.70rem;
+      }
+
+      .art-hyperborea small {
+        font-size:.40rem;
+      }
+
+      .banner-demo {
+        padding:10px 7px;
+      }
+
+      .included-grid,
+      .departments-grid {
+        grid-template-columns:1fr;
+      }
+
+      .steps {
+        gap:9px;
+      }
+
+      .step {
+        padding:16px 12px;
+      }
+
+      .step h3 {
+        font-size:1.05rem;
+      }
+
+      .step p {
+        font-size:.77rem;
+      }
+
+      .department-card {
+        padding:21px;
+      }
+
+      .contact-panel {
+        padding:27px 16px;
+      }
+
+      .contact-panel .btn {
+        width:100%;
+      }
+
+      .footer-row {
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .whatsapp {
+        width:60px;
+        height:60px;
+        right:calc(14px + env(safe-area-inset-right,0px));
+        bottom:calc(14px + env(safe-area-inset-bottom,0px));
+      }
+
+    }
+
+    /* ========================================
+       SMARTPHONES COM TELAS MENORES
+       ======================================== */
+
+    @media(max-width:340px) {
+
+      .service-grid,
+      .portfolio-grid {
+        grid-template-columns:1fr;
+      }
+
+      .brand {
+        gap:7px;
+      }
+
+      .brand strong {
+        font-size:.88rem;
+      }
+
+      .brand small {
+        font-size:.42rem;
+      }
+
+      .mobile-menu summary {
+        padding:9px;
+      }
+
+    }
+
+    /* ========================================
+       ACESSIBILIDADE
+       ======================================== */
+
+    @media(prefers-reduced-motion:reduce) {
+
+      html {
+        scroll-behavior:auto;
+      }
+
+      *,*::before,*::after {
+        transition-duration:.01ms!important;
+        animation-duration:.01ms!important;
+      }
+
+    }
+
+  
+    .design-sections {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:clamp(5px,1.4vw,14px);
+      margin:0 0 24px;
+    }
+    .design-sections a {
+      display:grid;
+      place-items:center;
+      min-height:48px;
+      padding:8px 4px;
+      text-align:center;
+      line-height:1.25;
+      font-size:clamp(.75rem,2.4vw,.95rem);
+      font-weight:750;
+      color:var(--vinho);
+      background:var(--branco-polar);
+      border:1px solid var(--vinho);
+    }
+    .design-sections a[aria-current="page"],
+    .design-sections a:hover,
+    .design-sections a:focus-visible {
+      color:var(--branco-polar);
+      background:var(--vinho);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <a class="skip" href="#conteudo">
+    Ir para o conteúdo
+  </a>
+
+  <!-- ======================================
+       CABEÇALHO
+       ====================================== -->
+
+  <header class="site-header">
+
+    <div class="container nav-row">
+
+      <a class="brand"
+         href="/index.html"
+         aria-label="HYPERBOREA — voltar ao início">
+
+        <img src="/assets/img/monograma-h.svg"
+             alt=""
+             width="43"
+             height="48">
+
+        <span>
+          <strong>HYPERBOREA</strong>
+          <small>AGÊNCIA CRIATIVA</small>
+        </span>
+
+      </a>
+
+      <!-- MENU DESKTOP -->
+
+      <nav class="nav-links" aria-label="Menu principal">
+        <a href="/index.html">Início</a>
+        <a href="/design01.html">Serviços e valores</a>
+        <a href="/design02.html" aria-current="page">Portfólio</a>
+        <a href="/design03.html">Esclarecimentos</a>
+        <a class="nav-cta" href="#contato">Contratar</a>
+      </nav>
+
+      <!-- MENU MOBILE -->
+
+      <details class="mobile-menu">
+
+        <summary>☰ Menu</summary>
+
+        <nav aria-label="Navegação móvel">
+          <a href="/index.html">Início</a>
+          <a href="/design01.html">Serviços e valores</a>
+          <a href="/design02.html" aria-current="page">Portfólio</a>
+          <a href="/design03.html">Esclarecimentos</a>
+          <a href="#contato">Contratar</a>
+        </nav>
+
+      </details>
+
+    </div>
+
+  </header>
+
+  <main class="container page-content" id="conteudo">
+
+    <section class="hero" aria-labelledby="heroTitle">
+
+      <p class="eyebrow">
+        HYPERBOREA · CRIAÇÃO VISUAL
+      </p>
+
+      <h1 id="heroTitle">Portfólio de design</h1>
+
+      <p class="lead">Conheça nossas criações e estudos visuais.</p>
+
+    </section>
+
+    <nav class="design-sections" aria-label="Navegação de Design e Identidade Visual">
+      <a href="/design01.html">Serviços e valores</a>
+      <a href="/design02.html" aria-current="page">Portfólio</a>
+      <a href="/design03.html">Esclarecimentos</a>
+    </nav>
+
+    <section class="content-panel"
+             id="portfolio"
+             aria-labelledby="portfolioTitle">
+
+      <div class="panel-heading">
+
+        <h2 id="portfolioTitle">
+          <span class="section-number">02</span>
+          Portfólio de design
+        </h2>
+
+        <p>
+          Conheça nossas criações e estudos visuais.
+          Selecione uma categoria para visualizar
+          os exemplos de cada serviço.
+        </p>
+
+      </div>
+
+      <!-- FILTROS -->
+
+      <div class="filters"
+           role="group"
+           aria-label="Categorias do portfólio">
+
+        <button class="filter"
+                type="button"
+                data-filter="todos"
+                aria-pressed="true">
+
+          Todos
+
+        </button>
+
+        <button class="filter"
+                type="button"
+                data-filter="logotipo"
+                aria-pressed="false">
+
+          Logotipos
+
+        </button>
+
+        <button class="filter"
+                type="button"
+                data-filter="banner"
+                aria-pressed="false">
+
+          Banners
+
+        </button>
+
+        <button class="filter"
+                type="button"
+                data-filter="cartao"
+                aria-pressed="false">
+
+          Cartões
+
+        </button>
+
+        <button class="filter"
+                type="button"
+                data-filter="social"
+                aria-pressed="false">
+
+          Redes sociais
+
+        </button>
+
+        <button class="filter"
+                type="button"
+                data-filter="panfleto"
+                aria-pressed="false">
+
+          Panfletos
+
+        </button>
+
+        <button class="filter"
+                type="button"
+                data-filter="elemento"
+                aria-pressed="false">
+
+          Elementos gráficos
+
+        </button>
+
+        <button class="filter"
+                type="button"
+                data-filter="identidade"
+                aria-pressed="false">
+
+          Identidade visual
+
+        </button>
+
+      </div>
+
+      <p class="portfolio-count"
+         id="portfolioCount"
+         role="status"
+         aria-live="polite"></p>
+
+      <div class="portfolio-grid" id="portfolioGrid">
+
+        <!-- MARAJOARA III -->
+
+        <article class="work-card"
+                 data-category="logotipo identidade">
+
+          <div class="work-art art-marajoara">
+
+            <img
+              src="/assets/img/realizacoes/logo-marajoara-oficial-otimizado1.svg"
+              alt="Logotipo do Edifício Marajoara III"
+              loading="lazy"
+              decoding="async">
+
+          </div>
+
+          <div class="work-caption">
+
+            <span class="work-category">
+              PROJETO · LOGOTIPO
+            </span>
+
+            <h3>Edifício Marajoara III</h3>
+
+            <p>
+              Identidade gráfica presente
+              nas realizações da HYPERBOREA.
+            </p>
+
+          </div>
+
+        </article>
+
+        <!-- HYPERBOREA -->
+
+        <article class="work-card"
+                 data-category="logotipo identidade">
+
+          <div class="work-art art-hyperborea">
+
+            <img src="/assets/img/monograma-h.svg"
+                 alt="Monograma H da HYPERBOREA"
+                 loading="lazy"
+                 decoding="async">
+
+            <strong>HYPERBOREA</strong>
+
+            <small>AGÊNCIA CRIATIVA</small>
+
+          </div>
+
+          <div class="work-caption">
+
+            <span class="work-category">
+              MARCA PRÓPRIA
+            </span>
+
+            <h3>HYPERBOREA</h3>
+
+            <p>
+              Nosso monograma e nossa identidade visual.
+            </p>
+
+          </div>
+
+        </article>
+
+        <!-- FLORA ESTÚDIO -->
+
+        <article class="work-card"
+                 data-category="logotipo identidade">
+
+          <div class="work-art art-flora">
+
+            <span class="flora-symbol"
+                  aria-hidden="true">✿</span>
+
+            <strong>FLORA</strong>
+
+            <small>ESTÚDIO CRIATIVO</small>
+
+          </div>
+
+          <div class="work-caption">
+
+            <span class="work-category">
+              ESTUDO DEMONSTRATIVO
+            </span>
+
+            <h3>Flora Estúdio</h3>
+
+            <p>
+              Conceito fictício de marca
+              com símbolo floral e tipografia.
+            </p>
+
+          </div>
+
+        </article>
+
+        <!-- BANNER DEMONSTRATIVO -->
+
+        <article class="work-card"
+                 data-category="banner">
+
+          <div class="work-art art-banner">
+
+            <div class="banner-demo">
+
+              <small>CAFEZINHO DA CASA</small>
+
+              <strong>Uma pausa especial.</strong>
+
+              <b>CONHEÇA</b>
+
+            </div>
+
+          </div>
+
+          <div class="work-caption">
+
+            <span class="work-category">
+              ESTUDO DEMONSTRATIVO · BANNER
+            </span>
+
+            <h3>Campanha para site</h3>
+
+            <p>
+              Conceito de banner publicitário
+              para uma cafeteria fictícia.
+            </p>
+
+          </div>
+
+        </article>
+
+        <!-- POST DEMONSTRATIVO -->
+
+        <article class="work-card"
+                 data-category="social">
+
+          <div class="work-art art-post">
+
+            <div class="post-demo">
+
+              <small>ATELIÊ BOTÂNICO</small>
+
+              <span aria-hidden="true">✺</span>
+
+              <strong>
+                Novos ciclos,<br>
+                novas flores.
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="work-caption">
+
+            <span class="work-category">
+              ESTUDO DEMONSTRATIVO · POST
+            </span>
+
+            <h3>Post para Instagram</h3>
+
+            <p>
+              Exemplo de composição visual
+              para redes sociais.
+            </p>
+
+          </div>
+
+        </article>
+
+        <!-- CARROSSEL DEMONSTRATIVO -->
+
+        <article class="work-card"
+                 data-category="social">
+
+          <div class="work-art art-carousel">
+
+            <div class="carousel-slide">
+              <strong>01</strong>
+            </div>
+
+            <div class="carousel-slide">
+              <strong>02</strong>
+            </div>
+
+            <div class="carousel-slide">
+              <strong>03</strong>
+            </div>
+
+            <div class="carousel-slide">
+              <strong>04</strong>
+            </div>
+
+            <div class="carousel-slide">
+              <strong>05</strong>
+            </div>
+
+          </div>
+
+          <div class="work-caption">
+
+            <span class="work-category">
+              ESTUDO DEMONSTRATIVO · CARROSSEL
+            </span>
+
+            <h3>Sequência de cinco posts</h3>
+
+            <p>
+              Modelo visual para apresentar
+              conteúdos em etapas.
+            </p>
+
+          </div>
+
+        </article>
+
+        <!-- VERDÁLIA -->
+
+        <article class="work-card"
+                 data-category="identidade">
+
+          <div class="work-art art-identity">
+
+            <strong>VERDÁLIA</strong>
+
+            <div class="identity-swatches"
+                 aria-hidden="true">
+
+              <span style="background:#304B40"></span>
+              <span style="background:#B5C1A4"></span>
+              <span style="background:#D8B27D"></span>
+              <span style="background:#EEE0C7"></span>
+
+            </div>
+
+          </div>
+
+          <div class="work-caption">
+
+            <span class="work-category">
+              ESTUDO DEMONSTRATIVO
+            </span>
+
+            <h3>Verdália</h3>
+
+            <p>
+              Conceito fictício de paleta,
+              tipografia e identidade visual.
+            </p>
+
+          </div>
+
+        </article>
+
+        <!-- AMOSTRA FUTURA — CARTÕES -->
+
+        <article class="work-card"
+                 data-category="cartao"
+                 data-pending="true"
+                 hidden>
+
+          <div class="work-art art-placeholder">
+
+            <span class="placeholder-symbol"
+                  aria-hidden="true">▱</span>
+
+            <span class="placeholder-label">
+              AMOSTRA EM PREPARAÇÃO
+            </span>
+
+          </div>
+
+          <div class="work-caption">
+
+            <span class="work-category">
+              CARTÃO DE VISITA
+            </span>
+
+            <h3>Cartões profissionais</h3>
+
+            <p>
+              Novas amostras serão adicionadas ao portfólio.
+            </p>
+
+          </div>
+
+        </article>
+
+        <!-- AMOSTRA FUTURA — PANFLETOS -->
+
+        <article class="work-card"
+                 data-category="panfleto"
+                 data-pending="true"
+                 hidden>
+
+          <div class="work-art art-placeholder">
+
+            <span class="placeholder-symbol"
+                  aria-hidden="true">▤</span>
+
+            <span class="placeholder-label">
+              AMOSTRA EM PREPARAÇÃO
+            </span>
+
+          </div>
+
+          <div class="work-caption">
+
+            <span class="work-category">
+              PUBLICIDADE
+            </span>
+
+            <h3>Panfletos digitais A4</h3>
+
+            <p>
+              Novas amostras serão adicionadas ao portfólio.
+            </p>
+
+          </div>
+
+        </article>
+
+        <!-- AMOSTRA FUTURA — ELEMENTOS GRÁFICOS -->
+
+        <article class="work-card"
+                 data-category="elemento"
+                 data-pending="true"
+                 hidden>
+
+          <div class="work-art art-placeholder">
+
+            <span class="placeholder-symbol"
+                  aria-hidden="true">✦</span>
+
+            <span class="placeholder-label">
+              AMOSTRA EM PREPARAÇÃO
+            </span>
+
+          </div>
+
+          <div class="work-caption">
+
+            <span class="work-category">
+              VETORIZAÇÃO
+            </span>
+
+            <h3>Elementos gráficos</h3>
+
+            <p>
+              Novas amostras serão adicionadas ao portfólio.
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+      <p class="portfolio-note">
+        Os estudos demonstrativos são identificados
+        nas respectivas descrições.
+        Trabalhos contratados por clientes somente
+        são divulgados mediante autorização específica.
+      </p>
+
+    </section>
+
+    <section class="contact-panel"
+             id="contato"
+             aria-labelledby="contactTitle">
+
+      <h2 id="contactTitle">
+        Contrate seu design
+      </h2>
+
+      <p>
+        Escolha seu serviço e entre em contato.
+        Vamos alinhar os detalhes e desenvolver
+        a próxima criação visual da sua marca.
+      </p>
+
+      <a class="btn btn-primary"
+         href="https://wa.me/message/FHWOVDSQ3AKCO1"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <img src="/assets/img/whats-icon.svg"
+             alt=""
+             width="27"
+             height="27">
+
+        Contatar pelo WhatsApp ↗
+
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- ======================================
+       RODAPÉ
+       ====================================== -->
+
+  <footer>
+
+    <div class="container footer-row">
+
+      <p>
+        © <span id="ano">2026</span>
+        HYPERBOREA · Agência Criativa
+      </p>
+
+      <a href="/index.html">
+        Voltar ao início ↑
+      </a>
+
+    </div>
+
+  </footer>
+
+  <!-- ======================================
+       WHATSAPP FLUTUANTE
+       ====================================== -->
+
+  <a class="whatsapp"
+     href="https://wa.me/message/FHWOVDSQ3AKCO1"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Conversar com a HYPERBOREA pelo WhatsApp">
+
+    <img src="/assets/img/whats-icon.svg"
+         alt=""
+         width="48"
+         height="48">
+
+  </a>
+
+  <!-- ======================================
+       JAVASCRIPT
+       ====================================== -->
+
+  <script>
+
+    (() => {
+
+      "use strict";
+
+      /* ======================================
+         01 — ANO AUTOMÁTICO
+         ====================================== */
+
+      document.getElementById("ano").textContent =
+        new Date().getFullYear();
+
+      /* ======================================
+         02 — FILTROS DO PORTFÓLIO
+         ====================================== */
+
+      const filters = [
+        ...document.querySelectorAll(".filter")
+      ];
+
+      const cards = [
+        ...document.querySelectorAll(".work-card")
+      ];
+
+      const counter =
+        document.getElementById("portfolioCount");
+
+      function filtrar(categoria) {
+
+        let total = 0;
+
+        cards.forEach(card => {
+
+          const categorias =
+            card.dataset.category.split(" ");
+
+          const pendente =
+            card.dataset.pending === "true";
+
+          const visible =
+            categoria === "todos"
+              ? !pendente
+              : categorias.includes(categoria);
+
+          card.hidden = !visible;
+
+          if(visible && !pendente) {
+            total++;
+          }
+
+        });
+
+        counter.textContent =
+          total === 0
+            ? "Novas amostras em preparação."
+            : total + (
+                total === 1
+                  ? " exemplo visual"
+                  : " exemplos visuais"
+              );
+
+        filters.forEach(button => {
+
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.filter === categoria)
+          );
+
+        });
+
+      }
+
+      filters.forEach(button => {
+
+        button.addEventListener("click",() => {
+
+          filtrar(button.dataset.filter);
+
+        });
+
+      });
+
+      filtrar("todos");
+
+      /* ======================================
+         03 — MENU MOBILE
+         ====================================== */
+
+      const menu =
+        document.querySelector(".mobile-menu");
+
+      if(menu) {
+
+        menu.querySelectorAll("nav a")
+          .forEach(link => {
+
+            link.addEventListener("click",() => {
+
+              menu.open = false;
+
+            });
+
+          });
+
+        document.addEventListener("keydown",event => {
+
+          if(event.key === "Escape" && menu.open) {
+
+            menu.open = false;
+
+            menu.querySelector("summary").focus();
+
+          }
+
+        });
+
+        document.addEventListener("click",event => {
+
+          if(menu.open && !menu.contains(event.target)) {
+
+            menu.open = false;
+
+          }
+
+        });
+
+      }
+
+    })();
+
+  </script>
+
+</body>
+</html>
