@@ -362,6 +362,13 @@
       opacity:1;
     }
 
+
+    .sector-nav-faq-art:active .sector-nav-faq-green,
+    .sector-nav-faq-art.is-touch-pressed .sector-nav-faq-green {
+      opacity:1;
+      transition:none;
+    }
+
     @media (hover:hover) and (pointer:fine) {
       .sector-nav-faq-art:hover .sector-nav-faq-green {
         opacity:1;
@@ -1386,6 +1393,30 @@
   })();
 
 </script>
+
+  <script>
+    (() => {
+      const link = document.querySelector('.sector-nav-faq-art');
+      if (!link) return;
+      let opening = false;
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const touch = event.pointerType === 'touch' ||
+          (!event.pointerType && event.detail > 0 && matchMedia('(hover: none) and (pointer: coarse)').matches);
+        if (!touch) return;
+        event.preventDefault();
+        if (opening) return;
+        opening = true;
+        link.classList.add('is-touch-pressed');
+        window.setTimeout(() => window.location.assign(link.href), 180);
+      });
+      window.addEventListener('pageshow', () => {
+        opening = false;
+        link.classList.remove('is-touch-pressed');
+      });
+    })();
+  </script>
 
 </body>
 </html>
