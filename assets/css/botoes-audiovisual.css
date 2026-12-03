@@ -20,24 +20,33 @@
 
     .sector-nav-green {
       opacity:0;
-      filter:drop-shadow(0 0 3px rgba(212,175,55,.45));
+      --sector-nav-glow:drop-shadow(0 0 3px rgba(212,175,55,.45));
+      filter:var(--sector-nav-glow);
       transition:opacity .18s ease;
+    }
+
+    .sector-nav-art[aria-current="page"] .sector-nav-green {
+      opacity:1;
+      filter:none;
     }
 
     .sector-nav-art:focus-visible .sector-nav-green {
       opacity:1;
+      filter:var(--sector-nav-glow);
     }
 
 
     .sector-nav-art:active .sector-nav-green,
     .sector-nav-art.is-touch-pressed .sector-nav-green {
       opacity:1;
+      filter:var(--sector-nav-glow);
       transition:none;
     }
 
     @media (hover:hover) and (pointer:fine) {
       .sector-nav-art:hover .sector-nav-green {
         opacity:1;
+        filter:var(--sector-nav-glow);
       }
     }
 
