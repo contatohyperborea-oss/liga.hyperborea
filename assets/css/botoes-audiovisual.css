@@ -1,0 +1,49 @@
+    /* Botões vetoriais do setor audiovisual */
+    .sector-nav a.sector-nav-art,
+    .sector-nav a.sector-nav-art:not([aria-current]):hover {
+      min-width:0;
+      padding:5px;
+      background:var(--marmore-grego);
+    }
+
+    .sector-nav-states {
+      display:grid;
+      width:min(100%,132px);
+    }
+
+    .sector-nav-states img {
+      grid-area:1 / 1;
+      display:block;
+      width:100%;
+      height:auto;
+    }
+
+    .sector-nav-green {
+      opacity:0;
+      filter:drop-shadow(0 0 3px rgba(212,175,55,.45));
+      transition:opacity .18s ease;
+    }
+
+    .sector-nav-art:focus-visible .sector-nav-green {
+      opacity:1;
+    }
+
+
+    .sector-nav-art:active .sector-nav-green,
+    .sector-nav-art.is-touch-pressed .sector-nav-green {
+      opacity:1;
+      transition:none;
+    }
+
+    @media (hover:hover) and (pointer:fine) {
+      .sector-nav-art:hover .sector-nav-green {
+        opacity:1;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .sector-nav-green {
+        transition:none;
+      }
+    }
+
