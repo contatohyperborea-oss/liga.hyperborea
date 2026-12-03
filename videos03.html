@@ -866,6 +866,8 @@
   .faq-list summary:focus-visible {outline-offset:-3px}
 
   </style>
+  <link rel="stylesheet" href="/assets/css/botoes-audiovisual.css">
+  <script src="/assets/js/botoes-audiovisual.js" defer></script>
 </head>
 
 <body>
@@ -977,9 +979,24 @@
     </section>
 
     <nav class="sector-nav" aria-label="Navegação do setor audiovisual">
-      <a href="/videos01.html">Valores e duração</a>
-      <a href="/videos02.html">Portfólio</a>
-      <a href="/videos03.html" aria-current="page">Perguntas e respostas</a>
+      <a class="sector-nav-art" href="/videos01.html" aria-label="Valores e duração">
+        <span class="sector-nav-states" aria-hidden="true">
+          <img src="/assets/img/botao-videos01-normal.svg" width="360" height="240" alt="Valores e duração">
+          <img class="sector-nav-green" src="/assets/img/botao-videos01-hover.svg" width="360" height="240" alt="">
+        </span>
+      </a>
+      <a class="sector-nav-art" href="/videos02.html" aria-label="Portfólio">
+        <span class="sector-nav-states" aria-hidden="true">
+          <img src="/assets/img/botao-videos02-normal.svg" width="360" height="240" alt="Portfólio">
+          <img class="sector-nav-green" src="/assets/img/botao-videos02-hover.svg" width="360" height="240" alt="">
+        </span>
+      </a>
+      <a class="sector-nav-art" href="/videos03.html" aria-label="Perguntas e respostas" aria-current="page">
+        <span class="sector-nav-states" aria-hidden="true">
+          <img src="/assets/img/botao-videos03-normal.svg" width="360" height="240" alt="Perguntas e respostas">
+          <img class="sector-nav-green" src="/assets/img/botao-videos03-hover.svg" width="360" height="240" alt="">
+        </span>
+      </a>
     </nav>
 
     <section class="content-panel"
