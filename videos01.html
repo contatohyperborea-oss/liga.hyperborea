@@ -332,6 +332,55 @@
       outline-offset:-4px;
     }
 
+    /* Botão vetorial de Perguntas e Respostas */
+    .sector-nav a.sector-nav-faq-art,
+    .sector-nav a.sector-nav-faq-art:not([aria-current]):hover {
+      min-width:0;
+      padding:5px;
+      background:var(--marmore-grego);
+    }
+
+    .sector-nav-faq-states {
+      display:grid;
+      width:min(100%,132px);
+    }
+
+    .sector-nav-faq-states img {
+      grid-area:1 / 1;
+      display:block;
+      width:100%;
+      height:auto;
+    }
+
+    .sector-nav-faq-green {
+      opacity:0;
+      filter:drop-shadow(0 0 3px rgba(212,175,55,.45));
+      transition:opacity .18s ease;
+    }
+
+    .sector-nav-faq-art:focus-visible .sector-nav-faq-green {
+      opacity:1;
+    }
+
+
+    .sector-nav-faq-art:active .sector-nav-faq-green,
+    .sector-nav-faq-art.is-touch-pressed .sector-nav-faq-green {
+      opacity:1;
+      transition:none;
+    }
+
+    @media (hover:hover) and (pointer:fine) {
+      .sector-nav-faq-art:hover .sector-nav-faq-green {
+        opacity:1;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .sector-nav-faq-green {
+        transition:none;
+      }
+    }
+
     /* 06 — APRESENTAÇÃO E INFORMAÇÕES ESSENCIAIS */
 
     .intro {
@@ -929,7 +978,12 @@
     <nav class="sector-nav" aria-label="Navegação do setor audiovisual">
       <a href="/videos01.html" aria-current="page">Valores e duração</a>
       <a href="/videos02.html">Portfólio</a>
-      <a href="/videos03.html">Perguntas e respostas</a>
+      <a class="sector-nav-faq-art" href="/videos03.html" aria-label="Perguntas e respostas">
+        <span class="sector-nav-faq-states" aria-hidden="true">
+          <img src="/assets/img/botao-videos03-normal.svg" width="360" height="240" alt="">
+          <img class="sector-nav-faq-green" src="/assets/img/botao-videos03-hover.svg" width="360" height="240" alt="">
+        </span>
+      </a>
     </nav>
 
     <!-- =====================================
@@ -1339,6 +1393,30 @@
   })();
 
 </script>
+
+  <script>
+    (() => {
+      const link = document.querySelector('.sector-nav-faq-art');
+      if (!link) return;
+      let opening = false;
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const touch = event.pointerType === 'touch' ||
+          (!event.pointerType && event.detail > 0 && matchMedia('(hover: none) and (pointer: coarse)').matches);
+        if (!touch) return;
+        event.preventDefault();
+        if (opening) return;
+        opening = true;
+        link.classList.add('is-touch-pressed');
+        window.setTimeout(() => window.location.assign(link.href), 180);
+      });
+      window.addEventListener('pageshow', () => {
+        opening = false;
+        link.classList.remove('is-touch-pressed');
+      });
+    })();
+  </script>
 
 </body>
 </html>
