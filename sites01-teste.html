@@ -1,0 +1,2858 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Prévia de serviços, valores e pacote Presença Digital Completa da HYPERBOREA.">
+
+  <title>Teste: Serviços e valores | Sites &amp; Desenvolvimento Web | HYPERBOREA</title>
+
+  <link rel="icon" href="/assets/img/monograma-h.svg" type="image/svg+xml">
+
+  <style>
+
+    /* ========================================
+       HYPERBOREA — PALETA OFICIAL
+       ======================================== */
+
+    :root {
+      --azul-boreal:#002161;
+      --azul-profundo:#00102F;
+      --vinho:#810123;
+      --verde:#005B33;
+      --preto:#000000;
+      --marmore-grego:#F5EFE4;
+      --branco-polar:#FEF9EF;
+      --marfim:#FEF7EE;
+      --ambar-solar:#FAC002;
+      --dourado-solar:#F7AE08;
+      --dourado-radar:#C68301;
+      --dourado-contraste:#805400;
+      --texto:#000000;
+      --suave:rgba(0,0,0,.78);
+      --linha:rgba(0,33,97,.22);
+      --linha-solar:rgba(198,131,1,.35);
+      --opacidade-decorativa:.10;
+    }
+
+    /* ========================================
+       CONFIGURAÇÕES GERAIS
+       ======================================== */
+
+    *,*::before,*::after {
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:95px;
+    }
+
+    body {
+      margin:0;
+      min-width:320px;
+      position:relative;
+      isolation:isolate;
+      overflow-x:clip;
+      background:var(--marmore-grego) url("/assets/img/marmore-grego-teste.svg") center top / 900px repeat;
+      color:var(--texto);
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+
+    img {display:block;max-width:100%}
+    a {color:inherit;text-decoration:none}
+    button,summary,select {cursor:pointer}
+    button,input,select,textarea {font:inherit}
+    [hidden] {display:none!important}
+    h1,h2,h3,h4,p {margin:0}
+
+    h1,h2,h3,h4 {
+      font-family:Georgia,"Times New Roman",serif;
+      font-weight:500;
+      color:var(--texto);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline:2px solid var(--dourado-contraste);
+      outline-offset:4px;
+    }
+
+    .container {
+      width:min(1160px,calc(100% - 40px));
+      margin-inline:auto;
+    }
+
+    .gold {
+      color:var(--dourado-contraste);
+    }
+
+    .eyebrow {
+      color:var(--dourado-contraste);
+      font-size:.69rem;
+      font-weight:750;
+      letter-spacing:.20em;
+      text-transform:uppercase;
+    }
+
+    .skip {
+      position:absolute;
+      top:-100px;
+      left:15px;
+      z-index:100;
+      padding:12px;
+      background:var(--marfim);
+      color:var(--preto);
+    }
+
+    .skip:focus {top:10px}
+
+    /* ========================================
+       FUNDO DECORATIVO — SITES E WEB DESIGN
+       ======================================== */
+
+    body::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+
+      background-image:
+        url("/assets/img/hyperborea-responsividade-boreal.svg"),
+        url("/assets/img/hyperborea-codigo-solar.svg"),
+        url("/assets/img/hyperborea-globo-boreal-orbital.svg"),
+        url("/assets/img/hyperborea-portal-digital.svg"),
+        url("/assets/img/hyperborea-chip-ia-solar.svg");
+
+      background-position:
+        right -60px top 5%,
+        left -60px top 25%,
+        right -60px top 45%,
+        left -60px top 65%,
+        right -60px top 85%;
+
+      background-size:
+        380px auto,
+        350px auto,
+        420px auto,
+        340px auto,
+        320px auto;
+
+      background-repeat:no-repeat;
+
+      opacity:var(--opacidade-decorativa);
+    }
+
+    /* ========================================
+       ÁREAS ESCURAS — CONTRASTE
+       ======================================== */
+
+    .site-header,
+    .hero,
+    .price-card,
+    .custom-card,
+    .budget-result,
+    .model-dialog,
+    .contact-panel,
+    .presence-panel,
+    footer {
+      --texto:var(--branco-polar);
+      --suave:rgba(254,249,239,.80);
+      --linha:rgba(254,249,239,.22);
+      --linha-solar:rgba(247,174,8,.35);
+      color:var(--texto);
+    }
+
+    .site-header .gold,
+    .hero .eyebrow,
+    .budget-result .eyebrow,
+    .presence-panel .eyebrow,
+    .presence-panel .gold {
+      color:var(--dourado-solar);
+    }
+
+    .site-header a:focus-visible,
+    .site-header summary:focus-visible,
+    .custom-card a:focus-visible,
+    .budget-result a:focus-visible,
+    .budget-result button:focus-visible,
+    .budget-result textarea:focus-visible,
+    .presence-panel a:focus-visible,
+    .presence-panel summary:focus-visible,
+    .contact-panel a:focus-visible,
+    .model-dialog button:focus-visible {
+      outline-color:var(--dourado-solar);
+    }
+
+    /* ========================================
+       CABEÇALHO — PRETO INSTITUCIONAL
+       ======================================== */
+
+    .site-header {
+      position:sticky;
+      top:0;
+      z-index:30;
+      background:var(--preto);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--linha-solar);
+    }
+
+    .nav-row {
+      min-height:75px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand {
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+      color:var(--marfim);
+    }
+
+    .brand img {
+      width:43px;
+      height:48px;
+      flex:none;
+      object-fit:contain;
+    }
+
+    .brand strong {
+      display:block;
+      font:600 clamp(.99rem,2vw,1.45rem) Georgia,serif;
+      letter-spacing:.16em;
+      white-space:nowrap;
+    }
+
+    .brand small {
+      display:block;
+      margin-top:5px;
+      color:var(--dourado-solar);
+      font-size:.55rem;
+      font-weight:600;
+      letter-spacing:.30em;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:18px;
+      font-size:.83rem;
+    }
+
+    .nav-links a:hover {
+      color:var(--dourado-solar);
+    }
+
+    .nav-cta {
+      padding:10px 15px;
+      border:1px solid var(--dourado-radar);
+    }
+
+    /* MENU MOBILE */
+
+    .mobile-menu {
+      display:none;
+      position:relative;
+      flex:none;
+    }
+
+    .mobile-menu summary {
+      list-style:none;
+      padding:10px 13px;
+      border:1px solid var(--marfim);
+      color:var(--marfim);
+      font-size:.85rem;
+      font-weight:700;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+      display:none;
+    }
+
+    .mobile-menu nav {
+      position:absolute;
+      right:0;
+      top:calc(100% + 12px);
+      min-width:205px;
+      display:grid;
+      gap:8px;
+      padding:12px;
+      max-height:75vh;
+      max-height:75dvh;
+      overflow-y:auto;
+      background:var(--preto);
+      border:1px solid var(--dourado-radar);
+      box-shadow:0 18px 40px #000A;
+    }
+
+    .mobile-menu:not([open]) nav {
+      display:none;
+    }
+
+    .mobile-menu nav a {
+      padding:12px;
+      border:1px solid var(--linha);
+      text-align:center;
+      white-space:nowrap;
+      font-size:.85rem;
+    }
+
+    .mobile-menu nav a:hover,
+    .mobile-menu nav a:focus-visible {
+      background:var(--azul-boreal);
+      border-color:var(--dourado-solar);
+    }
+
+    /* ========================================
+       CONTAINERS — BRANCO POLAR
+       ======================================== */
+
+    .page-content {
+      display:grid;
+      gap:26px;
+      padding-top:30px;
+      padding-bottom:60px;
+    }
+
+    .content-panel {
+      min-width:0;
+      padding:clamp(20px,4vw,38px);
+      background:var(--branco-polar);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .panel-heading {
+      margin-bottom:25px;
+    }
+
+    .panel-heading h2 {
+      font-size:clamp(1.65rem,3.5vw,2.6rem);
+      line-height:1.15;
+      margin-bottom:10px;
+    }
+
+    .panel-heading p {
+      color:var(--suave);
+      font-size:.91rem;
+      line-height:1.7;
+    }
+
+    .section-number {
+      color:var(--dourado-contraste);
+      margin-right:7px;
+    }
+
+    .subheading {
+      color:var(--azul-boreal);
+      font-size:clamp(1.3rem,2.5vw,1.8rem);
+      margin:32px 0 17px;
+    }
+
+    /* ========================================
+       ABERTURA COMERCIAL — AZUL BOREAL
+       ======================================== */
+
+    .hero {
+      min-width:0;
+      padding:clamp(26px,5vw,48px);
+      background:linear-gradient(
+        135deg,
+        var(--azul-boreal),
+        var(--azul-profundo)
+      );
+      border:1px solid var(--dourado-radar);
+    }
+
+    .hero h1 {
+      font-size:clamp(2.5rem,6vw,4.5rem);
+      line-height:1.05;
+      margin:14px 0 16px;
+    }
+
+    .hero .lead {
+      max-width:790px;
+      font-size:clamp(.91rem,1.3vw,1.05rem);
+      line-height:1.75;
+    }
+
+    .hero-info {
+      display:flex;
+      flex-wrap:wrap;
+      gap:9px;
+      margin-top:23px;
+    }
+
+    .hero-info span {
+      padding:9px 13px;
+      border:1px solid var(--linha);
+      background:#00000025;
+      font-size:.75rem;
+    }
+
+    /* ========================================
+       BOTÕES
+       ======================================== */
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:13px 19px;
+      font-size:.86rem;
+      font-weight:700;
+      text-align:center;
+      border:1px solid var(--dourado-radar);
+      transition:background .2s,border-color .2s,transform .2s;
+    }
+
+    .btn-primary {
+      background:var(--branco-polar);
+      color:var(--azul-boreal);
+    }
+
+    .btn-primary:hover {
+      background:var(--dourado-solar);
+      color:var(--preto);
+      border-color:var(--dourado-solar);
+      transform:translateY(-2px);
+    }
+
+    .btn-outline {
+      background:transparent;
+      color:var(--texto);
+    }
+
+    .btn-outline:hover {
+      background:#00216110;
+      border-color:var(--dourado-contraste);
+    }
+
+    .budget-result .btn-outline:hover,
+    .model-dialog .btn-outline:hover {
+      background:#FEF9EF12;
+      border-color:var(--dourado-solar);
+    }
+
+    /* ========================================
+       01 — VALORES E OFERTAS
+       ======================================== */
+
+    .prices-grid {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:15px;
+    }
+
+    .price-card {
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      padding:25px 15px 18px;
+      background:linear-gradient(
+        145deg,
+        var(--azul-boreal),
+        var(--azul-profundo)
+      );
+      border:1px solid var(--dourado-radar);
+      transition:transform .25s,border-color .25s;
+    }
+
+    .price-card:hover {
+      transform:translateY(-3px);
+      border-color:var(--dourado-solar);
+    }
+
+    .price-card h3 {
+      font-size:clamp(1rem,2vw,1.35rem);
+      margin-bottom:14px;
+      overflow-wrap:anywhere;
+    }
+
+    .price-value {
+      color:var(--branco-polar);
+      font-size:clamp(1.4rem,3vw,2.15rem);
+      font-weight:750;
+      letter-spacing:-.05em;
+      white-space:nowrap;
+      margin-bottom:12px;
+      margin-top:auto;
+    }
+
+    .price-card p:last-child {
+      color:var(--suave);
+      font-size:.79rem;
+      line-height:1.6;
+    }
+
+    .pricing-note {
+      margin-top:20px;
+      padding:18px;
+      border:1px solid var(--linha);
+      background:#0021610C;
+      color:var(--suave);
+      font-size:.85rem;
+      line-height:1.75;
+    }
+
+    .pricing-note strong {
+      color:var(--azul-boreal);
+    }
+
+    /* PERSONALIZAÇÃO DO SITE */
+
+    .custom-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:15px;
+    }
+
+    .custom-card {
+      display:flex;
+      flex-direction:column;
+      gap:17px;
+      padding:20px;
+      min-width:0;
+      background:var(--azul-boreal);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .custom-card h3 {
+      font-size:1.3rem;
+      line-height:1.2;
+    }
+
+    .custom-card .description {
+      font-size:.83rem;
+      line-height:1.65;
+      color:var(--suave);
+    }
+
+    .custom-price {
+      color:var(--branco-polar);
+      font-size:1.9rem;
+      font-weight:750;
+      margin:8px 0;
+    }
+
+    .custom-divider {
+      height:1px;
+      background:var(--linha);
+    }
+
+    .custom-question {
+      font-size:.85rem;
+      line-height:1.6;
+      margin-top:auto;
+    }
+
+    .department-link {
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      padding:17px;
+      min-height:145px;
+      border:1px solid var(--dourado-radar);
+      transition:transform .25s,border-color .25s,box-shadow .25s;
+    }
+
+    .department-link:hover {
+      transform:translateY(-3px);
+      border-color:var(--dourado-solar);
+      box-shadow:0 0 20px #F7AE0822;
+    }
+
+    .department-design {background:var(--vinho)}
+    .department-video {background:var(--verde)}
+
+    .department-link strong {
+      font-size:.95rem;
+      line-height:1.4;
+    }
+
+    .department-link small {
+      color:var(--suave);
+      font-size:.73rem;
+      line-height:1.5;
+    }
+
+    .department-price {
+      font-size:1.55rem;
+      font-weight:750;
+      color:var(--branco-polar);
+    }
+
+    .department-details {
+      color:var(--dourado-solar);
+      font-size:.80rem;
+      font-weight:700;
+      margin-top:auto;
+    }
+
+    /* SERVIÇOS ADICIONAIS */
+
+    .additional-list {
+      display:grid;
+      gap:9px;
+    }
+
+    .additional-item {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+      padding:17px 20px;
+      background:#0021610C;
+      border:1px solid var(--linha);
+    }
+
+    .additional-item h3 {
+      color:var(--azul-boreal);
+      font-size:1.12rem;
+      margin-bottom:5px;
+    }
+
+    .additional-item p {
+      color:var(--suave);
+      font-size:.79rem;
+      line-height:1.55;
+    }
+
+    .additional-price {
+      color:var(--azul-boreal);
+      font-size:1.25rem;
+      font-weight:750;
+      white-space:nowrap;
+      flex:none;
+    }
+
+    /* ========================================
+       02 — SIMULADOR DE ORÇAMENTO
+       ======================================== */
+
+    .calculator-layout {
+      display:grid;
+      grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+      gap:25px;
+      align-items:start;
+    }
+
+    .calculator-controls {
+      display:grid;
+      gap:12px;
+      min-width:0;
+    }
+
+    .calculator-field {
+      min-width:0;
+      margin:0;
+      padding:17px;
+      background:#0021610C;
+      border:1px solid var(--linha);
+    }
+
+    .calculator-field label,
+    .calculator-field legend {
+      display:block;
+      margin-bottom:10px;
+      font-size:.85rem;
+      font-weight:650;
+    }
+
+    .calculator-field legend {
+      color:var(--azul-boreal);
+      padding:0 6px;
+    }
+
+    .calculator-field select {
+      width:100%;
+      padding:12px;
+      color:var(--azul-boreal);
+      background:var(--branco-polar);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .quantity-row {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:15px 12px;
+      border-bottom:1px solid var(--linha);
+    }
+
+    .quantity-info {
+      flex:1;
+      min-width:0;
+    }
+
+    .quantity-info strong {
+      display:block;
+      font-size:.86rem;
+      font-weight:650;
+      line-height:1.5;
+    }
+
+    .quantity-info small {
+      display:block;
+      margin-top:4px;
+      font-size:.75rem;
+      color:var(--dourado-contraste);
+    }
+
+    .quantity-control {
+      display:flex;
+      align-items:center;
+      gap:7px;
+      flex:none;
+    }
+
+    .quantity-control button {
+      display:grid;
+      place-items:center;
+      width:36px;
+      height:36px;
+      padding:0;
+      background:var(--azul-boreal);
+      border:1px solid var(--dourado-radar);
+      color:var(--marfim);
+      font-size:1.3rem;
+    }
+
+    .quantity-control button:hover:not(:disabled) {
+      background:var(--dourado-solar);
+      color:var(--preto);
+    }
+
+    .quantity-control button:disabled {
+      opacity:.35;
+      cursor:not-allowed;
+    }
+
+    .quantity-control output {
+      width:30px;
+      text-align:center;
+      font-weight:700;
+      font-variant-numeric:tabular-nums;
+    }
+
+    /* DOMÍNIO E DNS */
+
+    .domain-options {
+      display:grid;
+      gap:10px;
+    }
+
+    .domain-option {
+      display:flex!important;
+      align-items:flex-start;
+      gap:12px;
+      padding:14px;
+      background:var(--branco-polar);
+      border:1px solid var(--linha);
+      cursor:pointer;
+      margin-bottom:0!important;
+      font-weight:400!important;
+    }
+
+    .domain-option:has(input:checked) {
+      --suave:rgba(254,249,239,.80);
+      color:var(--branco-polar);
+      border-color:var(--dourado-radar);
+      background:var(--azul-boreal);
+    }
+
+    .domain-option input {
+      flex:none;
+      accent-color:var(--dourado-solar);
+      margin-top:3px;
+      width:17px;
+      height:17px;
+    }
+
+    .domain-option strong {
+      display:block;
+      margin-bottom:5px;
+      font-size:.83rem;
+    }
+
+    .domain-option small {
+      color:var(--suave);
+      font-size:.74rem;
+      line-height:1.5;
+    }
+
+    .domain-note {
+      margin-top:13px;
+      font-size:.75rem;
+      color:var(--suave);
+      line-height:1.65;
+    }
+
+    /* RESULTADO DO ORÇAMENTO */
+
+    .budget-result {
+      position:sticky;
+      top:100px;
+      min-width:0;
+      padding:25px;
+      background:var(--azul-boreal);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .budget-result h3 {
+      font-size:1.65rem;
+      margin:10px 0 20px;
+    }
+
+    .budget-breakdown {
+      display:grid;
+      gap:10px;
+    }
+
+    .budget-line {
+      display:flex;
+      justify-content:space-between;
+      gap:13px;
+      font-size:.8rem;
+      line-height:1.5;
+      padding-bottom:10px;
+      border-bottom:1px solid var(--linha);
+    }
+
+    .budget-line strong {
+      text-align:right;
+      font-weight:650;
+      overflow-wrap:anywhere;
+    }
+
+    .total-label {
+      margin-top:24px;
+      color:var(--suave);
+      font-size:.85rem;
+    }
+
+    .budget-total {
+      margin:8px 0 20px;
+      font-size:clamp(2rem,4vw,3.3rem);
+      font-weight:750;
+      letter-spacing:-.05em;
+      font-variant-numeric:tabular-nums;
+      overflow-wrap:anywhere;
+    }
+
+    .budget-result .btn {
+      width:100%;
+      margin-top:9px;
+    }
+
+    .budget-note {
+      margin-top:18px;
+      color:var(--suave);
+      font-size:.75rem;
+      line-height:1.65;
+    }
+
+    .copy-message {
+      font-size:.8rem;
+      margin-top:13px;
+      min-height:1.2em;
+    }
+
+    .manual-copy {
+      width:100%;
+      min-height:140px;
+      margin-top:10px;
+      padding:12px;
+      background:var(--branco-polar);
+      color:var(--azul-boreal);
+      border:1px solid var(--dourado-radar);
+      resize:vertical;
+    }
+
+    .budget-package {
+      display:block;
+      padding:15px;
+      margin-top:20px;
+      background:var(--preto);
+      border:1px solid var(--dourado-radar);
+      text-align:center;
+    }
+
+    .budget-package span {
+      display:block;
+      font-size:.78rem;
+      color:var(--suave);
+    }
+
+    .budget-package strong {
+      display:block;
+      font-size:1.3rem;
+      color:var(--dourado-solar);
+      margin:8px 0;
+    }
+
+    .budget-package:hover {
+      border-color:var(--dourado-solar);
+    }
+
+    /* ========================================
+       03 — MODELOS DE SITES
+       ======================================== */
+
+    .models-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:17px;
+    }
+
+    .model-card {
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      border:1px solid var(--linha);
+      background:var(--marmore-grego);
+    }
+
+    .model-card:hover {
+      border-color:var(--dourado-radar);
+    }
+
+    .model-preview {
+      display:grid;
+      place-items:center;
+      padding:15px;
+      background:var(--azul-boreal);
+      border-bottom:1px solid var(--dourado-radar);
+    }
+
+    .mini-browser {
+      width:100%;
+      aspect-ratio:16/11;
+      overflow:hidden;
+      background:var(--branco-polar);
+      color:var(--preto);
+      border:1px solid var(--linha);
+      box-shadow:0 8px 20px #0005;
+    }
+
+    .mini-bar {
+      height:15px;
+      display:flex;
+      align-items:center;
+      gap:4px;
+      padding:0 7px;
+      background:var(--preto);
+    }
+
+    .mini-bar i {
+      width:4px;
+      height:4px;
+      background:var(--dourado-solar);
+      border-radius:50%;
+    }
+
+    .mini-content {
+      padding:12px 9px;
+      text-align:center;
+    }
+
+    .mini-title {
+      font-family:Georgia,serif;
+      font-weight:600;
+      font-size:clamp(.7rem,1.4vw,1rem);
+      color:var(--azul-boreal);
+      margin:7px 0;
+    }
+
+    .mini-text {
+      height:4px;
+      width:75%;
+      background:#00216133;
+      margin:7px auto;
+    }
+
+    .mini-avatar {
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      margin:0 auto;
+      display:grid;
+      place-items:center;
+      background:var(--azul-boreal);
+      color:var(--marfim);
+      font:500 1.2rem Georgia,serif;
+    }
+
+    .mini-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:5px;
+      margin-top:12px;
+    }
+
+    .mini-tile {
+      background:#00216114;
+      border:1px solid #00216118;
+      padding:5px;
+      min-width:0;
+    }
+
+    .mini-tile i {
+      display:block;
+      width:100%;
+      height:22px;
+      background:#00216130;
+      margin-bottom:6px;
+    }
+
+    .mini-tile b {
+      display:block;
+      height:4px;
+      width:90%;
+      background:var(--azul-boreal);
+    }
+
+    .mini-product {
+      display:grid;
+      place-items:center;
+      height:42px;
+      background:#00216120;
+      font-size:.75rem;
+      color:var(--azul-boreal);
+      margin-bottom:6px;
+    }
+
+    .mini-order {
+      background:var(--verde);
+      color:var(--branco-polar);
+      font-size:.43rem;
+      padding:4px 1px;
+      margin-top:5px;
+    }
+
+    .mini-service-hero {
+      display:grid;
+      grid-template-columns:1.4fr 1fr;
+      gap:7px;
+      background:var(--azul-boreal);
+      color:var(--branco-polar);
+      padding:12px 8px;
+      text-align:left;
+    }
+
+    .mini-service-hero strong {
+      font:500 .9rem Georgia,serif;
+    }
+
+    .mini-service-hero p {
+      font-size:.50rem;
+      margin-top:5px;
+    }
+
+    .mini-service-art {
+      background:#FEF9EF15;
+      display:grid;
+      place-items:center;
+      color:var(--dourado-solar);
+      font-size:1.5rem;
+    }
+
+    .model-body {
+      display:flex;
+      flex-direction:column;
+      flex:1;
+      gap:13px;
+      padding:20px;
+    }
+
+    .model-body h3 {
+      font-size:1.45rem;
+      line-height:1.2;
+      color:var(--azul-boreal);
+    }
+
+    .model-body p:not(.eyebrow) {
+      font-size:.83rem;
+      line-height:1.65;
+      color:var(--suave);
+    }
+
+    .model-body .btn {
+      margin-top:auto;
+      width:100%;
+      background:var(--azul-boreal);
+      color:var(--branco-polar);
+      border-color:var(--dourado-radar);
+    }
+
+    .model-body .btn:hover {
+      background:var(--dourado-solar);
+      color:var(--azul-boreal);
+    }
+
+    .model-note {
+      margin-top:19px;
+      color:var(--suave);
+      font-size:.78rem;
+      line-height:1.7;
+    }
+
+    /* ========================================
+       VISUALIZADOR DOS MODELOS
+       ======================================== */
+
+    .model-dialog {
+      width:min(950px,calc(100% - 24px));
+      max-height:94vh;
+      max-height:94dvh;
+      overflow-y:auto;
+      padding:17px;
+      color:var(--marfim);
+      background:var(--preto);
+      border:1px solid var(--dourado-radar);
+      box-shadow:0 20px 80px #000C;
+    }
+
+    .model-dialog::backdrop {
+      background:rgba(0,0,0,.88);
+      backdrop-filter:blur(5px);
+    }
+
+    .dialog-top {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+      margin-bottom:15px;
+    }
+
+    .dialog-top h3 {
+      font-size:1.3rem;
+    }
+
+    .dialog-close {
+      padding:9px 12px;
+      color:var(--marfim);
+      background:var(--azul-boreal);
+      border:1px solid var(--linha);
+      white-space:nowrap;
+    }
+
+    .demo-site {
+      background:var(--branco-polar);
+      color:var(--azul-boreal);
+      min-height:350px;
+    }
+
+    .demo-header {
+      padding:18px;
+      background:var(--azul-boreal);
+      color:var(--branco-polar);
+      text-align:center;
+    }
+
+    .demo-header strong {
+      font:500 1.35rem Georgia,serif;
+    }
+
+    .demo-nav {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:13px;
+    }
+
+    .demo-nav button {
+      padding:7px 12px;
+      background:transparent;
+      color:var(--branco-polar);
+      border:1px solid #FEF9EF44;
+      font-size:.75rem;
+    }
+
+    .demo-nav button[aria-pressed="true"] {
+      color:var(--azul-boreal);
+      background:var(--branco-polar);
+    }
+
+    .demo-content {
+      padding:clamp(22px,5vw,42px);
+    }
+
+    .demo-content h2,
+    .demo-content h3 {
+      color:var(--azul-boreal);
+    }
+
+    .demo-content h2 {
+      font-size:clamp(1.7rem,4vw,2.7rem);
+      margin-bottom:12px;
+    }
+
+    .demo-content p {
+      font-size:.9rem;
+      line-height:1.7;
+      margin-bottom:15px;
+      color:#374151;
+    }
+
+    .demo-profile {
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    .demo-avatar {
+      width:85px;
+      height:85px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      margin:0 auto 20px;
+      background:var(--azul-boreal);
+      color:var(--branco-polar);
+      font:500 2.5rem Georgia,serif;
+    }
+
+    .demo-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:13px;
+    }
+
+    .demo-card {
+      min-width:0;
+      padding:17px;
+      border:1px solid #00216130;
+      background:#00216108;
+    }
+
+    .demo-card h3 {
+      font-size:1.05rem;
+      margin:9px 0;
+    }
+
+    .demo-card p {
+      font-size:.78rem;
+      margin-bottom:0;
+    }
+
+    .demo-image {
+      min-height:90px;
+      display:grid;
+      place-items:center;
+      background:#00216115;
+      color:var(--azul-boreal);
+      font-size:.8rem;
+      text-align:center;
+      padding:12px;
+      margin-bottom:12px;
+    }
+
+    .demo-button {
+      display:inline-block;
+      padding:10px;
+      margin-top:12px;
+      color:var(--branco-polar);
+      background:var(--verde);
+      font-size:.73rem;
+    }
+
+    .demo-footer {
+      padding:15px;
+      background:var(--azul-boreal);
+      color:var(--branco-polar);
+      text-align:center;
+      font-size:.72rem;
+    }
+
+    .dialog-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+      margin-top:20px;
+    }
+
+    .dialog-note {
+      margin-top:15px;
+      font-size:.78rem;
+      line-height:1.65;
+      color:var(--suave);
+      text-align:center;
+    }
+
+    /* ========================================
+       04 — O QUE ESTÁ INCLUSO?
+       ======================================== */
+
+    .included-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:13px;
+    }
+
+    .included-item {
+      display:flex;
+      align-items:flex-start;
+      gap:13px;
+      padding:18px;
+      border:1px solid var(--linha);
+      background:#0021610C;
+    }
+
+    .included-check {
+      color:var(--azul-boreal);
+      font-size:1.25rem;
+      font-weight:700;
+      flex:none;
+    }
+
+    .included-item h3 {
+      font-size:1.12rem;
+      margin-bottom:6px;
+      color:var(--azul-boreal);
+    }
+
+    .included-item p {
+      color:var(--suave);
+      font-size:.82rem;
+      line-height:1.6;
+    }
+
+    /* ========================================
+       05 — COMO CONTRATAR
+       ======================================== */
+
+    .steps {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:13px;
+    }
+
+    .step {
+      padding:21px 17px;
+      background:#0021610C;
+      border:1px solid var(--linha);
+    }
+
+    .step-number {
+      display:grid;
+      place-items:center;
+      width:38px;
+      height:38px;
+      background:var(--azul-boreal);
+      border:1px solid var(--dourado-radar);
+      color:var(--dourado-solar);
+      font:500 1.2rem Georgia,serif;
+      margin-bottom:17px;
+    }
+
+    .step h3 {
+      font-size:1.2rem;
+      margin-bottom:10px;
+      color:var(--azul-boreal);
+    }
+
+    .step p {
+      color:var(--suave);
+      font-size:.82rem;
+      line-height:1.65;
+    }
+
+    /* ========================================
+       06 — ESCLARECIMENTOS
+       ======================================== */
+
+    .faq-list {
+      display:grid;
+      gap:9px;
+    }
+
+    .faq-list details {
+      background:#0021610C;
+      border:1px solid var(--linha);
+    }
+
+    .faq-list summary {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      list-style:none;
+      padding:18px;
+      color:var(--azul-boreal);
+      font-size:.88rem;
+      font-weight:650;
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display:none;
+    }
+
+    .faq-list summary::after {
+      content:"+";
+      color:var(--dourado-contraste);
+      font-size:1.3rem;
+      font-weight:400;
+      flex:none;
+    }
+
+    .faq-list details[open] {
+      border-color:var(--dourado-radar);
+    }
+
+    .faq-list details[open] summary::after {
+      content:"−";
+    }
+
+    .faq-list details p {
+      padding:0 18px 20px;
+      color:var(--suave);
+      font-size:.85rem;
+      line-height:1.8;
+    }
+
+    /* ========================================
+       PRESENÇA DIGITAL COMPLETA
+       COMPONENTE INSTITUCIONAL
+       ======================================== */
+
+    .presence-panel {
+      min-width:0;
+      padding:clamp(23px,5vw,48px);
+      background:var(--preto);
+      border:1px solid var(--dourado-radar);
+    }
+
+    .presence-heading {
+      text-align:center;
+      max-width:760px;
+      margin:0 auto 30px;
+    }
+
+    .presence-monogram {
+      width:65px;
+      height:75px;
+      object-fit:contain;
+      margin:0 auto 20px;
+    }
+
+    .presence-heading .eyebrow {
+      font-size:.73rem;
+      letter-spacing:.28em;
+    }
+
+    .presence-heading h2 {
+      font-size:clamp(2rem,5vw,3.7rem);
+      line-height:1.12;
+      margin:15px 0;
+    }
+
+    .presence-heading p:not(.eyebrow) {
+      color:var(--suave);
+      font-size:.93rem;
+      line-height:1.75;
+    }
+
+    .presence-price-area {
+      padding:27px 15px;
+      text-align:center;
+      border-top:1px solid var(--dourado-radar);
+      border-bottom:1px solid var(--dourado-radar);
+      margin-bottom:27px;
+    }
+
+    .presence-old-price {
+      color:var(--suave);
+      font-size:.94rem;
+      line-height:1.7;
+    }
+
+    .presence-old-price del {
+      margin-left:5px;
+    }
+
+    .presence-price {
+      font-size:clamp(3.1rem,8vw,5.8rem);
+      color:var(--dourado-solar);
+      font-weight:750;
+      letter-spacing:-.06em;
+      line-height:1.2;
+      margin:9px 0;
+      white-space:nowrap;
+    }
+
+    .presence-payment {
+      font-size:1rem;
+      font-weight:650;
+      color:var(--marfim);
+    }
+
+    .presence-saving {
+      color:var(--dourado-solar);
+      font-size:.85rem;
+      line-height:1.6;
+      margin-top:12px;
+    }
+
+    .presence-services {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:15px;
+      margin-bottom:20px;
+    }
+
+    .presence-service {
+      padding:clamp(20px,3vw,28px);
+      border:1px solid var(--linha);
+    }
+
+    .presence-site {
+      background:linear-gradient(
+        145deg,
+        var(--azul-boreal),
+        #00216155
+      );
+    }
+
+    .presence-design {
+      background:linear-gradient(
+        145deg,
+        var(--vinho),
+        #81012355
+      );
+    }
+
+    .presence-service-heading {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:19px;
+    }
+
+    .presence-service-heading svg {
+      width:28px;
+      height:28px;
+      flex:none;
+      color:var(--dourado-solar);
+    }
+
+    .presence-service-heading h3 {
+      font-size:clamp(1.25rem,3vw,1.65rem);
+    }
+
+    .presence-list {
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:grid;
+      gap:13px;
+    }
+
+    .presence-list li {
+      position:relative;
+      padding-left:24px;
+      font-size:.85rem;
+      line-height:1.65;
+    }
+
+    .presence-list li::before {
+      content:"✓";
+      position:absolute;
+      left:0;
+      top:0;
+      color:var(--dourado-solar);
+      font-weight:700;
+    }
+
+    .presence-highlights {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:13px;
+      margin-bottom:25px;
+    }
+
+    .presence-highlight {
+      text-align:center;
+      padding:20px 12px;
+      border:1px solid var(--linha);
+    }
+
+    .presence-highlight svg {
+      width:27px;
+      height:27px;
+      color:var(--dourado-solar);
+      margin-bottom:9px;
+    }
+
+    .presence-highlight strong {
+      display:block;
+      font-size:clamp(.9rem,2vw,1.2rem);
+      line-height:1.4;
+    }
+
+    .presence-highlight small {
+      display:block;
+      margin-top:7px;
+      color:var(--suave);
+      font-size:.73rem;
+      line-height:1.5;
+    }
+
+    /* COMPARATIVO E CONDIÇÕES */
+
+    .presence-details {
+      display:grid;
+      gap:10px;
+    }
+
+    .presence-details details {
+      border:1px solid var(--linha);
+      background:#F7AE0807;
+    }
+
+    .presence-details details[open] {
+      border-color:var(--dourado-radar);
+    }
+
+    .presence-details summary {
+      list-style:none;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:19px;
+      font-size:.88rem;
+      font-weight:650;
+    }
+
+    .presence-details summary::-webkit-details-marker {
+      display:none;
+    }
+
+    .presence-details summary::after {
+      content:"+";
+      color:var(--dourado-solar);
+      font-size:1.4rem;
+      font-weight:400;
+      flex:none;
+    }
+
+    .presence-details details[open] summary::after {
+      content:"−";
+    }
+
+    .presence-details-content {
+      padding:0 19px 20px;
+    }
+
+    .comparison-table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:.85rem;
+      line-height:1.6;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding:13px 4px;
+      border-bottom:1px solid var(--linha);
+      text-align:left;
+    }
+
+    .comparison-table th:last-child,
+    .comparison-table td:last-child {
+      text-align:right;
+      white-space:nowrap;
+    }
+
+    .comparison-table thead th {
+      color:var(--dourado-solar);
+      font-size:.78rem;
+    }
+
+    .comparison-total td,
+    .comparison-total th {
+      font-weight:700;
+    }
+
+    .comparison-package td,
+    .comparison-package th {
+      color:var(--dourado-solar);
+      font-weight:750;
+    }
+
+    .comparison-economy {
+      padding:17px;
+      margin-top:18px;
+      background:var(--dourado-solar);
+      color:var(--preto);
+      text-align:center;
+    }
+
+    .comparison-economy small {
+      display:block;
+      font-size:.76rem;
+    }
+
+    .comparison-economy strong {
+      display:block;
+      font-size:1.9rem;
+      margin:5px 0;
+    }
+
+    .comparison-note {
+      margin-top:15px;
+      color:var(--suave);
+      font-size:.76rem;
+      line-height:1.7;
+    }
+
+    .presence-condition {
+      color:var(--suave);
+      font-size:.85rem;
+      line-height:1.8;
+    }
+
+    .presence-condition + .presence-condition {
+      margin-top:10px;
+    }
+
+    .presence-contact {
+      display:grid;
+      justify-items:center;
+      text-align:center;
+      gap:15px;
+      border-top:1px solid var(--dourado-radar);
+      margin-top:27px;
+      padding-top:27px;
+    }
+
+    .presence-contact h3 {
+      font-size:clamp(1.4rem,3.5vw,2.2rem);
+    }
+
+    .presence-contact p {
+      max-width:650px;
+      font-size:.88rem;
+      line-height:1.75;
+      color:var(--suave);
+    }
+
+    .presence-btn {
+      display:inline-flex;
+      justify-content:center;
+      align-items:center;
+      gap:12px;
+      min-width:min(100%,350px);
+      padding:17px 25px;
+      background:var(--dourado-solar);
+      color:var(--preto);
+      border:1px solid var(--dourado-solar);
+      font-size:.92rem;
+      font-weight:750;
+      text-align:center;
+      transition:background .2s,transform .2s;
+    }
+
+    .presence-btn:hover {
+      background:var(--branco-polar);
+      border-color:var(--branco-polar);
+      transform:translateY(-2px);
+    }
+
+    .presence-btn img {
+      width:27px;
+      height:27px;
+      object-fit:contain;
+      flex:none;
+    }
+
+    .presence-slogan {
+      text-align:center;
+      margin-top:30px;
+      padding-top:23px;
+      border-top:1px solid var(--linha);
+    }
+
+    .presence-slogan strong {
+      display:block;
+      font:500 1.25rem Georgia,serif;
+      letter-spacing:.16em;
+      color:var(--marfim);
+    }
+
+    .presence-slogan p {
+      color:var(--dourado-solar);
+      font-size:.80rem;
+      line-height:1.7;
+      margin-top:8px;
+    }
+
+    /* ========================================
+       CONTRATAÇÃO INDIVIDUAL
+       ======================================== */
+
+    .contact-panel {
+      padding:clamp(28px,5vw,42px);
+      background:var(--azul-boreal);
+      border:1px solid var(--dourado-radar);
+      text-align:center;
+    }
+
+    .contact-panel h2 {
+      font-size:clamp(1.65rem,4vw,2.8rem);
+      margin-bottom:12px;
+    }
+
+    .contact-panel p {
+      font-size:.91rem;
+      line-height:1.7;
+      max-width:620px;
+      margin:0 auto 22px;
+    }
+
+    .contact-panel .btn {
+      min-width:min(100%,320px);
+      padding:16px 25px;
+    }
+
+    .contact-panel .btn img {
+      width:27px;
+      height:27px;
+      object-fit:contain;
+      flex:none;
+    }
+
+    /* ========================================
+       RODAPÉ — PRETO INSTITUCIONAL
+       ======================================== */
+
+    footer {
+      border-top:1px solid var(--linha-solar);
+      background:var(--preto);
+      padding:27px 0 85px;
+    }
+
+    .footer-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:15px;
+      font-size:.78rem;
+      color:var(--suave);
+    }
+
+    .footer-row a:hover {
+      color:var(--dourado-solar);
+    }
+
+    /* WHATSAPP FLUTUANTE */
+
+    .whatsapp {
+      position:fixed;
+      z-index:40;
+      right:calc(20px + env(safe-area-inset-right,0px));
+      bottom:calc(20px + env(safe-area-inset-bottom,0px));
+      width:66px;
+      height:66px;
+      padding:6px;
+      background:var(--preto);
+      border:2px solid var(--dourado-radar);
+      border-radius:50%;
+      box-shadow:0 7px 24px #0008;
+      transition:transform .2s;
+    }
+
+    .whatsapp:hover {
+      transform:translateY(-3px);
+    }
+
+    .whatsapp img {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+    }
+
+    /* ========================================
+       RESPONSIVIDADE — MENU
+       ======================================== */
+
+    @media(max-width:1000px) {
+      .nav-links {display:none}
+      .mobile-menu {display:block}
+    }
+
+    /* ========================================
+       RESPONSIVIDADE — TABLET E MOBILE
+       ======================================== */
+
+    @media(max-width:850px) {
+
+      /* ELEMENTOS GRÁFICOS RESPONSIVOS */
+
+      body::before {
+
+        background-position:
+          right -30px top 5%,
+          left -30px top 25%,
+          right -30px top 45%,
+          left -30px top 65%,
+          right -30px top 85%;
+
+        background-size:
+          190px auto,
+          175px auto,
+          210px auto,
+          170px auto,
+          160px auto;
+
+      }
+
+      .prices-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+
+      .custom-grid {
+        grid-template-columns:1fr;
+      }
+
+      .custom-card {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        align-items:start;
+      }
+
+      .custom-card .custom-divider {
+        display:none;
+      }
+
+      .custom-question {
+        grid-column:1;
+        margin-top:0;
+      }
+
+      .department-link {
+        grid-column:2;
+        grid-row:1/span 2;
+      }
+
+      .calculator-layout {
+        grid-template-columns:1fr;
+      }
+
+      .budget-result {
+        position:static;
+      }
+
+      .models-grid,
+      .steps {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+
+    }
+
+    /* ========================================
+       RESPONSIVIDADE — SMARTPHONES
+       ======================================== */
+
+    @media(max-width:570px) {
+
+      html {scroll-padding-top:80px}
+
+      .container {
+        width:calc(100% - 28px);
+      }
+
+      .nav-row {min-height:66px;gap:10px}
+      .brand {gap:8px}
+      .brand img {width:35px;height:42px}
+      .brand strong {font-size:1.02rem;letter-spacing:.13em}
+      .brand small {font-size:.48rem}
+
+      .page-content {gap:18px;padding-top:18px}
+      .content-panel {padding:17px 13px}
+      .hero {padding:26px 19px}
+      .hero h1 {font-size:clamp(2rem,8vw,2.6rem)}
+      .hero-info {gap:6px}
+      .hero-info span {font-size:.65rem;padding:7px 8px}
+
+      .prices-grid {gap:9px}
+      .price-card {padding:19px 9px 15px}
+      .price-value {font-size:1.58rem}
+      .price-card p:last-child {font-size:.72rem}
+
+      .custom-card {
+        display:flex;
+        flex-direction:column;
+        padding:17px;
+      }
+
+      .custom-card .custom-divider {
+        display:block;
+        width:100%;
+      }
+
+      .department-link {
+        width:100%;
+        min-height:0;
+      }
+
+      .additional-item {padding:14px 11px}
+      .additional-item h3 {font-size:1rem}
+      .additional-price {font-size:1.05rem}
+
+      .calculator-field {padding:12px}
+      .quantity-row {padding:13px 3px;gap:8px}
+      .quantity-info strong {font-size:.79rem}
+      .quantity-control {gap:5px}
+      .quantity-control button {width:34px;height:34px}
+      .quantity-control output {width:28px}
+      .budget-result {padding:20px}
+
+      .models-grid {grid-template-columns:1fr}
+      .model-preview {padding:19px}
+      .mini-browser {aspect-ratio:16/10}
+      .mini-title {font-size:1.1rem}
+      .mini-avatar {width:48px;height:48px}
+
+      .demo-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:8px;
+      }
+
+      .demo-card {padding:10px}
+      .included-grid {grid-template-columns:1fr}
+      .steps {gap:9px}
+      .step {padding:16px 12px}
+      .step h3 {font-size:1.05rem}
+      .step p {font-size:.77rem}
+
+      /* PRESENÇA DIGITAL COMPLETA — MOBILE */
+
+      .presence-panel {padding:23px 15px}
+      .presence-heading {margin-bottom:23px}
+
+      .presence-monogram {
+        width:48px;
+        height:57px;
+        margin-bottom:16px;
+      }
+
+      .presence-heading h2 {
+        font-size:clamp(1.8rem,7vw,2.4rem);
+      }
+
+      .presence-heading p:not(.eyebrow) {
+        font-size:.83rem;
+      }
+
+      .presence-price-area {
+        padding:22px 5px;
+        margin-bottom:18px;
+      }
+
+      .presence-price {
+        font-size:clamp(2.8rem,12vw,4rem);
+      }
+
+      .presence-services {
+        grid-template-columns:1fr;
+        gap:10px;
+      }
+
+      .presence-service {padding:17px}
+      .presence-list {gap:10px}
+      .presence-list li {font-size:.79rem}
+      .presence-highlights {gap:9px}
+      .presence-highlight {padding:17px 8px}
+      .presence-highlight small {font-size:.68rem}
+      .presence-details summary {padding:15px 12px;font-size:.80rem}
+      .presence-details-content {padding:0 12px 17px}
+      .comparison-table {font-size:.77rem}
+      .comparison-table td,.comparison-table th {padding:11px 3px}
+      .presence-condition {font-size:.79rem}
+      .presence-btn {width:100%;padding:16px 12px;font-size:.83rem}
+      .presence-contact p {font-size:.81rem}
+
+      .contact-panel {padding:27px 16px}
+      .contact-panel .btn {width:100%}
+
+      .footer-row {
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .whatsapp {
+        width:60px;
+        height:60px;
+        right:calc(14px + env(safe-area-inset-right,0px));
+        bottom:calc(14px + env(safe-area-inset-bottom,0px));
+      }
+
+    }
+
+    /* TELAS MENORES */
+
+    @media(max-width:340px) {
+      .brand {gap:7px}
+      .brand strong {font-size:.88rem}
+      .brand small {font-size:.42rem}
+      .mobile-menu summary {padding:9px}
+      .price-value {font-size:1.3rem}
+    }
+
+    /* ========================================
+       ACESSIBILIDADE
+       ======================================== */
+
+    @media(prefers-reduced-motion:reduce) {
+
+      html {
+        scroll-behavior:auto;
+      }
+
+      *,*::before,*::after {
+        transition-duration:.01ms!important;
+        animation-duration:.01ms!important;
+      }
+
+    }
+
+
+    .web-sections {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:clamp(5px,1.4vw,14px);
+      margin:0 0 24px;
+    }
+    .web-sections a {
+      display:grid;
+      place-items:center;
+      min-height:48px;
+      padding:8px 4px;
+      text-align:center;
+      line-height:1.25;
+      font-size:clamp(.75rem,2.4vw,.95rem);
+      font-weight:750;
+      color:var(--azul-boreal);
+      background:var(--branco-polar);
+      border:1px solid var(--azul-boreal);
+    }
+    .web-sections a[aria-current="page"],
+    .web-sections a:hover,
+    .web-sections a:focus-visible {
+      color:var(--branco-polar);
+      background:var(--azul-boreal);
+    }
+
+    .sites-hero { position:relative; }
+    .sites-hero picture,
+    .sites-hero img {
+      display:block;
+      width:100%;
+      height:auto;
+    }
+    .sites-hero-copy {
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip-path:inset(50%);
+      border:0;
+    }
+
+    /* Prévia de Serviços e Valores */
+    .test-prices {display:grid; gap:clamp(14px,2.6vw,26px); min-width:0}
+    .test-intro,.test-extras,.test-card,.test-package>summary {background:#FEF9EF;color:#081421;border:1px solid #aa8237;padding:clamp(12px,2.5vw,26px)}
+    .test-intro h2,.test-extras h2 {line-height:1.15;margin:0 0 .4em;color:#002161}
+    .test-intro p,.test-extras p,.test-card p {margin:0;line-height:1.5}
+    .test-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,20px)}
+    .test-card {min-width:0;display:grid;align-content:start;gap:7px;overflow-wrap:anywhere}
+    .test-card h3 {color:#002161;margin:0;font-size:clamp(.95rem,2.3vw,1.25rem);line-height:1.2}
+    .test-card strong {font-size:clamp(1.2rem,3.2vw,2.15rem);line-height:1.15;color:#002161}
+    .test-card p,.test-extras p {font-size:.93rem}
+    .test-extras ul {padding:0;margin:12px 0;list-style:none}
+    .test-extras li {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 0;border-bottom:1px solid #aa823744}
+    .test-route {justify-self:start;align-items:center;min-height:44px}
+    .test-package>summary {cursor:pointer;font-weight:700}
+    .test-package[open]>summary {margin-bottom:10px}
+    @media(max-width:359px) {.test-grid {grid-template-columns:1fr}}
+  </style>
+</head>
+
+<body>
+
+  <a class="skip" href="#conteudo">
+    Ir para o conteúdo
+  </a>
+
+  <!-- ======================================
+       CABEÇALHO
+       ====================================== -->
+
+  <header class="site-header">
+
+    <div class="container nav-row">
+
+      <a class="brand"
+         href="/index.html"
+         aria-label="HYPERBOREA — voltar ao início">
+
+        <img src="/assets/img/monograma-h.svg"
+             alt="" width="43" height="48">
+
+        <span>
+          <strong>HYPERBOREA</strong>
+          <small>AGÊNCIA CRIATIVA</small>
+        </span>
+
+      </a>
+
+      <!-- MENU DESKTOP -->
+
+      <nav class="nav-links" aria-label="Menu principal">
+        <a href="/index.html">Início</a>
+        <a href="/sites01-teste.html" aria-current="page">Serviços e valores</a>
+        <a href="/sites02.html">Portfólio</a>
+        <a href="/sites03.html">Esclarecimentos</a>
+        <a class="nav-cta" href="#contato">Contratar</a>
+      </nav>
+
+      <!-- MENU MOBILE -->
+
+      <details class="mobile-menu">
+
+        <summary>☰ Menu</summary>
+
+        <nav aria-label="Navegação móvel">
+          <a href="/index.html">Início</a>
+          <a href="/sites01-teste.html" aria-current="page">Serviços e valores</a>
+          <a href="/sites02.html">Portfólio</a>
+          <a href="/sites03.html">Esclarecimentos</a>
+            <a href="#contato">Contratar</a>
+        </nav>
+
+      </details>
+
+    </div>
+
+  </header>
+
+  <main class="container page-content" id="conteudo">
+
+    <section class="sites-hero" aria-labelledby="heroTitle">
+      <picture>
+        <source media="(max-width: 570px)" srcset="/assets/img/banners/sites/banner-sites01-mobile.svg" width="1080" height="720">
+        <img src="/assets/img/banners/sites/banner-sites01-desktop.svg" width="1920" height="640" fetchpriority="high" alt="">
+      </picture>
+      <div class="sites-hero-copy">
+        <p class="eyebrow">
+          HYPERBOREA · DESENVOLVIMENTO WEB
+        </p>
+
+        <h1 id="heroTitle">
+          Sites &amp; Web Design
+        </h1>
+
+        <p class="lead">
+          Um site profissional para apresentar seu trabalho e facilitar o contato com seus clientes.
+        </p>
+
+        <div class="hero-info">
+
+          <span>R$ 20 POR PÁGINA</span>
+          <span>DESIGN RESPONSIVO</span>
+          <span>CÓDIGO-FONTE INCLUSO</span>
+          <span>SEM MENSALIDADE OBRIGATÓRIA</span>
+
+        </div>
+      </div>
+    </section>
+
+    <nav class="web-sections" aria-label="Navegação de Sites e Desenvolvimento Web">
+      <a href="/sites01-teste.html" aria-current="page">Serviços e valores</a>
+      <a href="/sites02.html">Portfólio</a>
+      <a href="/sites03.html">Esclarecimentos</a>
+    </nav>
+
+    <section class="test-prices" id="precos" aria-labelledby="pricingTitle">
+      <header class="test-intro">
+        <h2 id="pricingTitle">Valores e ofertas</h2>
+        <p>Comece com o que precisa. Você pode ampliar seu site depois.</p>
+      </header>
+      <div class="test-grid">
+        <article class="test-card"><h3>Desenvolvimento de página</h3><strong>R$ 20</strong><p>Por página, com cores da marca e botões padrão.</p></article>
+        <article class="test-card"><h3>Inserção de conteúdo</h3><strong>R$ 5</strong><p>Por item pronto: logo, banner, imagem, texto ou vídeo via streaming.</p></article>
+        <article class="test-card"><h3>Registro de domínio</h3><strong>R$ 50</strong><p>Por um ano, sujeito à disponibilidade do endereço.</p></article>
+        <article class="test-card"><h3>Apontamento básico de DNS</h3><strong>R$ 15</strong><p>Configuração básica do domínio. Casos complexos sob orçamento.</p></article>
+      </div>
+      <section class="test-extras" aria-labelledby="extrasTitle">
+        <h2 id="extrasTitle">Personalize seu site</h2>
+        <p>Já tem a arte? Você paga só pela inserção. Se preferir, criamos pra você.</p>
+        <ul><li><span>Criação de logotipo</span><strong>R$ 50</strong></li><li><span>Criação de banner</span><strong>R$ 30</strong></li><li><span>Botão personalizado</span><strong>R$ 15 por unidade</strong></li><li><span>Produção de vídeo</span><strong>R$ 30 a R$ 180</strong></li><li id="atualizacoes"><span>Atualização de conteúdo</span><strong>R$ 5 por item</strong></li><li><span>Cadastro de produto</span><strong>R$ 10 por item</strong></li><li><span>Publicação de artigo</span><strong>R$ 10 por artigo</strong></li></ul>
+        <p>O botão personalizado é opcional e inclui adaptação para celular e computador e um efeito simples.</p>
+      </section>
+      <a class="btn btn-primary test-route" href="/sites02.html">Conhecer os modelos no portfólio ↗</a>
+    </section>
+
+    <details class="test-package"><summary>Ver pacote Presença Digital Completa · R$ 320</summary>
+    <section class="presence-panel"
+             id="presenca-digital"
+             aria-labelledby="presenceTitle">
+
+      <div class="presence-heading">
+
+        <img class="presence-monogram"
+             src="/assets/img/monograma-h.svg"
+             alt=""
+             width="65"
+             height="75"
+             loading="lazy">
+
+        <p class="eyebrow">HYPERBOREA</p>
+
+        <h2 id="presenceTitle">
+          Presença Digital Completa
+        </h2>
+
+        <p>
+          Sua marca, sua identidade e seu espaço na internet.
+          Uma solução completa para apresentar sua empresa
+          de maneira profissional, com liberdade
+          e sem mensalidade obrigatória.
+        </p>
+
+      </div>
+
+      <!-- PREÇO DO PACOTE -->
+
+      <div class="presence-price-area">
+
+        <p class="presence-old-price">
+          Em serviços individuais:
+          <del>R$ 410,00</del>
+        </p>
+
+        <p class="presence-price">
+          R$ 320,00
+        </p>
+
+        <p class="presence-payment">
+          Pagamento único
+        </p>
+
+        <p class="presence-saving">
+          Economize R$ 90,00 — aproximadamente 22%
+          em relação à contratação individual
+          de todos os itens do comparativo.
+        </p>
+
+      </div>
+
+      <!-- SERVIÇOS INCLUSOS NO PACOTE -->
+
+      <div class="presence-services">
+
+        <article class="presence-service presence-site">
+
+          <div class="presence-service-heading">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <rect x="2" y="3" width="20" height="14" rx="1"/>
+              <path d="M12 17v4M7 21h10"/>
+
+            </svg>
+
+            <h3>Seu site profissional</h3>
+
+          </div>
+
+          <ul class="presence-list">
+
+            <li>Até cinco páginas profissionais e responsivas.</li>
+            <li>Inserção dos textos institucionais iniciais nas páginas contratadas.</li>
+            <li>Registro de domínio por um ano.</li>
+            <li>Configuração e apontamento do DNS.</li>
+            <li>Publicação do site.</li>
+            <li>Código-fonte incluso.</li>
+
+          </ul>
+
+        </article>
+
+        <article class="presence-service presence-design">
+
+          <div class="presence-service-heading">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <path d="M12 3l9 9-4 4-9-9z"/>
+              <path d="M8 7L3 21l14-5"/>
+              <path d="M3 21l7-7"/>
+              <circle cx="12" cy="12" r="2"/>
+
+            </svg>
+
+            <h3>Sua identidade visual</h3>
+
+          </div>
+
+          <ul class="presence-list">
+
+            <li>Até três banners personalizados para desktop e mobile.</li>
+            <li>Um logotipo 2D vetorizado, caso necessário.</li>
+            <li>Até duas rodadas de revisão do logotipo.</li>
+            <li>Até quatro elementos gráficos personalizados.</li>
+
+          </ul>
+
+        </article>
+
+      </div>
+
+      <!-- PRAZO E LIBERDADE -->
+
+      <div class="presence-highlights">
+
+        <div class="presence-highlight">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.5"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+
+            <rect x="3" y="5" width="18" height="16" rx="1"/>
+            <path d="M7 3v4M17 3v4M3 10h18"/>
+            <path d="M8 15l3 3 5-5"/>
+
+          </svg>
+
+          <strong>10 a 15 dias úteis</strong>
+
+          <small>Prazo de entrega</small>
+
+        </div>
+
+        <div class="presence-highlight">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.5"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+
+            <rect x="4" y="11" width="16" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0"/>
+            <path d="M12 15v2"/>
+
+          </svg>
+
+          <strong>Sem mensalidade obrigatória</strong>
+
+          <small>Liberdade de escolha</small>
+
+        </div>
+
+      </div>
+
+      <!-- COMPARATIVO E CONDIÇÕES -->
+
+      <div class="presence-details">
+
+        <details>
+
+          <summary>
+            Confira quanto você economiza
+          </summary>
+
+          <div class="presence-details-content">
+
+            <table class="comparison-table">
+
+              <thead>
+                <tr>
+                  <th scope="col">Serviço individual</th>
+                  <th scope="col">Valor</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr><td>Cinco páginas</td><td>R$ 100,00</td></tr>
+                <tr><td>Três banners</td><td>R$ 90,00</td></tr>
+                <tr><td>Um logotipo vetorizado</td><td>R$ 50,00</td></tr>
+                <tr><td>Quatro elementos gráficos</td><td>R$ 80,00</td></tr>
+                <tr><td>Cinco inserções de texto</td><td>R$ 25,00</td></tr>
+                <tr><td>Domínio por um ano</td><td>R$ 50,00</td></tr>
+                <tr><td>Apontamento do DNS</td><td>R$ 15,00</td></tr>
+              </tbody>
+
+              <tfoot>
+
+                <tr class="comparison-total">
+                  <th scope="row">Total individual</th>
+                  <td>R$ 410,00</td>
+                </tr>
+
+                <tr class="comparison-package">
+                  <th scope="row">Pacote completo</th>
+                  <td>R$ 320,00</td>
+                </tr>
+
+              </tfoot>
+
+            </table>
+
+            <div class="comparison-economy">
+
+              <small>Sua economia no comparativo</small>
+
+              <strong>R$ 90,00</strong>
+
+              <small>Aproximadamente 22% de economia</small>
+
+            </div>
+
+            <p class="comparison-note">
+              O comparativo considera a contratação individual
+              de todos os serviços listados, incluindo a cobrança
+              separada do registro de domínio e do apontamento
+              básico do DNS.
+              A economia efetiva depende dos itens
+              necessários ao projeto do cliente.
+            </p>
+
+          </div>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Prazo de entrega e condições de produção
+          </summary>
+
+          <div class="presence-details-content">
+
+            <p class="presence-condition">
+              O prazo de entrega do pacote Presença Digital Completa
+              é de 10 a 15 dias úteis.
+            </p>
+
+            <p class="presence-condition">
+              A contagem começa após a confirmação do pagamento
+              e o recebimento dos materiais necessários.
+            </p>
+
+            <p class="presence-condition">
+              Os limites de conteúdo institucional inicial
+              e os detalhes do projeto serão estabelecidos
+              antes da contratação.
+            </p>
+
+          </div>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Manutenção e ampliações posteriores
+          </summary>
+
+          <div class="presence-details-content">
+
+            <p class="presence-condition">
+              Erros de responsabilidade da HYPERBOREA
+              serão corrigidos gratuitamente.
+            </p>
+
+            <p class="presence-condition">
+              Alterações, inserções e ampliações solicitadas
+              posteriormente pelo cliente serão cobradas
+              conforme a tabela de serviços vigente.
+            </p>
+
+            <p class="presence-condition">
+              Não haverá mensalidade obrigatória.
+            </p>
+
+          </div>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Domínio, DNS e hospedagem
+          </summary>
+
+          <div class="presence-details-content">
+
+            <p class="presence-condition">
+              O pacote inclui o registro do domínio por um ano,
+              sujeito à disponibilidade, além da configuração
+              e do apontamento do DNS necessários à publicação do site.
+            </p>
+
+            <p class="presence-condition">
+              A renovação do domínio, a partir do segundo ano,
+              será de responsabilidade do cliente.
+            </p>
+
+            <p class="presence-condition">
+              Eventuais custos externos de hospedagem
+              serão informados previamente.
+            </p>
+
+          </div>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Posso contratar outros serviços futuramente?
+          </summary>
+
+          <div class="presence-details-content">
+
+            <p class="presence-condition">
+              Sim. Você poderá ampliar seu site, contratar
+              novas peças de design ou solicitar
+              a produção de vídeos comerciais.
+            </p>
+
+            <p class="presence-condition">
+              A produção de vídeos não faz parte dos itens
+              inclusos no pacote Presença Digital Completa.
+              Novos serviços serão contratados conforme
+              suas necessidades e nossa tabela comercial vigente.
+            </p>
+
+          </div>
+
+        </details>
+
+      </div>
+
+      <!-- CONTRATAÇÃO DO PACOTE -->
+
+      <div class="presence-contact">
+
+        <h3>
+          Sua marca. Sua presença. Sua liberdade.
+        </h3>
+
+        <p>
+          Queremos acompanhar o crescimento da sua empresa
+          e conquistar sua confiança pela qualidade,
+          pelo preço justo, pela responsabilidade
+          e pela liberdade de escolha.
+        </p>
+
+        <a class="presence-btn"
+           href="https://wa.me/message/FHWOVDSQ3AKCO1"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <img src="/assets/img/whats-icon.svg"
+               alt=""
+               width="27"
+               height="27">
+
+          Contratar pelo WhatsApp ↗
+
+        </a>
+
+        <p>
+          Entre em contato para alinharmos os detalhes
+          da sua Presença Digital Completa.
+        </p>
+
+      </div>
+
+      <div class="presence-slogan">
+
+        <strong>HYPERBOREA</strong>
+
+        <p>
+          Um norte para a identidade visual da sua marca.
+        </p>
+
+      </div>
+
+    </section>
+
+    </details>
+
+    <section class="contact-panel"
+             id="contato"
+             aria-labelledby="contactTitle">
+
+      <h2 id="contactTitle">
+        Contrate seu site
+      </h2>
+
+      <p>
+        Escolha seu modelo, monte seu orçamento
+        e entre em contato.
+        Vamos alinhar os detalhes e desenvolver seu site.
+      </p>
+
+      <a class="btn btn-primary"
+         href="https://wa.me/message/FHWOVDSQ3AKCO1"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <img src="/assets/img/whats-icon.svg"
+             alt=""
+             width="27"
+             height="27">
+
+        Contatar pelo WhatsApp ↗
+
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- ======================================
+       RODAPÉ
+       ====================================== -->
+
+  <footer>
+
+    <div class="container footer-row">
+
+      <p>
+        © <span id="ano">2026</span>
+        HYPERBOREA · Agência Criativa
+      </p>
+
+      <a href="/index.html">
+        Voltar ao início ↑
+      </a>
+
+    </div>
+
+  </footer>
+
+  <!-- ======================================
+       WHATSAPP FLUTUANTE
+       ====================================== -->
+
+  <a class="whatsapp"
+     href="https://wa.me/message/FHWOVDSQ3AKCO1"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Conversar com a HYPERBOREA pelo WhatsApp">
+
+    <img src="/assets/img/whats-icon.svg"
+         alt=""
+         width="48"
+         height="48">
+
+  </a>
+
+  <!-- ======================================
+       JAVASCRIPT
+       ====================================== -->
+
+  <script>
+    (() => {
+      document.getElementById("ano").textContent = new Date().getFullYear();
+      /* ======================================
+         12 — MENU MOBILE
+         ====================================== */
+
+      const menu =
+        document.querySelector(".mobile-menu");
+
+      if(menu) {
+
+        menu.querySelectorAll("nav a")
+          .forEach(link => {
+
+            link.addEventListener("click",() => {
+
+              menu.open = false;
+
+            });
+
+          });
+
+        document.addEventListener(
+          "keydown",
+          evento => {
+
+            if(evento.key === "Escape" && menu.open) {
+
+              menu.open = false;
+
+              menu.querySelector("summary").focus();
+
+            }
+
+          }
+        );
+
+        document.addEventListener(
+          "click",
+          evento => {
+
+            if(menu.open && !menu.contains(evento.target)) {
+
+              menu.open = false;
+
+            }
+
+          }
+        );
+
+      }
+
+    })();
+
+
+</script>
+
+</body>
+                              </html>
