@@ -819,12 +819,20 @@
     .preview-pricing { min-width:0; }
     .preview-heading {
       width:fit-content;
+      max-width:100%;
       margin:0 auto clamp(16px,3vw,26px);
       padding:10px clamp(18px,4vw,42px);
-      background:var(--branco-polar);
+      border:1px solid transparent;
+      border-radius:10px;
+      background:
+        linear-gradient(155deg,var(--branco-polar),var(--marmore-grego)) padding-box,
+        linear-gradient(130deg,var(--dourado-radar),#e0bd69,var(--dourado-radar)) border-box;
       text-align:center;
     }
-    .preview-heading h2 { font-size:clamp(1.5rem,4vw,2.25rem); }
+    .preview-heading h2 {
+      color:var(--verde);
+      font-size:clamp(1.5rem,4vw,2.25rem);
+    }
     .preview-pricing .prices-grid { gap:clamp(12px,2vw,22px); }
     .preview-pricing .price-card {
       --texto:var(--verde);
@@ -1062,7 +1070,7 @@
              aria-labelledby="pricingTitle">
 
       <div class="preview-heading">
-        <h2 id="pricingTitle">Valores e durações</h2>
+        <h2 id="pricingTitle">Valores e Durações</h2>
       </div>
 
       <div class="prices-grid">
