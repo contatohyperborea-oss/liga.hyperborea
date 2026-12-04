@@ -2202,7 +2202,15 @@
     .test-choices a {display:grid;gap:4px;min-height:48px;align-content:center;padding:12px 18px;color:#002161;background:#fef9ef;border:1px solid #aa8237;line-height:1.25}
     .test-choices a:hover,.test-choices a:focus-visible {background:#f0e5cf;color:#002161}
     .test-choices span {font-size:.9rem;color:#24364c}
-  .test-package-card:hover,.test-package-card:focus-visible {background:#f0e5cf;color:#081421}.test-package-card:focus-visible {outline:2px solid #002161;outline-offset:2px}</style>
+  .test-package-card:hover,.test-package-card:focus-visible {background:#f0e5cf;color:#081421}.test-package-card:focus-visible {outline:2px solid #002161;outline-offset:2px}
+    /* Grade para os SVGs de 640 × 720 px. */
+    .test-grid {width:min(100%, 900px);margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .test-grid > .test-card {aspect-ratio:8/9;align-content:center}
+    .test-grid > .test-card > img {display:block;width:100%;height:auto;aspect-ratio:8/9;object-fit:contain}
+    @media (min-width:851px) {
+      .test-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+  </style>
 </head>
 
 <body>
