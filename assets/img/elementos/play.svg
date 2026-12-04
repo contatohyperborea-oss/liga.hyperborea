@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>HYPERBOREA — AV-003 Megafone Solar</title>
+  <desc>Megafone monocromático em Âmbar Solar, com estrela do Norte e frisos clássicos em recortes transparentes.</desc>
+  <g fill="#FAC002" fill-rule="evenodd">
+    <!-- Empunhadura com canelura em negativo -->
+    <path id="empunhadura" d="M117 310 H176 L210 414 Q214 429 200 434 L167 445 Q153 450 147 435 Z M151 333 Q145 335 148 344 L174 414 Q177 421 183 419 Q189 417 186 410 L160 340 Q157 331 151 333 Z"/>
+    <!-- Bocal traseiro -->
+    <path id="bocal" d="M68 207 H96 V300 H68 Q49 300 49 281 V226 Q49 207 68 207 Z"/>
+    <!-- Corneta com estrela solar e caneluras -->
+    <path id="corneta" d="M108 205 H144 L330 117 V390 L144 302 H108 Z
+      M235 185 L246 231 L276 213 L260 243 L304 254 L260 265 L276 295 L246 277 L235 323 L224 277 L194 295 L210 265 L166 254 L210 243 L194 213 L224 231 Z
+      M126 226 Q132 226 132 232 V275 Q132 281 126 281 Q120 281 120 275 V232 Q120 226 126 226 Z
+      M147 225 Q153 225 153 231 V276 Q153 282 147 282 Q141 282 141 276 V231 Q141 225 147 225 Z"/>
+    <!-- Aro frontal inspirado no capitel clássico -->
+    <path id="aro-interno" d="M340 113 H352 Q358 113 358 119 V388 Q358 394 352 394 H340 Z"/>
+    <path id="aro-externo" d="M369 102 H380 Q388 102 388 110 V398 Q388 406 380 406 H369 Z"/>
+    <!-- Raios de emissão sonora -->
+    <path id="raio-superior" d="M403 177 L450 139 Q455 135 459 141 L464 149 Q467 154 462 158 L414 190 Z"/>
+    <path id="raio-central" d="M408 244 H465 Q471 244 471 250 V258 Q471 264 465 264 H408 Z"/>
+    <path id="raio-inferior" d="M403 331 L414 318 L462 350 Q467 354 464 359 L459 367 Q455 373 450 369 Z"/>
+  </g>
+</svg>

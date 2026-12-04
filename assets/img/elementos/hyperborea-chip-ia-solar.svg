@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>HYPERBOREA — Chip de Inteligência Artificial</title>
+  <g fill="#FAC002">
+    <!-- Chamfered microchip frame; transparent center -->
+    <path fill-rule="evenodd" d="M322 258H702L766 322V702L702 766H322L258 702V322Z M338 296H686L728 338V686L686 728H338L296 686V338Z"/>
+    <!-- Twelve circuit traces, arranged in rotational symmetry -->
+    <g fill="none" stroke="#FAC002" stroke-width="26" stroke-linejoin="round" stroke-linecap="butt">
+      <path d="M378 272V216L334 172V145 M512 272V130 M646 272V216L690 172V145"/>
+      <path d="M378 752V808L334 852V879 M512 752V894 M646 752V808L690 852V879"/>
+      <path d="M272 378H216L172 334H145 M272 512H130 M272 646H216L172 690H145"/>
+      <path d="M752 378H808L852 334H879 M752 512H894 M752 646H808L852 690H879"/>
+    </g>
+    <!-- Open contact pads -->
+    <g fill-rule="evenodd">
+      <path id="pad1" d="M334 93a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M334 110a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+      <path d="M512 78a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M512 95a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+      <path d="M690 93a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M690 110a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+      <path d="M334 875a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M334 892a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+      <path d="M512 890a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M512 907a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+      <path d="M690 875a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M690 892a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+      <path d="M121 306a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M121 323a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+      <path d="M106 484a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M106 501a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+      <path d="M121 662a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M121 679a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+      <path d="M903 306a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M903 323a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+      <path d="M918 484a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M918 501a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+      <path d="M903 662a28 28 0 1 0 0 56a28 28 0 1 0 0-56Z M903 679a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"/>
+    </g>
+    <!-- HYPERBOREA solar compass, drawn as a single solid shape -->
+    <path fill-rule="evenodd" d="M512 328L524 369L552 350L533 378L574 390L533 402L552 430L524 411L512 452L500 411L472 430L491 402L450 390L491 378L472 350L500 369Z M512 378L524 390L512 402L500 390Z"/>
+    <!-- IA lettering drawn entirely as paths, no fonts -->
+    <path d="M356 478H462V502H444L432 514V622L444 634H462V658H356V634H374L386 622V514L374 502H356Z"/>
+    <path fill-rule="evenodd" d="M559 478H584L651 628L665 634H681V658H582V634H600L609 625L596 595H534L521 625L530 634H547V658H477V634H492L502 622Z M565 520L544 572H586Z"/>
+  </g>
+</svg>
