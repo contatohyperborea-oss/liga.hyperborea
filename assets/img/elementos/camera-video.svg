@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>HYPERBOREA — AV-002 Câmera Boreal</title>
+  <desc>Câmera audiovisual monocromática em Âmbar Solar. Rosa solar, frisos clássicos e recortes transparentes. Geometria vetorial editável.</desc>
+  <g fill="#FAC002" fill-rule="evenodd">
+    <!-- Alça superior inspirada em um lintel clássico -->
+    <path id="lintel" d="M108 105 H290 Q295 105 295 110 V119 Q295 124 290 124 H108 Q103 124 103 119 V110 Q103 105 108 105 Z"/>
+    <path id="alca" d="M117 132 H281 V170 H252 V147 H146 V170 H117 Z"/>
+    <!-- Corpo com anel solar, estrela de oito pontas e caneluras -->
+    <path id="corpo" d="M74 181 H324 Q344 181 344 201 V387 Q344 407 324 407 H74 Q54 407 54 387 V201 Q54 181 74 181 Z
+      M199 218 A76 76 0 1 1 199 370 A76 76 0 1 1 199 218 Z
+      M199 232 A62 62 0 1 0 199 356 A62 62 0 1 0 199 232 Z
+      M199 242 L207 276 L232 261 L217 286 L251 294 L217 302 L232 327 L207 312 L199 346 L191 312 L166 327 L181 302 L147 294 L181 286 L166 261 L191 276 Z
+      M86 247 Q92 247 92 253 V335 Q92 341 86 341 Q80 341 80 335 V253 Q80 247 86 247 Z
+      M106 247 Q112 247 112 253 V335 Q112 341 106 341 Q100 341 100 335 V253 Q100 247 106 247 Z
+      M292 247 Q298 247 298 253 V335 Q298 341 292 341 Q286 341 286 335 V253 Q286 247 292 247 Z
+      M312 247 Q318 247 318 253 V335 Q318 341 312 341 Q306 341 306 335 V253 Q306 247 312 247 Z"/>
+    <!-- Objetiva em silhueta, com anel frontal separado -->
+    <path id="objetiva" d="M355 251 L428 207 V381 L355 337 Z"/>
+    <path id="anel-frontal" d="M444 199 H452 Q460 199 460 207 V381 Q460 389 452 389 H444 Q438 389 438 383 V205 Q438 199 444 199 Z"/>
+  </g>
+</svg>

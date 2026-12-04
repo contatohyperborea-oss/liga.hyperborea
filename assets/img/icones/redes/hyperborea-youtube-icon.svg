@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="120" x2="904" y2="904" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6B223B"/>
+      <stop offset="0.55" stop-color="#601F34"/>
+      <stop offset="1" stop-color="#3C0F1E"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#2A0814" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Outer app tile -->
+  <rect x="52" y="52" width="920" height="920" rx="230" fill="url(#bg)"/>
+  <rect x="64" y="64" width="896" height="896" rx="218" stroke="#FAC002" stroke-width="18" fill="none"/>
+
+  <!-- Hyperborea north star -->
+  <g transform="translate(512 248)">
+    <circle r="18" fill="#FAC002"/>
+    <path d="M0 -72 L15 -20 L0 -32 L-15 -20 Z" fill="#FAC002"/>
+    <path d="M72 0 L20 15 L32 0 L20 -15 Z" fill="#FAC002"/>
+    <path d="M0 72 L-15 20 L0 32 L15 20 Z" fill="#FAC002"/>
+    <path d="M-72 0 L-20 -15 L-32 0 L-20 15 Z" fill="#FAC002"/>
+    <path d="M42 -42 L17 -12 L12 -17 Z" fill="#FAC002"/>
+    <path d="M42 42 L12 17 L17 12 Z" fill="#FAC002"/>
+    <path d="M-42 42 L-17 12 L-12 17 Z" fill="#FAC002"/>
+    <path d="M-42 -42 L-12 -17 L-17 -12 Z" fill="#FAC002"/>
+  </g>
+
+  <!-- YouTube player plate -->
+  <g filter="url(#shadow)">
+    <rect x="218" y="326" width="588" height="372" rx="120" fill="#F4EEE3"/>
+  </g>
+
+  <!-- Play button with Hyperborea styling -->
+  <g>
+    <path d="M438 432 L438 592 L598 512 Z" fill="#FAC002"/>
+    <path d="M598 512 L640 488 L628 512 L640 536 Z" fill="#FAC002"/>
+  </g>
+
+  <!-- Classical underline accent -->
+  <g opacity="0.95">
+    <path d="M286 770 H452" stroke="#FAC002" stroke-width="18" stroke-linecap="round"/>
+    <g transform="translate(512 770) scale(0.38)">
+      <circle r="18" fill="#FAC002"/>
+      <path d="M0 -72 L15 -20 L0 -32 L-15 -20 Z" fill="#FAC002"/>
+      <path d="M72 0 L20 15 L32 0 L20 -15 Z" fill="#FAC002"/>
+      <path d="M0 72 L-15 20 L0 32 L15 20 Z" fill="#FAC002"/>
+      <path d="M-72 0 L-20 -15 L-32 0 L-20 15 Z" fill="#FAC002"/>
+      <path d="M42 -42 L17 -12 L12 -17 Z" fill="#FAC002"/>
+      <path d="M42 42 L12 17 L17 12 Z" fill="#FAC002"/>
+      <path d="M-42 42 L-17 12 L-12 17 Z" fill="#FAC002"/>
+      <path d="M-42 -42 L-12 -17 L-17 -12 Z" fill="#FAC002"/>
+    </g>
+    <path d="M572 770 H738" stroke="#FAC002" stroke-width="18" stroke-linecap="round"/>
+  </g>
+</svg>

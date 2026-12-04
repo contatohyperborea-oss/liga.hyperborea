@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>HYPERBOREA — AV-004 Rolo Cinematográfico</title>
+  <desc>Rolo de película em Âmbar Solar com estrela do Norte, aro clássico e recortes transparentes. Elemento vetorial monocromático.</desc>
+  <g fill="#FAC002" fill-rule="evenodd">
+    <!-- Aro externo, separado por um friso circular transparente. -->
+    <path id="aro" d="M207 49 A158 158 0 1 1 207 365 A158 158 0 1 1 207 49 Z M207 62 A145 145 0 1 0 207 352 A145 145 0 1 0 207 62 Z"/>
+    <!-- Disco com quatro aberturas de bobina e rosa solar central. -->
+    <path id="bobina" d="M207 72 A135 135 0 1 1 207 342 A135 135 0 1 1 207 72 Z
+      M151 119 A32 32 0 1 1 151 183 A32 32 0 1 1 151 119 Z
+      M263 119 A32 32 0 1 1 263 183 A32 32 0 1 1 263 119 Z
+      M151 231 A32 32 0 1 1 151 295 A32 32 0 1 1 151 231 Z
+      M263 231 A32 32 0 1 1 263 295 A32 32 0 1 1 263 231 Z
+      M207 140 L216 184 L238 176 L230 198 L274 207 L230 216 L238 238 L216 230 L207 274 L198 230 L176 238 L184 216 L140 207 L184 198 L176 176 L198 184 Z"/>
+    <!-- Película desenrolada, perfurações e fotogramas em negativo. -->
+    <path id="pelicula" d="M207 374 C281 374 311 342 361 335 C398 330 432 340 463 357 L463 440 C430 421 399 412 369 417 C316 425 281 456 207 456 Z
+      M220 382 H238 V392 H220 Z
+      M252 379 L270 375 L272 385 L254 389 Z
+      M286 370 L303 363 L307 372 L290 379 Z
+      M319 356 L337 350 L340 360 L322 366 Z
+      M353 344 L371 342 L372 352 L355 354 Z
+      M387 342 L405 345 L403 355 L385 352 Z
+      M420 350 L438 357 L434 367 L416 360 Z
+      M445 360 L455 366 V377 L441 370 Z
+      M220 438 H238 V448 H220 Z
+      M252 435 L270 431 L272 441 L254 445 Z
+      M286 426 L303 419 L307 428 L290 435 Z
+      M319 412 L337 406 L340 416 L322 422 Z
+      M353 400 L371 398 L372 408 L355 410 Z
+      M387 398 L405 401 L403 411 L385 408 Z
+      M420 406 L438 413 L434 423 L416 416 Z
+      M445 416 L455 422 V433 L441 426 Z
+      M219 402 C241 402 258 399 278 393 L278 426 C258 433 240 435 219 435 Z
+      M290 389 C312 381 331 370 352 365 L352 397 C330 404 312 415 290 423 Z
+      M364 362 C393 357 422 366 451 381 L451 413 C423 398 393 389 364 394 Z"/>
+  </g>
+</svg>
