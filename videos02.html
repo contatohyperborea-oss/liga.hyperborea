@@ -1188,6 +1188,18 @@
   }
   @media (max-width:360px) {.portfolio-grid {grid-template-columns:1fr}}
 
+    /* Mármore aparente entre os cards e nota independente. */
+    #portfolio.content-panel { padding:0; border:0; background:transparent; }
+    #portfolio .panel-heading,
+    .portfolio-disclaimer {
+      padding:clamp(14px,2.4vw,22px) clamp(16px,3vw,26px);
+      background:var(--branco-polar);
+      border:1px solid var(--linha-solar);
+      border-radius:8px;
+    }
+    .portfolio-disclaimer { max-width:70ch; margin:22px auto 0; }
+    .portfolio-disclaimer .portfolio-note { margin:0; }
+    .play-overlay:focus-visible { outline:3px solid var(--dourado-solar); outline-offset:-4px; }
   </style>
   <link rel="stylesheet" href="/assets/css/botoes-audiovisual.css">
   <script src="/assets/js/botoes-audiovisual.js" defer></script>
@@ -1246,7 +1258,7 @@
           Dúvidas
         </a>
 
-        <a class="nav-cta" href="#contato">
+        <a class="nav-cta" href="/videos01.html#precos">
           Contratar
         </a>
 
@@ -1264,7 +1276,7 @@
           <a href="/videos.html#incluso">O que está incluso</a>
           <a href="/videos.html#processo">Como contratar</a>
           <a href="/videos.html#duvidas">Dúvidas</a>
-          <a href="#contato">Contratar</a>
+          <a href="/videos01.html#precos">Contratar</a>
 
         </nav>
 
@@ -1343,54 +1355,6 @@
 
       </div>
 
-      <!-- FILTROS DO PORTFÓLIO -->
-
-      <div class="filters"
-           role="group"
-           aria-label="Filtrar vídeos por categoria">
-
-        <button class="filter"
-                type="button"
-                data-filter="todos"
-                aria-pressed="true">
-
-          Todos
-
-        </button>
-
-        <button class="filter"
-                type="button"
-                data-filter="alimentos"
-                aria-pressed="false">
-
-          Alimentos e bebidas
-
-        </button>
-
-        <button class="filter"
-                type="button"
-                data-filter="comercio"
-                aria-pressed="false">
-
-          Comércios
-
-        </button>
-
-        <button class="filter"
-                type="button"
-                data-filter="imoveis"
-                aria-pressed="false">
-
-          Imóveis
-
-        </button>
-
-      </div>
-
-      <p class="portfolio-count"
-         id="portfolioCount"
-         aria-live="polite"></p>
-
       <div class="portfolio-grid"
            id="portfolioGrid"
            aria-label="Exemplos de vídeos comerciais"></div>
@@ -1429,43 +1393,18 @@
 
       </noscript>
 
+
+
+    </section>
+
+    <aside class="portfolio-disclaimer" aria-label="Sobre os vídeos do portfólio">
       <p class="portfolio-note">
         Nosso portfólio apresenta produções demonstrativas
         e institucionais. Projetos fictícios são identificados
         nas respectivas descrições. Trabalhos de clientes
         não são publicados sem autorização específica.
       </p>
-
-    </section>
-
-    <section class="contact-panel"
-             id="contato"
-             aria-labelledby="contactTitle">
-
-      <h2 id="contactTitle">
-        Contrate seu vídeo comercial
-      </h2>
-
-      <p>
-        Escolha a duração desejada e entre em contato
-        para desenvolvermos seu projeto.
-      </p>
-
-      <a class="btn btn-primary"
-         href="https://wa.me/message/FHWOVDSQ3AKCO1"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <img src="/assets/img/whats-icon.svg"
-             alt=""
-             width="27"
-             height="27">
-
-        Contatar pelo WhatsApp ↗
-
-      </a>
-
-    </section>
+    </aside>
 
   </main>
 
@@ -1667,13 +1606,6 @@
       const grid =
         document.getElementById("portfolioGrid");
 
-      const counter =
-        document.getElementById("portfolioCount");
-
-      const filters = [
-        ...document.querySelectorAll(".filter")
-      ];
-
       const dialog =
         document.getElementById("playerDialog");
 
@@ -1774,12 +1706,22 @@
 
         /* BOTÃO PLAY */
 
-        if(projeto.video) {
+        if(projeto.youtube || projeto.video) {
 
           const play =
-            document.createElement("button");
+            document.createElement(projeto.youtube ? "a" : "button");
 
-          play.type = "button";
+          if(projeto.youtube) {
+            play.href = projeto.youtube;
+            play.target = "_blank";
+            play.rel = "noopener noreferrer";
+          } else {
+            play.type = "button";
+            play.addEventListener("click",() => {
+              ultimoBotao = play;
+              abrirVideo(projeto);
+            });
+          }
 
           play.className = "play-overlay";
 
@@ -1801,14 +1743,6 @@
           );
 
           play.appendChild(icon);
-
-          play.addEventListener("click",() => {
-
-            ultimoBotao = play;
-
-            abrirVideo(projeto);
-
-          });
 
           thumb.appendChild(play);
 
@@ -1862,24 +1796,6 @@
 
         links.appendChild(contratar);
 
-        if(projeto.youtube) {
-
-          const youtubeLink =
-            document.createElement("a");
-
-          youtubeLink.href = projeto.youtube;
-
-          youtubeLink.target = "_blank";
-
-          youtubeLink.rel = "noopener noreferrer";
-
-          youtubeLink.textContent =
-            "Assistir no YouTube ↗";
-
-          links.appendChild(youtubeLink);
-
-        }
-
         body.append(
           tag,
           title,
@@ -1893,159 +1809,6 @@
         );
 
         return article;
-
-      }
-
-      /* =====================================
-         FILTROS DO PORTFÓLIO
-         ===================================== */
-
-      function filtrar(categoria) {
-
-        let total = 0;
-
-        Array.from(grid.children)
-          .forEach(card => {
-
-            const categorias =
-              card.dataset.categories.split(" ");
-
-            const visible =
-              categoria === "todos" ||
-              categorias.includes(categoria);
-
-            card.hidden = !visible;
-
-            if(visible) total++;
-
-          });
-
-        counter.textContent =
-          total + (
-            total === 1
-              ? " exemplo de produção"
-              : " exemplos de produção"
-          );
-
-        filters.forEach(button => {
-
-          button.setAttribute(
-
-            "aria-pressed",
-
-            String(
-              button.dataset.filter === categoria
-            )
-
-          );
-
-        });
-
-      }
-
-      /* =====================================
-         PLAYER HORIZONTAL E VERTICAL
-         SEM REPRODUÇÃO AUTOMÁTICA
-         ===================================== */
-
-      function abrirVideo(projeto) {
-
-        if(!projeto.video) return;
-
-        pararVideo();
-
-        document.getElementById("playerTitle")
-          .textContent = projeto.titulo;
-
-        const vertical =
-          projeto.formato === "vertical";
-
-        dialog.classList.toggle(
-          "is-vertical",
-          vertical
-        );
-
-        document.getElementById("playerNote")
-          .textContent = vertical
-
-            ? "Formato vertical 9:16 · Produção HYPERBOREA."
-
-            : "Formato horizontal 16:9 · Produção HYPERBOREA.";
-
-        const youtube =
-          projeto.video.includes(
-            "youtube.com/embed/"
-          );
-
-        const midia =
-          document.createElement(
-            youtube ? "iframe" : "video"
-          );
-
-        if(youtube) {
-
-          midia.title =
-            "Reproduzir: " + projeto.titulo;
-
-          midia.allow =
-            "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; autoplay 'none'";
-
-          midia.allowFullscreen = true;
-
-          midia.referrerPolicy =
-            "strict-origin-when-cross-origin";
-
-          const url =
-            new URL(projeto.video);
-
-          url.searchParams.set(
-            "autoplay",
-            "0"
-          );
-
-          url.searchParams.set(
-            "playsinline",
-            "1"
-          );
-
-          midia.src = url.toString();
-
-        } else {
-
-          midia.controls = true;
-
-          midia.playsInline = true;
-
-          midia.preload = "metadata";
-
-          midia.autoplay = false;
-
-          if(projeto.poster) {
-
-            midia.poster = projeto.poster;
-
-          }
-
-          midia.src = projeto.video;
-
-        }
-
-        player.appendChild(midia);
-
-        if(typeof dialog.showModal === "function") {
-
-          dialog.showModal();
-
-        } else {
-
-          dialog.setAttribute("open","");
-
-        }
-
-        /*
-          O player abre sem iniciar a reprodução.
-          O visitante utiliza o botão play do vídeo.
-        */
 
       }
 
@@ -2109,20 +1872,6 @@
         );
 
       });
-
-      filters.forEach(button => {
-
-        button.addEventListener("click",() => {
-
-          filtrar(
-            button.dataset.filter
-          );
-
-        });
-
-      });
-
-      filtrar("todos");
 
       /* =====================================
          CONTROLES DO PLAYER
