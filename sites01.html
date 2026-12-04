@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Serviços, valores, simulador e pacote Presença Digital Completa da HYPERBOREA.">
+  <meta name="description" content="Serviços e valores de desenvolvimento web, incluindo Site + Identidade Visual da HYPERBOREA.">
 
   <title>Serviços e valores | Sites &amp; Desenvolvimento Web | HYPERBOREA</title>
 
@@ -2134,7 +2134,7 @@
 
     }
 
-  
+
     .web-sections {
       display:grid;
       grid-template-columns:repeat(3,minmax(0,1fr));
@@ -2179,6 +2179,43 @@
       border:0;
     }
 
+    /* Prévia de Serviços e Valores */
+    .test-prices {display:grid; gap:clamp(14px,2.6vw,26px); min-width:0}
+    .test-intro,.test-extras,.test-card,.test-package>summary {background:#FEF9EF;color:#081421;border:1px solid #aa8237;padding:clamp(12px,2.5vw,26px)}
+    .test-intro h2,.test-extras h2 {line-height:1.15;margin:0 0 .4em;color:#002161}
+    .test-intro p,.test-extras p,.test-card p {margin:0;line-height:1.5}
+    .test-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,20px)}
+    .test-card {min-width:0;display:grid;align-content:start;gap:7px;overflow-wrap:anywhere}
+    .test-card h3 {color:#002161;margin:0;font-size:clamp(.95rem,2.3vw,1.25rem);line-height:1.2}
+    .test-card strong {font-size:clamp(1.2rem,3.2vw,2.15rem);line-height:1.15;color:#002161}
+    .test-card p,.test-extras p {font-size:.93rem}
+    .test-extras ul {padding:0;margin:12px 0;list-style:none}
+    .test-extras li {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 0;border-bottom:1px solid #aa823744}
+    .test-route {justify-self:start;align-items:center;min-height:44px}
+    .test-package>summary {cursor:pointer;font-weight:700}
+    .test-package[open]>summary {margin-bottom:10px}
+    @media(max-width:359px) {.test-grid {grid-template-columns:1fr}}
+  
+    .test-choices {display:grid;gap:10px}
+    .test-choices a {display:grid;gap:4px;min-height:48px;align-content:center;padding:12px 18px;color:#002161;background:#fef9ef;border:1px solid #aa8237;line-height:1.25}
+    .test-choices a:hover,.test-choices a:focus-visible {background:#f0e5cf;color:#002161}
+    .test-choices span {font-size:.9rem;color:#24364c}
+  .test-package-card:hover,.test-package-card:focus-visible {background:#f0e5cf;color:#081421}.test-package-card:focus-visible {outline:2px solid #002161;outline-offset:2px}
+    /* Grade para os SVGs de 640 × 720 px. */
+    .test-grid {width:min(100%, 900px);margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .test-grid > .test-card {aspect-ratio:8/9;align-content:center}
+    .test-grid > .test-card {position:relative;text-decoration:none;color:#081421}
+    .test-card:focus-visible {outline:2px solid #002161;outline-offset:2px}
+    .test-card-copy {display:grid;gap:7px}
+    .test-card-action,.test-card.has-art .test-card-copy {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .test-grid > .test-card > .test-card-art {display:none;width:100%;height:auto;aspect-ratio:8/9;object-fit:contain}
+    .test-grid > .test-card.has-art {padding:0;border:0;background:transparent;align-content:start}
+    .test-grid > .test-card.has-art > .test-card-art {display:block}
+    @media (min-width:851px) {
+      .test-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    .production-deep-link:not(:target) {display:none}
+    .production-deep-link {scroll-margin-top:100px}
   </style>
 </head>
 
@@ -2217,8 +2254,7 @@
         <a href="/sites01.html" aria-current="page">Serviços e valores</a>
         <a href="/sites02.html">Portfólio</a>
         <a href="/sites03.html">Esclarecimentos</a>
-        <a href="#simulador">Monte seu site</a>
-        <a class="nav-cta" href="#contato">Contratar</a>
+        <a class="nav-cta" href="#simulador">Monte seu site</a>
       </nav>
 
       <!-- MENU MOBILE -->
@@ -2232,8 +2268,7 @@
           <a href="/sites01.html" aria-current="page">Serviços e valores</a>
           <a href="/sites02.html">Portfólio</a>
           <a href="/sites03.html">Esclarecimentos</a>
-          <a href="#simulador">Monte seu site</a>
-          <a href="#contato">Contratar</a>
+            <a href="#simulador">Monte seu site</a>
         </nav>
 
       </details>
@@ -2259,10 +2294,7 @@
         </h1>
 
         <p class="lead">
-          Seu site responsivo e profissional.
-          Escolha um de nossos modelos, personalize
-          suas páginas e contrate somente os serviços
-          de que precisa.
+          Um site profissional para apresentar seu trabalho e facilitar o contato com seus clientes.
         </p>
 
         <div class="hero-info">
@@ -2282,305 +2314,43 @@
       <a href="/sites03.html">Esclarecimentos</a>
     </nav>
 
-    <section class="content-panel"
-             id="precos"
-             aria-labelledby="pricingTitle">
-
-      <div class="panel-heading">
-
-        <h2 id="pricingTitle">
-          <span class="section-number">01</span>
-          Valores e ofertas
-        </h2>
-
-        <p>
-          Monte seu site de acordo com suas necessidades.
-          Preços definidos por serviço, com liberdade
-          para ampliar seu projeto quando desejar.
-        </p>
-
+    <section class="test-prices" id="precos" aria-labelledby="pricingTitle">
+      <header class="test-intro">
+        <h2 id="pricingTitle">Valores e ofertas</h2>
+        <p>Comece com o que precisa. Você pode ampliar seu site depois.</p>
+      </header>
+      <div class="test-grid">
+        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Desenvolvimento de página</h3><strong>R$ 20</strong><p>Por página, com cores da marca e botões padrão.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-pagina.svg" alt="" width="640" height="720" decoding="async">
+        </a>
+        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Inserção de conteúdo</h3><strong>R$ 5</strong><p>Por item pronto. Textos ou vídeos via streaming.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-conteudo.svg" alt="" width="640" height="720" decoding="async">
+        </a>
+        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Registro de domínio</h3><strong>R$ 50</strong><p>Por um ano, sujeito à disponibilidade do endereço.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dominio.svg" alt="" width="640" height="720" decoding="async">
+        </a>
+        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Apontamento básico de DNS</h3><strong>R$ 15</strong><p>Configuração básica do domínio. Casos complexos sob orçamento.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dns.svg" alt="" width="640" height="720" decoding="async">
+        </a>
+        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Inserção de Imagens</h3><strong>R$ 5</strong><p>Por imagem pronta. Banners, logotipo, cards e botões.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-banner-imagem.svg" alt="" width="640" height="720" decoding="async">
+        </a>
+        <a class="test-card test-package-card" href="#presenca-digital">
+          <div class="test-card-copy"><h3>Site + Identidade Visual</h3><strong>R$ 320</strong><p>Pagamento único. Até 5 páginas. Ver o que inclui</p></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-completo.svg" alt="" width="640" height="720" decoding="async">
+        </a>
       </div>
-
-      <div class="prices-grid">
-
-        <article class="price-card">
-
-          <h3>Desenvolvimento de página</h3>
-
-          <p class="price-value">R$ 20,00</p>
-
-          <p>
-            Por página desenvolvida conforme
-            nossos modelos disponíveis.
-          </p>
-
-        </article>
-
-        <article class="price-card">
-
-          <h3>Inserção de conteúdo</h3>
-
-          <p class="price-value">R$ 5,00</p>
-
-          <p>
-            Por inserção de logotipo, banner,
-            imagem, texto ou vídeo de apresentação
-            via streaming.
-          </p>
-
-        </article>
-
-        <article class="price-card">
-
-          <h3>Registro de domínio</h3>
-
-          <p class="price-value">R$ 50,00</p>
-
-          <p>
-            Registro do endereço do seu site por um ano,
-            sujeito à disponibilidade e às condições
-            de registro.
-          </p>
-
-        </article>
-
-        <article class="price-card">
-
-          <h3>Apontamento básico de DNS</h3>
-
-          <p class="price-value">R$ 15,00</p>
-
-          <p>
-            Configuração e apontamento básico do domínio.
-            Configurações complexas sob orçamento.
-          </p>
-
-        </article>
-
-      </div>
-
-      <p class="pricing-note">
-
-        <strong>Desenvolvimento por página:</strong>
-
-        o valor de R$ 20,00 corresponde à estrutura
-        padronizada da página, à personalização das cores
-        e à adaptação responsiva.
-        A criação e a inserção de logotipos, banners,
-        imagens, textos, vídeos, produtos e artigos
-        são serviços adicionais.
-        O registro do domínio e o apontamento do DNS
-        são cobrados separadamente nas contratações
-        individuais.
-
-      </p>
-
-      <!-- PERSONALIZAÇÃO -->
-
-      <h3 class="subheading">
-        Personalize seu site
-      </h3>
-
-      <div class="custom-grid">
-
-        <!-- LOGOTIPO -->
-
-        <article class="custom-card">
-
-          <div>
-
-            <h3>Inserção de logotipo</h3>
-
-            <p class="custom-price">R$ 5,00</p>
-
-            <p class="description">
-              Já possui um logotipo?
-              Inserimos o arquivo fornecido
-              por você no seu site.
-            </p>
-
-          </div>
-
-          <div class="custom-divider"></div>
-
-          <p class="custom-question">
-            Ainda não possui um logotipo profissional?
-          </p>
-
-          <a class="department-link department-design"
-             href="/design.html#logotipo">
-
-            <strong>
-              Criamos seu logotipo profissional
-            </strong>
-
-            <small>
-              Logotipo 2D vetorizado.
-              Inserção no site inclusa.
-            </small>
-
-            <span class="department-price">
-              R$ 50,00
-            </span>
-
-            <span class="department-details">
-              Mais detalhes ↗
-            </span>
-
-          </a>
-
-        </article>
-
-        <!-- BANNER -->
-
-        <article class="custom-card">
-
-          <div>
-
-            <h3>Inserção de banner</h3>
-
-            <p class="custom-price">R$ 5,00</p>
-
-            <p class="description">
-              Já possui um banner?
-              Inserimos sua arte no site,
-              conforme o espaço contratado.
-            </p>
-
-          </div>
-
-          <div class="custom-divider"></div>
-
-          <p class="custom-question">
-            Ainda não possui um banner profissional?
-          </p>
-
-          <a class="department-link department-design"
-             href="/design.html#banner">
-
-            <strong>
-              Criamos seu banner profissional
-            </strong>
-
-            <small>
-              Desktop e mobile.
-              Inserção no site inclusa.
-            </small>
-
-            <span class="department-price">
-              R$ 30,00
-            </span>
-
-            <span class="department-details">
-              Mais detalhes ↗
-            </span>
-
-          </a>
-
-        </article>
-
-        <!-- VÍDEO -->
-
-        <article class="custom-card">
-
-          <div>
-
-            <h3>Inserção de vídeo de apresentação</h3>
-
-            <p class="custom-price">R$ 5,00</p>
-
-            <p class="description">
-              Publicação autorizada do vídeo fornecido
-              pelo cliente no YouTube e inserção
-              no site via streaming.
-            </p>
-
-          </div>
-
-          <div class="custom-divider"></div>
-
-          <p class="custom-question">
-            Ainda não possui um vídeo de apresentação?
-          </p>
-
-          <a class="department-link department-video"
-             href="/videos.html">
-
-            <strong>
-              Produzimos seu vídeo comercial
-            </strong>
-
-            <small>
-              De 15 segundos a 2 minutos.
-            </small>
-
-            <span class="department-price">
-              R$ 30 a R$ 180
-            </span>
-
-            <span class="department-details">
-              Mais detalhes ↗
-            </span>
-
-          </a>
-
-        </article>
-
-      </div>
-
-      <!-- SERVIÇOS ADICIONAIS -->
-
-      <h3 class="subheading">
-        Serviços adicionais
-      </h3>
-
-      <div class="additional-list">
-
-        <article class="additional-item">
-          <div>
-            <h3>Inserção de imagem</h3>
-            <p>Por imagem fornecida pelo cliente.</p>
-          </div>
-          <span class="additional-price">R$ 5,00</span>
-        </article>
-
-        <article class="additional-item">
-          <div>
-            <h3>Inserção de texto</h3>
-            <p>Por inserção de conteúdo textual fornecido pelo cliente.</p>
-          </div>
-          <span class="additional-price">R$ 5,00</span>
-        </article>
-
-        <article class="additional-item" id="atualizacoes">
-          <div>
-            <h3>Atualização de conteúdo</h3>
-            <p>Alteração de conteúdo existente, conforme solicitação contratada.</p>
-          </div>
-          <span class="additional-price">R$ 5,00</span>
-        </article>
-
-        <article class="additional-item">
-          <div>
-            <h3>Cadastro de produto</h3>
-            <p>Por produto cadastrado no catálogo digital.</p>
-          </div>
-          <span class="additional-price">R$ 10,00</span>
-        </article>
-
-        <article class="additional-item">
-          <div>
-            <h3>Publicação de artigo</h3>
-            <p>Por artigo publicado, com conteúdo fornecido pelo cliente.</p>
-          </div>
-          <span class="additional-price">R$ 10,00</span>
-        </article>
-
-      </div>
-
+      <nav class="test-choices" aria-label="Próximos passos">
+        <a href="/design01.html"><strong>Personalize seu site</strong><span>Se preferir, criamos pra você.</span></a>
+      </nav>
     </section>
 
-    <section class="content-panel"
+    <section class="content-panel production-deep-link"
              id="simulador"
              aria-labelledby="calculatorTitle">
 
@@ -2757,7 +2527,7 @@
             </span>
 
             <strong>
-              Presença Digital Completa
+              Site + Identidade Visual
             </strong>
 
             <strong>R$ 320,00</strong>
@@ -2781,7 +2551,7 @@
 
     </section>
 
-    <section class="presence-panel"
+    <section class="presence-panel production-deep-link"
              id="presenca-digital"
              aria-labelledby="presenceTitle">
 
@@ -3186,7 +2956,7 @@
 
     </section>
 
-    <section class="contact-panel"
+    <section class="contact-panel production-deep-link"
              id="contato"
              aria-labelledby="contactTitle">
 
@@ -3265,6 +3035,16 @@
     (() => {
 
       "use strict";
+
+      document.querySelectorAll(".test-card-art").forEach(image => {
+        const displayArt = () => {
+          if (image.naturalWidth > 0) image.closest(".test-card").classList.add("has-art");
+        };
+        image.addEventListener("load", displayArt, { once: true });
+        if (image.complete) displayArt();
+      });
+
+
 
       /* ======================================
          01 — ANO AUTOMÁTICO
