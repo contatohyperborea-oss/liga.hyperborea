@@ -1,0 +1,41 @@
+/* HYPERBOREA — fundo institucional e painel do menu móvel. */
+.mobile-menu nav {
+  background-color:var(--marmore-grego,#F5EFE4);
+}
+.mobile-menu nav a {
+  color:#081421;
+  border-color:#aa8237;
+}
+.mobile-menu nav a[aria-current]:not([aria-current="false"]) {
+  color:#081421;
+  font-weight:700;
+}
+.mobile-menu nav a:hover,
+.mobile-menu nav a:focus-visible {
+  color:#081421;
+  background:#e8dac2;
+  border-color:#805400;
+}
+.mobile-menu nav a:focus-visible {
+  outline:2px solid #805400;
+  outline-offset:-2px;
+}
+
+@media (min-width:851px) {
+  body {
+    background:var(--marmore-grego,#F5EFE4) url("/assets/img/marmore-grego-teste.svg") center top / 900px repeat;
+  }
+
+  /* Libera o mármore atrás dos três banners da home. */
+  .services-grid .service-panel {
+    color:#081421;
+    background:transparent;
+    border-color:transparent;
+    box-shadow:none;
+  }
+  .services-grid .service-copy h3 {color:var(--area,#081421);}
+  .services-grid .service-copy p,
+  .services-grid .service-tags span {color:#081421;}
+  .services-grid .service-copy .card-indicator {color:#805400;}
+  .services-grid .service-tags span {border-color:#aa8237; background:#fef9ef;}
+}
