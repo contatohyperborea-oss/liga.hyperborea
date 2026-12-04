@@ -2196,6 +2196,12 @@
     .test-package>summary {cursor:pointer;font-weight:700}
     .test-package[open]>summary {margin-bottom:10px}
     @media(max-width:359px) {.test-grid {grid-template-columns:1fr}}
+  
+    .test-update {display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:12px 16px;background:#fef9ef;color:#081421;border:1px solid #aa8237}
+    .test-choices {display:grid;gap:10px}
+    .test-choices a {display:grid;gap:4px;min-height:48px;align-content:center;padding:12px 18px;color:#002161;background:#fef9ef;border:1px solid #aa8237;line-height:1.25}
+    .test-choices a:hover,.test-choices a:focus-visible {background:#f0e5cf;color:#002161}
+    .test-choices span {font-size:.9rem;color:#24364c}
   </style>
 </head>
 
@@ -2305,16 +2311,13 @@
         <article class="test-card"><h3>Registro de domínio</h3><strong>R$ 50</strong><p>Por um ano, sujeito à disponibilidade do endereço.</p></article>
         <article class="test-card"><h3>Apontamento básico de DNS</h3><strong>R$ 15</strong><p>Configuração básica do domínio. Casos complexos sob orçamento.</p></article>
       </div>
-      <section class="test-extras" aria-labelledby="extrasTitle">
-        <h2 id="extrasTitle">Personalize seu site</h2>
-        <p>Já tem a arte? Você paga só pela inserção. Se preferir, criamos pra você.</p>
-        <ul><li><span>Criação de logotipo</span><strong>R$ 50</strong></li><li><span>Criação de banner</span><strong>R$ 30</strong></li><li><span>Botão personalizado</span><strong>R$ 15 por unidade</strong></li><li><span>Produção de vídeo</span><strong>R$ 30 a R$ 180</strong></li><li id="atualizacoes"><span>Atualização de conteúdo</span><strong>R$ 5 por item</strong></li><li><span>Cadastro de produto</span><strong>R$ 10 por item</strong></li><li><span>Publicação de artigo</span><strong>R$ 10 por artigo</strong></li></ul>
-        <p>O botão personalizado é opcional e inclui adaptação para celular e computador e um efeito simples.</p>
-      </section>
-      <a class="btn btn-primary test-route" href="/sites02-teste.html">Conhecer os modelos no portfólio ↗</a>
+      <aside class="test-update" id="atualizacoes"><strong>Atualização de conteúdo</strong> <span>R$ 5 por item</span></aside>
+      <nav class="test-choices" aria-label="Próximos passos">
+        <a href="/design01.html"><strong>Personalize seu site</strong><span>Se preferir, criamos pra você.</span></a>
+        <a href="/sites02-teste.html#modelos"><strong>Conhecer os modelos no portfólio</strong></a>
+        <a href="/sites02-teste.html#presenca-digital"><strong>Ver site digital completo · R$ 320</strong></a>
+      </nav>
     </section>
-
-    <a class="btn btn-primary test-route" href="/sites02-teste.html#presenca-digital">Ver pacote Presença Digital Completa · R$ 320 ↗</a>
 
   </main>
 
