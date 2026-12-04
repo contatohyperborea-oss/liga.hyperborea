@@ -2206,7 +2206,13 @@
     /* Grade para os SVGs de 640 × 720 px. */
     .test-grid {width:min(100%, 900px);margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
     .test-grid > .test-card {aspect-ratio:8/9;align-content:center}
-    .test-grid > .test-card > img {display:block;width:100%;height:auto;aspect-ratio:8/9;object-fit:contain}
+    .test-grid > .test-card {position:relative;text-decoration:none;color:#081421}
+    .test-card:focus-visible {outline:2px solid #002161;outline-offset:2px}
+    .test-card-copy {display:grid;gap:7px}
+    .test-card-action,.test-card.has-art .test-card-copy {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .test-grid > .test-card > .test-card-art {display:none;width:100%;height:auto;aspect-ratio:8/9;object-fit:contain}
+    .test-grid > .test-card.has-art {padding:0;border:0;background:transparent;align-content:start}
+    .test-grid > .test-card.has-art > .test-card-art {display:block}
     @media (min-width:851px) {
       .test-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
     }
@@ -2314,12 +2320,30 @@
         <p>Comece com o que precisa. Você pode ampliar seu site depois.</p>
       </header>
       <div class="test-grid">
-        <article class="test-card"><h3>Desenvolvimento de página</h3><strong>R$ 20</strong><p>Por página, com cores da marca e botões padrão.</p></article>
-        <article class="test-card"><h3>Inserção de conteúdo</h3><strong>R$ 5</strong><p>Por item pronto: logotipo, texto ou vídeo via streaming.</p></article>
-        <article class="test-card"><h3>Registro de domínio</h3><strong>R$ 50</strong><p>Por um ano, sujeito à disponibilidade do endereço.</p></article>
-        <article class="test-card"><h3>Apontamento básico de DNS</h3><strong>R$ 15</strong><p>Configuração básica do domínio. Casos complexos sob orçamento.</p></article>
-        <article class="test-card"><h3>Inserção de banner ou imagem</h3><strong>R$ 5</strong><p>Por banner ou imagem fornecida por você.</p></article>
-        <a class="test-card test-package-card" href="/sites02-teste.html#presenca-digital"><h3>Site completo</h3><strong>R$ 320</strong><p>Pagamento único. Ver o que está incluso ↗</p></a>
+        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Desenvolvimento de página</h3><strong>R$ 20</strong><p>Por página, com cores da marca e botões padrão.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-pagina.svg" alt="" width="640" height="720" decoding="async">
+        </a>
+        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Inserção de conteúdo</h3><strong>R$ 5</strong><p>Por item pronto: logotipo, texto ou vídeo via streaming.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-conteudo.svg" alt="" width="640" height="720" decoding="async">
+        </a>
+        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Registro de domínio</h3><strong>R$ 50</strong><p>Por um ano, sujeito à disponibilidade do endereço.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dominio.svg" alt="" width="640" height="720" decoding="async">
+        </a>
+        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Apontamento básico de DNS</h3><strong>R$ 15</strong><p>Configuração básica do domínio. Casos complexos sob orçamento.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dns.svg" alt="" width="640" height="720" decoding="async">
+        </a>
+        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Inserção de banner ou imagem</h3><strong>R$ 5</strong><p>Por banner ou imagem fornecida por você.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-banner-imagem.svg" alt="" width="640" height="720" decoding="async">
+        </a>
+        <a class="test-card test-package-card" href="/sites02-teste.html#presenca-digital">
+          <div class="test-card-copy"><h3>Site completo</h3><strong>R$ 320</strong><p>Pagamento único. Ver o que está incluso ↗</p></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-completo.svg" alt="" width="640" height="720" decoding="async">
+        </a>
       </div>
       <aside class="test-update" id="atualizacoes"><strong>Atualização de conteúdo</strong> <span>R$ 5 por item</span></aside>
       <nav class="test-choices" aria-label="Próximos passos">
@@ -2373,6 +2397,14 @@
 
   <script>
     (() => {
+      document.querySelectorAll(".test-card-art").forEach(image => {
+        const displayArt = () => {
+          if (image.naturalWidth > 0) image.closest(".test-card").classList.add("has-art");
+        };
+        image.addEventListener("load", displayArt, { once: true });
+        if (image.complete) displayArt();
+      });
+
       document.getElementById("ano").textContent = new Date().getFullYear();
       /* ======================================
          12 — MENU MOBILE
