@@ -341,8 +341,8 @@
     .content-panel {
       min-width:0;
       padding:clamp(20px,4vw,38px);
-      background:var(--branco-polar);
-      border:1px solid var(--dourado-radar);
+      background:transparent;
+      border:0;
     }
 
     .panel-heading {
@@ -1561,6 +1561,8 @@
       border:0;
     }
 
+    .work-art-buttons {gap:5px}
+    .work-art-buttons img {width:min(88%,240px);max-width:100%;height:28%;max-height:none;object-fit:contain}
   </style>
   <link rel="stylesheet" href="/assets/css/marmore-e-menu.css">
 </head>
@@ -1602,7 +1604,7 @@
         <a href="/design01.html">Serviços e valores</a>
         <a href="/design02.html" aria-current="page">Portfólio</a>
         <a href="/design03.html">Esclarecimentos</a>
-        <a class="nav-cta" href="#contato">Contratar</a>
+        <a class="nav-cta" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">Contatar</a>
       </nav>
 
       <!-- MENU MOBILE -->
@@ -1616,7 +1618,7 @@
           <a href="/design01.html">Serviços e valores</a>
           <a href="/design02.html" aria-current="page">Portfólio</a>
           <a href="/design03.html">Esclarecimentos</a>
-          <a href="#contato">Contratar</a>
+          <a href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">Contatar</a>
         </nav>
 
       </details>
@@ -1726,6 +1728,10 @@
 
           Panfletos
 
+        </button>
+
+        <button class="filter" type="button" data-filter="botao" aria-pressed="false">
+          Botões
         </button>
 
         <button class="filter"
@@ -2047,6 +2053,19 @@
 
         </article>
 
+        <article class="work-card" data-category="botao">
+          <div class="work-art work-art-buttons">
+            <img src="/assets/img/botoes/videos/botao-videos01-normal.svg" alt="Botão Valores e Duração" loading="lazy">
+            <img src="/assets/img/botoes/videos/botao-videos02-normal.svg" alt="Botão Portfólio" loading="lazy">
+            <img src="/assets/img/botoes/videos/botao-videos03-normal.svg" alt="Botão Perguntas e Respostas" loading="lazy">
+          </div>
+          <div class="work-caption">
+            <span class="work-category">PROJETO PRÓPRIO · BOTÕES</span>
+            <h3>Botões da seção de Vídeos</h3>
+            <p>Peças vetorizadas para a navegação do site da HYPERBOREA.</p>
+          </div>
+        </article>
+
         <!-- AMOSTRA FUTURA — PANFLETOS -->
 
         <article class="work-card"
@@ -2126,35 +2145,6 @@
 
     </section>
 
-    <section class="contact-panel"
-             id="contato"
-             aria-labelledby="contactTitle">
-
-      <h2 id="contactTitle">
-        Contrate seu design
-      </h2>
-
-      <p>
-        Escolha seu serviço e entre em contato.
-        Vamos alinhar os detalhes e desenvolver
-        a próxima criação visual da sua marca.
-      </p>
-
-      <a class="btn btn-primary"
-         href="https://wa.me/message/FHWOVDSQ3AKCO1"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <img src="/assets/img/whats-icon.svg"
-             alt=""
-             width="27"
-             height="27">
-
-        Contatar pelo WhatsApp ↗
-
-      </a>
-
-    </section>
 
   </main>
 
