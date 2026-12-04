@@ -875,6 +875,50 @@
       .preview-terms ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
 
+
+    /* Arte do card de 15 s: mantém texto acessível e link real. */
+    .preview-pricing .price-card.has-price-art {
+      position:relative;
+      display:block;
+      align-self:start;
+      padding:0;
+      border:0;
+      background:transparent;
+      border-radius:0;
+    }
+    .price-card .price-art[hidden] { display:none!important; }
+    .has-price-art .price-art { display:block; width:100%; height:auto; }
+    .has-price-art .price-duration,
+    .has-price-art .price-value,
+    .has-price-art .btn-label {
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip-path:inset(50%);
+      white-space:nowrap;
+    }
+    .preview-pricing .price-card.has-price-art .btn {
+      position:absolute;
+      inset:auto 12% 8%;
+      width:auto;
+      height:20%;
+      min-height:44px;
+      margin:0;
+      padding:0;
+      border:0;
+      border-radius:999px;
+      background:transparent;
+    }
+    .preview-pricing .price-card.has-price-art .btn:hover { background:transparent; }
+    .preview-pricing .price-card.has-price-art .btn:focus-visible {
+      outline:2px solid var(--branco-polar);
+      outline-offset:2px;
+      box-shadow:0 0 0 5px var(--dourado-contraste);
+    }
+
   </style>
   <link rel="stylesheet" href="/assets/css/botoes-audiovisual.css">
   <script src="/assets/js/botoes-audiovisual.js" defer></script>
@@ -1026,6 +1070,7 @@
         <!-- 15 SEGUNDOS -->
 
         <article class="price-card">
+          <img class="price-art" src="/assets/img/card-videos-15s.svg" width="600" height="600" alt="" decoding="async" hidden>
 
           <h3 class="price-duration">
             15 segundos
@@ -1041,7 +1086,7 @@
              rel="noopener noreferrer"
              aria-label="Contratar vídeo de 15 segundos por 30 reais">
 
-            Contratar ↗
+            <span class="btn-label">Contratar ↗</span>
 
           </a>
 
@@ -1270,5 +1315,17 @@
 
 
 
+
+  <script>
+    document.querySelectorAll('.price-card .price-art').forEach((art) => {
+      const showArt = () => {
+        if (!art.naturalWidth) return;
+        art.closest('.price-card').classList.add('has-price-art');
+        art.hidden = false;
+      };
+      if (art.complete) showArt();
+      else art.addEventListener('load', showArt, { once: true });
+    });
+  </script>
 </body>
 </html>
