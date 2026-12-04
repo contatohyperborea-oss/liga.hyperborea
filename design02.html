@@ -1563,6 +1563,17 @@
 
     .work-art-buttons {gap:5px}
     .work-art-buttons img {width:min(88%,240px);max-width:100%;height:28%;max-height:none;object-fit:contain}
+    .work-art-informativo {background:var(--noite-polar,#081421)}
+    .work-art-informativo img {max-width:94%;max-height:100%}
+    .work-art-informativo:focus-visible {outline:2px solid var(--dourado-radar);outline-offset:-4px}
+    .work-art-cards {
+      display:grid;
+      grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr));
+      place-items:center;
+      gap:4px;
+      background:#081421;
+    }
+    .work-art-cards img {width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
   </style>
   <link rel="stylesheet" href="/assets/css/marmore-e-menu.css">
 </head>
@@ -1723,11 +1734,15 @@
 
         <button class="filter"
                 type="button"
-                data-filter="panfleto"
+                data-filter="informativo"
                 aria-pressed="false">
 
-          Panfletos
+          Informativos
 
+        </button>
+
+        <button class="filter" type="button" data-filter="card" aria-pressed="false">
+          Cards
         </button>
 
         <button class="filter" type="button" data-filter="botao" aria-pressed="false">
@@ -2066,38 +2081,31 @@
           </div>
         </article>
 
-        <!-- AMOSTRA FUTURA — PANFLETOS -->
-
-        <article class="work-card"
-                 data-category="panfleto"
-                 data-pending="true"
-                 hidden>
-
-          <div class="work-art art-placeholder">
-
-            <span class="placeholder-symbol"
-                  aria-hidden="true">▤</span>
-
-            <span class="placeholder-label">
-              AMOSTRA EM PREPARAÇÃO
-            </span>
-
-          </div>
-
+        <article class="work-card" data-category="informativo">
+          <a class="work-art work-art-informativo" href="https://www.marajoara3.com.br/jornal.html" aria-label="Ver as edições do Jornal Marajoara III">
+            <img src="https://www.marajoara3.com.br/assets/jornal/jornal-marajoara-02.webp" alt="Capa da segunda edição do Jornal Marajoara III" loading="lazy" decoding="async">
+          </a>
           <div class="work-caption">
-
-            <span class="work-category">
-              PUBLICIDADE
-            </span>
-
-            <h3>Panfletos digitais A4</h3>
-
-            <p>
-              Novas amostras serão adicionadas ao portfólio.
-            </p>
-
+            <span class="work-category">PROJETO · INFORMATIVO</span>
+            <h3>Jornal Marajoara III</h3>
+            <p>Informativo do condomínio, com edições digitais e impressas para os moradores.</p>
           </div>
+        </article>
 
+        <article class="work-card" data-category="card">
+          <div class="work-art work-art-cards">
+            <img src="/assets/img/cards/sites/card-sites-pagina.svg" alt="Card: Desenvolvimento de página" width="640" height="720" loading="lazy" decoding="async">
+            <img src="/assets/img/cards/sites/card-sites-insercao-conteudo.svg" alt="Card: Inserção de conteúdo" width="640" height="720" loading="lazy" decoding="async">
+            <img src="/assets/img/cards/sites/card-sites-dominio.svg" alt="Card: Domínio" width="640" height="720" loading="lazy" decoding="async">
+            <img src="/assets/img/cards/sites/card-sites-dns.svg" alt="Card: Configuração de DNS" width="640" height="720" loading="lazy" decoding="async">
+            <img src="/assets/img/cards/sites/card-sites-insercao-banner-imagem.svg" alt="Card: Inserção de imagens" width="640" height="720" loading="lazy" decoding="async">
+            <img src="/assets/img/cards/sites/card-sites-completo.svg" alt="Card: Presença Digital Completa" width="640" height="720" loading="lazy" decoding="async">
+          </div>
+          <div class="work-caption">
+            <span class="work-category">PROJETO PRÓPRIO · CARDS</span>
+            <h3>Cards da seção de Sites</h3>
+            <p>Seis artes vetorizadas para apresentar os serviços de desenvolvimento web da HYPERBOREA.</p>
+          </div>
         </article>
 
         <!-- AMOSTRA FUTURA — ELEMENTOS GRÁFICOS -->
