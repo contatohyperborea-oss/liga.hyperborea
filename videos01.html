@@ -113,7 +113,7 @@
         320px auto;
 
       background-repeat:no-repeat;
-      opacity:.16;
+      opacity:.10;
     }
 
     .site-header,
@@ -815,6 +815,110 @@
 
     }
 
+    /* Prévia isolada: mármore visível entre os cards, texto sobre marfim. */
+    .preview-pricing { min-width:0; }
+    .preview-heading {
+      width:fit-content;
+      margin:0 auto clamp(16px,3vw,26px);
+      padding:10px clamp(18px,4vw,42px);
+      background:var(--branco-polar);
+      text-align:center;
+    }
+    .preview-heading h2 { font-size:clamp(1.5rem,4vw,2.25rem); }
+    .preview-pricing .prices-grid { gap:clamp(12px,2vw,22px); }
+    .preview-pricing .price-card {
+      --texto:var(--verde);
+      background:var(--branco-polar);
+      border:1px solid var(--dourado-radar);
+      border-radius:6px;
+      padding:clamp(14px,2vw,25px) clamp(10px,2vw,20px);
+    }
+    .preview-pricing .price-duration { color:var(--verde); }
+    .preview-pricing .price-value {
+      color:var(--verde);
+      margin:0 0 clamp(14px,2vw,23px);
+    }
+    .preview-pricing .price-card .btn {
+      background:var(--verde);
+      color:var(--branco-polar);
+      border-color:var(--verde);
+    }
+    .preview-pricing .price-card .btn:hover {
+      background:var(--branco-polar);
+      color:var(--verde);
+      border-color:var(--verde);
+    }
+    .preview-pricing .price-card a:focus-visible {
+      outline-color:var(--verde);
+      outline-offset:3px;
+    }
+    .preview-terms {
+      margin-top:clamp(16px,3vw,25px);
+      padding:clamp(14px,2.5vw,24px);
+      background:var(--branco-polar);
+      border:1px solid var(--dourado-radar);
+      border-radius:6px;
+      text-align:center;
+    }
+    .preview-terms h3 { color:var(--verde); margin:0 0 12px; }
+    .preview-terms ul {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:10px;
+      margin:0 0 11px;
+      padding:0;
+      list-style:none;
+    }
+    .preview-terms li { color:var(--verde); font-weight:650; }
+    .preview-terms a { color:var(--verde); text-decoration:underline; text-underline-offset:.18em; }
+    @media (max-width:570px) {
+      .preview-terms ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+
+
+    /* Arte do card de 15 s: mantém texto acessível e link real. */
+    .preview-pricing .price-card.has-price-art {
+      position:relative;
+      display:block;
+      align-self:start;
+      padding:0;
+      border:0;
+      background:transparent;
+      border-radius:0;
+    }
+    .price-card .price-art[hidden] { display:none!important; }
+    .has-price-art .price-art { display:block; width:100%; height:auto; }
+    .has-price-art .price-duration,
+    .has-price-art .price-value,
+    .has-price-art .btn-label {
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip-path:inset(50%);
+      white-space:nowrap;
+    }
+    .preview-pricing .price-card.has-price-art .btn {
+      position:absolute;
+      inset:auto 12% 8%;
+      width:auto;
+      height:20%;
+      min-height:44px;
+      margin:0;
+      padding:0;
+      border:0;
+      border-radius:999px;
+      background:transparent;
+    }
+    .preview-pricing .price-card.has-price-art .btn:hover { background:transparent; }
+    .preview-pricing .price-card.has-price-art .btn:focus-visible {
+      outline:2px solid var(--branco-polar);
+      outline-offset:2px;
+      box-shadow:0 0 0 5px var(--dourado-contraste);
+    }
+
   </style>
   <link rel="stylesheet" href="/assets/css/botoes-audiovisual.css">
   <script src="/assets/js/botoes-audiovisual.js" defer></script>
@@ -950,82 +1054,15 @@
     </nav>
 
     <!-- =====================================
-         APRESENTAÇÃO COMERCIAL
-         ===================================== -->
-
-    <section class="intro"
-             aria-labelledby="introTitle">
-
-      <h2 id="introTitle">
-        Produção audiovisual
-      </h2>
-
-      <p>
-        Produção de vídeos comerciais com roteiro,
-        recursos visuais de inteligência artificial
-        e edição para apresentar seus produtos,
-        serviços e estabelecimentos.
-      </p>
-
-      <div class="essentials"
-           aria-label="Informações comerciais essenciais">
-
-        <div class="essential">
-
-          <span aria-hidden="true">✓</span>
-
-          1 a 3 dias úteis
-
-        </div>
-
-        <div class="essential">
-
-          <span aria-hidden="true">✓</span>
-
-          2 rodadas de revisão
-
-        </div>
-
-        <div class="essential">
-
-          <span aria-hidden="true">✓</span>
-
-          Pagamento via Pix
-
-        </div>
-
-        <div class="essential">
-
-          <span aria-hidden="true">✓</span>
-
-          Entrega digital
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- =====================================
          VALORES E DURAÇÕES APROVADOS
          ===================================== -->
 
-    <section class="content-panel"
+    <section class="preview-pricing"
              id="precos"
              aria-labelledby="pricingTitle">
 
-      <div class="panel-heading">
-
-        <h2 id="pricingTitle">
-          Valores e durações
-        </h2>
-
-        <p>
-          Escolha a duração do seu vídeo comercial.
-          Preços fixos, independentemente do tamanho
-          da sua empresa.
-        </p>
-
+      <div class="preview-heading">
+        <h2 id="pricingTitle">Valores e durações</h2>
       </div>
 
       <div class="prices-grid">
@@ -1033,6 +1070,7 @@
         <!-- 15 SEGUNDOS -->
 
         <article class="price-card">
+          <img class="price-art" src="/assets/img/cards/videos/card-videos-15s.svg" width="600" height="600" alt="" decoding="async" hidden>
 
           <h3 class="price-duration">
             15 segundos
@@ -1042,17 +1080,13 @@
             R$ 30,00
           </p>
 
-          <p class="price-unit">
-            Por vídeo
-          </p>
-
           <a class="btn"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Contratar vídeo de 15 segundos por 30 reais">
 
-            Contratar ↗
+            <span class="btn-label">Contratar ↗</span>
 
           </a>
 
@@ -1061,6 +1095,7 @@
         <!-- 30 SEGUNDOS -->
 
         <article class="price-card">
+          <img class="price-art" src="/assets/img/cards/videos/card-videos-30s.svg" width="600" height="600" alt="" decoding="async" hidden>
 
           <h3 class="price-duration">
             30 segundos
@@ -1070,17 +1105,13 @@
             R$ 60,00
           </p>
 
-          <p class="price-unit">
-            Por vídeo
-          </p>
-
           <a class="btn"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Contratar vídeo de 30 segundos por 60 reais">
 
-            Contratar ↗
+            <span class="btn-label">Contratar ↗</span>
 
           </a>
 
@@ -1089,6 +1120,7 @@
         <!-- 1 MINUTO -->
 
         <article class="price-card">
+          <img class="price-art" src="/assets/img/cards/videos/card-videos-1min.svg" width="600" height="600" alt="" decoding="async" hidden>
 
           <h3 class="price-duration">
             1 minuto
@@ -1098,17 +1130,13 @@
             R$ 100,00
           </p>
 
-          <p class="price-unit">
-            Por vídeo
-          </p>
-
           <a class="btn"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Contratar vídeo de 1 minuto por 100 reais">
 
-            Contratar ↗
+            <span class="btn-label">Contratar ↗</span>
 
           </a>
 
@@ -1117,6 +1145,7 @@
         <!-- 2 MINUTOS -->
 
         <article class="price-card">
+          <img class="price-art" src="/assets/img/cards/videos/card-videos-2min.svg" width="600" height="600" alt="" decoding="async" hidden>
 
           <h3 class="price-duration">
             2 minutos
@@ -1126,17 +1155,13 @@
             R$ 180,00
           </p>
 
-          <p class="price-unit">
-            Por vídeo
-          </p>
-
           <a class="btn"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Contratar vídeo de 2 minutos por 180 reais">
 
-            Contratar ↗
+            <span class="btn-label">Contratar ↗</span>
 
           </a>
 
@@ -1144,79 +1169,16 @@
 
       </div>
 
-    </section>
-
-    <!-- =====================================
-         CONDIÇÕES INICIAIS
-         ===================================== -->
-
-    <section class="content-panel conditions"
-             id="condicoes"
-             aria-labelledby="conditionsTitle">
-
-      <div class="panel-heading">
-
-        <h2 id="conditionsTitle">
-          Condições iniciais
-        </h2>
-
+      <div class="preview-terms" aria-labelledby="termsTitle">
+        <h3 id="termsTitle">Para planejar seu vídeo</h3>
+        <ul>
+          <li>1 a 3 dias úteis</li>
+          <li>2 rodadas de revisão</li>
+          <li>Pagamento via Pix</li>
+          <li>Entrega digital</li>
+        </ul>
+        <a href="/videos03.html">Perguntas e respostas</a>
       </div>
-
-      <div class="conditions-grid">
-
-        <div class="condition">
-
-          <h3>
-            Pagamento e início da produção
-          </h3>
-
-          <p>
-            O pagamento é realizado antecipadamente
-            por meio do Pix, após o alinhamento das
-            condições comerciais.
-
-            O prazo de produção começa após a confirmação
-            do pagamento e o recebimento dos materiais
-            necessários.
-          </p>
-
-        </div>
-
-        <div class="condition">
-
-          <h3>
-            Formato e revisões
-          </h3>
-
-          <p>
-            O formato horizontal (16:9) ou vertical (9:16)
-            é definido durante a contratação.
-
-            As duas rodadas de revisão contemplam ajustes
-            dentro da proposta contratada.
-          </p>
-
-        </div>
-
-      </div>
-
-      <p class="conditions-note">
-
-        Consulte
-
-        <a href="/videos.html#incluso">
-          o que está incluso
-        </a>
-
-        e os demais
-
-        <a href="/videos.html#duvidas">
-          esclarecimentos
-        </a>
-
-        antes da contratação.
-
-      </p>
 
     </section>
 
@@ -1233,10 +1195,7 @@
         Contrate seu vídeo comercial
       </h2>
 
-      <p>
-        Escolha a duração desejada e entre em contato
-        para desenvolvermos seu projeto.
-      </p>
+
 
       <a class="btn btn-primary"
          href="https://wa.me/message/FHWOVDSQ3AKCO1"
@@ -1359,5 +1318,17 @@
 
 
 
+
+  <script>
+    document.querySelectorAll('.price-card .price-art').forEach((art) => {
+      const showArt = () => {
+        if (!art.naturalWidth) return;
+        art.closest('.price-card').classList.add('has-price-art');
+        art.hidden = false;
+      };
+      if (art.complete) showArt();
+      else art.addEventListener('load', showArt, { once: true });
+    });
+  </script>
 </body>
 </html>
