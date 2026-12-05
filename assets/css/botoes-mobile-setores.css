@@ -1,46 +1,52 @@
-/* Botões de Design e Sites: os SVGs são exclusivos da navegação móvel. */
-.mobile-art-nav .mobile-art-nav__art { display:none; }
-@media (max-width:850px) {
-  .mobile-art-nav a { position:relative; isolation:isolate; }
-  .mobile-art-nav .mobile-art-nav__art {
-    position:absolute;
-    inset:0;
-    display:grid;
-    place-items:center;
-    pointer-events:none;
-  }
-  .mobile-art-nav__art img {
-    grid-area:1 / 1;
-    display:block;
-    width:100%;
-    height:auto;
-    max-height:100%;
-    object-fit:contain;
-    opacity:0;
-  }
-  .mobile-art-nav a.is-art-normal:not([aria-current]) .mobile-art-nav__normal,
-  .mobile-art-nav a.is-art-hover[aria-current="page"] .mobile-art-nav__hover,
-  .mobile-art-nav a.is-art-hover:is(:active,:focus-visible,.is-art-pressed) .mobile-art-nav__hover {
+/* Navegação vetorial responsiva de Design e Sites. */
+.mobile-art-nav { --sector-art-aspect:3 / 2; }
+@media (min-width:851px) {
+  .mobile-art-nav { --sector-art-aspect:15 / 4; }
+}
+.mobile-art-nav a { position:relative; isolation:isolate; }
+.mobile-art-nav .mobile-art-nav__art {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+}
+.mobile-art-nav__art picture {
+  grid-area:1 / 1;
+  display:block;
+  width:100%;
+  min-width:0;
+}
+.mobile-art-nav__art img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:100%;
+  object-fit:contain;
+  opacity:0;
+}
+.mobile-art-nav a.is-art-normal:not([aria-current]) .mobile-art-nav__normal,
+.mobile-art-nav a.is-art-hover[aria-current="page"] .mobile-art-nav__hover,
+.mobile-art-nav a.is-art-hover:is(:active,:focus-visible,.is-art-pressed) .mobile-art-nav__hover {
+  opacity:1;
+}
+.mobile-art-nav a:is(.is-art-normal:not([aria-current]),.is-art-hover[aria-current="page"],.is-art-hover:is(:active,:focus-visible,.is-art-pressed)) {
+  aspect-ratio:var(--sector-art-aspect);
+  border-color:transparent;
+  background:transparent;
+  box-shadow:none;
+}
+.mobile-art-nav a:is(.is-art-normal:not([aria-current]),.is-art-hover[aria-current="page"],.is-art-hover:is(:active,:focus-visible,.is-art-pressed)) .mobile-art-nav__label {
+  opacity:0;
+}
+.mobile-art-nav a.is-art-hover:is(:active,:focus-visible,.is-art-pressed):not([aria-current]) .mobile-art-nav__hover {
+  filter:drop-shadow(0 0 3px rgba(212,175,55,.45));
+}
+@media (hover:hover) and (pointer:fine) {
+  .mobile-art-nav a.is-art-hover:not([aria-current]):hover .mobile-art-nav__hover {
     opacity:1;
-  }
-  .mobile-art-nav a:is(.is-art-normal:not([aria-current]),.is-art-hover[aria-current="page"],.is-art-hover:is(:active,:focus-visible,.is-art-pressed)) {
-    aspect-ratio:3 / 2;
-    border-color:transparent;
-    background:transparent;
-    box-shadow:none;
-  }
-  .mobile-art-nav a:is(.is-art-normal:not([aria-current]),.is-art-hover[aria-current="page"],.is-art-hover:is(:active,:focus-visible,.is-art-pressed)) .mobile-art-nav__label {
-    opacity:0;
-  }
-  .mobile-art-nav a.is-art-hover:is(:active,:focus-visible,.is-art-pressed):not([aria-current]) .mobile-art-nav__hover {
     filter:drop-shadow(0 0 3px rgba(212,175,55,.45));
   }
-  @media (hover:hover) and (pointer:fine) {
-    .mobile-art-nav a.is-art-hover:not([aria-current]):hover .mobile-art-nav__hover {
-      opacity:1;
-      filter:drop-shadow(0 0 3px rgba(212,175,55,.45));
-    }
-    .mobile-art-nav a.is-art-hover:not([aria-current]):hover { background:transparent; }
-    .mobile-art-nav a.is-art-hover:not([aria-current]):hover .mobile-art-nav__label { opacity:0; }
-  }
+  .mobile-art-nav a.is-art-hover:not([aria-current]):hover { background:transparent; }
+  .mobile-art-nav a.is-art-hover:not([aria-current]):hover .mobile-art-nav__label { opacity:0; }
 }

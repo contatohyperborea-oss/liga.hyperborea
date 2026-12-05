@@ -5,7 +5,6 @@
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const links = Array.from(navs).flatMap(nav => Array.from(nav.querySelectorAll('a')));
   function loadArt() {
-    if (!mobile.matches) return;
     for (const link of links) {
       for (const image of link.querySelectorAll('[data-art-src]')) {
         if (image.hasAttribute('src')) continue;
@@ -14,6 +13,8 @@
           if (image.naturalWidth > 0) link.classList.add(ready);
         });
         image.addEventListener('error', () => link.classList.remove(ready));
+        const desktop = image.parentElement.querySelector('source[data-desktop-srcset]');
+        if (desktop) desktop.srcset = desktop.dataset.desktopSrcset;
         image.src = image.dataset.artSrc;
       }
     }
@@ -37,5 +38,4 @@
     });
   }
   loadArt();
-  mobile.addEventListener('change', loadArt);
 })();
