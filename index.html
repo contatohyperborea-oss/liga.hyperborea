@@ -1059,6 +1059,20 @@
 
     @media (min-width:851px) {
 
+      /* Molduras das descrições abaixo dos banners, só no desktop. */
+      .services-grid .service-copy {
+        max-width:290px;
+        padding:clamp(12px,1.3vw,18px);
+        border:1px solid #b58c43;
+        border-radius:8px;
+        background:var(--marmore-grego) url("/assets/img/marmore-grego-teste.svg") center / 480px repeat;
+      }
+
+      .services-grid .service-copy .service-tags {
+        margin-top:auto;
+        margin-bottom:0;
+      }
+
       .welcome-media {
         padding:30px 0;
       }
