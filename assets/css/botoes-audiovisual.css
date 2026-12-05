@@ -56,3 +56,15 @@
       }
     }
 
+    /* As artes horizontais de desktop ficam no mesmo espaço dos estados móveis. */
+    .sector-nav-responsive .sector-nav-states picture {
+      grid-area:1 / 1;
+      min-width:0;
+    }
+
+    @media (min-width:851px) {
+      .sector-nav-responsive .sector-nav-states {
+        width:100%;
+        max-width:600px;
+      }
+    }
