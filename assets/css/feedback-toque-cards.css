@@ -1,0 +1,24 @@
+@media (max-width:850px) {
+  #precos .test-card.has-art > .test-card-art,
+  #precos .price-card.has-price-art > .price-art {
+    transition:transform 120ms ease-out, filter 120ms ease-out;
+  }
+
+  #precos .test-card.has-art.is-card-pressed > .test-card-art,
+  #precos .price-card.has-price-art.is-card-pressed > .price-art {
+    transform:scale(.98);
+    filter:drop-shadow(0 0 7px rgba(212, 175, 55, .72));
+  }
+}
+
+@media (max-width:850px) and (prefers-reduced-motion:reduce) {
+  #precos .test-card.has-art > .test-card-art,
+  #precos .price-card.has-price-art > .price-art {
+    transition:none;
+  }
+
+  #precos .test-card.has-art.is-card-pressed > .test-card-art,
+  #precos .price-card.has-price-art.is-card-pressed > .price-art {
+    transform:none;
+  }
+}
