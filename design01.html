@@ -1561,6 +1561,44 @@
       border:0;
     }
 
+    /* A arte ocupa o card inteiro; a descrição em HTML fica como alternativa. */
+    .design-art-copy { display:contents; }
+    .design-card-art { display:none; }
+    .service-card.has-design-art {
+      padding:0;
+      background:none;
+      border:0;
+      align-self:start;
+    }
+    .service-card.has-design-art .design-art-copy {
+      display:block;
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      overflow:hidden;
+      clip-path:inset(50%);
+      white-space:nowrap;
+    }
+    .service-card.has-design-art .btn,
+    .service-card.has-design-art .btn:hover {
+      display:block;
+      min-height:0;
+      margin:0;
+      padding:0;
+      border:0;
+      border-radius:8px;
+      background:transparent;
+    }
+    .service-card.has-design-art .design-art-label { display:none; }
+    .service-card.has-design-art .design-card-art {
+      display:block;
+      width:100%;
+      height:auto;
+      aspect-ratio:8 / 9;
+      object-fit:contain;
+    }
+
   </style>
   <link rel="stylesheet" href="/assets/css/marmore-e-menu.css">
   <link rel="stylesheet" href="/assets/css/botoes-mobile-setores.css?v=desktop1">
@@ -1680,6 +1718,7 @@
         <!-- LOGOTIPO -->
 
         <article class="service-card" id="logotipo">
+          <div class="design-art-copy">
 
           <span class="service-type">
             01 / MARCA
@@ -1699,15 +1738,15 @@
           <p class="service-unit">
             Por logotipo
           </p>
+          </div>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Contratar logotipo por 50 reais">
-
-            Contratar ↗
-
+            <span class="design-art-label">Contratar ↗</span>
+            <img class="design-card-art" src="/assets/img/cards/design/card-design-logotipo.svg" alt="" width="640" height="720" decoding="async">
           </a>
 
         </article>
@@ -1715,6 +1754,7 @@
         <!-- BANNER -->
 
         <article class="service-card" id="banner">
+          <div class="design-art-copy">
 
           <span class="service-type">
             02 / DIGITAL
@@ -1735,15 +1775,15 @@
           <p class="service-unit">
             Por banner
           </p>
+          </div>
 
           <a class="btn btn-outline"
              href="https://wa.me/message/FHWOVDSQ3AKCO1"
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Contratar banner por 30 reais">
-
-            Contratar ↗
-
+            <span class="design-art-label">Contratar ↗</span>
+            <img class="design-card-art" src="/assets/img/cards/design/card-design-banner.svg" alt="" width="640" height="720" decoding="async">
           </a>
 
         </article>
@@ -1993,6 +2033,14 @@
     (() => {
 
       "use strict";
+
+      document.querySelectorAll(".design-card-art").forEach(image => {
+        const displayArt = () => {
+          if (image.naturalWidth > 0) image.closest(".service-card").classList.add("has-design-art");
+        };
+        image.addEventListener("load", displayArt, { once:true });
+        if (image.complete) displayArt();
+      });
 
       /* ======================================
          01 — ANO AUTOMÁTICO
