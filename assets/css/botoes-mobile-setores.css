@@ -50,3 +50,22 @@
   .mobile-art-nav a.is-art-hover:not([aria-current]):hover { background:transparent; }
   .mobile-art-nav a.is-art-hover:not([aria-current]):hover .mobile-art-nav__label { opacity:0; }
 }
+
+/* Artes em HTML: mantenha o espaço e o estado corretos desde o primeiro quadro. */
+.mobile-art-nav.has-static-art a:not(.is-art-fallback) {
+  aspect-ratio:var(--sector-art-aspect);
+  border-color:transparent;
+  background:transparent;
+  box-shadow:none;
+}
+.mobile-art-nav.has-static-art a:not(.is-art-fallback) .mobile-art-nav__label { opacity:0; }
+.mobile-art-nav.has-static-art a:not(.is-art-fallback):not([aria-current]) .mobile-art-nav__normal,
+.mobile-art-nav.has-static-art a:not(.is-art-fallback)[aria-current="page"] .mobile-art-nav__hover,
+.mobile-art-nav.has-static-art a:not(.is-art-fallback):not(.is-art-error-hover):is(:active,:focus-visible,.is-art-pressed) .mobile-art-nav__hover { opacity:1; }
+.mobile-art-nav.has-static-art a.is-art-fallback .mobile-art-nav__art { visibility:hidden; }
+.mobile-art-nav.has-static-art a:focus-visible { outline:2px solid #805400; outline-offset:3px; }
+@media (hover:hover) and (pointer:fine) {
+  .mobile-art-nav.has-static-art a:not(.is-art-fallback):not(.is-art-error-hover):not([aria-current]):hover .mobile-art-nav__hover { opacity:1; }
+}
+
+.mobile-art-nav.has-static-art a.is-art-fallback .mobile-art-nav__label{opacity:1;}

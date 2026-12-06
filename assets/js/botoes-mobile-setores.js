@@ -6,16 +6,31 @@
   const links = Array.from(navs).flatMap(nav => Array.from(nav.querySelectorAll('a')));
   function loadArt() {
     for (const link of links) {
-      for (const image of link.querySelectorAll('[data-art-src]')) {
-        if (image.hasAttribute('src')) continue;
-        const ready = 'is-art-' + image.dataset.artState;
-        image.addEventListener('load', () => {
-          if (image.naturalWidth > 0) link.classList.add(ready);
-        });
-        image.addEventListener('error', () => link.classList.remove(ready));
-        const desktop = image.parentElement.querySelector('source[data-desktop-srcset]');
-        if (desktop) desktop.srcset = desktop.dataset.desktopSrcset;
-        image.src = image.dataset.artSrc;
+      for (const image of link.querySelectorAll('[data-art-state]')) {
+        const state = image.dataset.artState;
+        const stateRequired = link.hasAttribute('aria-current') ? 'hover' : 'normal';
+        const success = () => {
+          if (image.naturalWidth <= 0) return;
+          link.classList.add('is-art-' + state);
+          link.classList.remove('is-art-error-' + state);
+          if (state === stateRequired) link.classList.remove('is-art-fallback');
+        };
+        const failure = () => {
+          link.classList.remove('is-art-' + state);
+          link.classList.add('is-art-error-' + state);
+          if (state === stateRequired) link.classList.add('is-art-fallback');
+        };
+        image.addEventListener('load', success);
+        image.addEventListener('error', failure);
+        if (image.hasAttribute('src')) {
+          if (image.complete) (image.naturalWidth > 0 ? success : failure)();
+          continue;
+        }
+        if (image.dataset.artSrc) {
+          const desktop = image.parentElement.querySelector('source[data-desktop-srcset]');
+          if (desktop) desktop.srcset = desktop.dataset.desktopSrcset;
+          image.src = image.dataset.artSrc;
+        }
       }
     }
   }
