@@ -934,6 +934,7 @@
   <link rel="stylesheet" href="/assets/css/marmore-e-menu.css">
   <link rel="stylesheet" href="/assets/css/feedback-toque-cards.css?v=1">
   <script src="/assets/js/feedback-toque-cards.js?v=1" defer></script>
+  <link rel="preload" as="image" href="/assets/img/cards/videos/card-videos-15s.svg" fetchpriority="high">
 </head>
 
 <body>
@@ -1099,8 +1100,8 @@
 
         <!-- 15 SEGUNDOS -->
 
-        <article class="price-card">
-          <img class="price-art" src="/assets/img/cards/videos/card-videos-15s.svg" width="600" height="600" alt="" decoding="async" hidden>
+        <article class="price-card has-price-art">
+          <img class="price-art" src="/assets/img/cards/videos/card-videos-15s.svg" width="600" height="600" alt="" fetchpriority="high">
 
           <h3 class="price-duration">
             15 segundos
@@ -1124,8 +1125,8 @@
 
         <!-- 30 SEGUNDOS -->
 
-        <article class="price-card">
-          <img class="price-art" src="/assets/img/cards/videos/card-videos-30s.svg" width="600" height="600" alt="" decoding="async" hidden>
+        <article class="price-card has-price-art">
+          <img class="price-art" src="/assets/img/cards/videos/card-videos-30s.svg" width="600" height="600" alt="">
 
           <h3 class="price-duration">
             30 segundos
@@ -1149,8 +1150,8 @@
 
         <!-- 1 MINUTO -->
 
-        <article class="price-card">
-          <img class="price-art" src="/assets/img/cards/videos/card-videos-1min.svg" width="600" height="600" alt="" decoding="async" hidden>
+        <article class="price-card has-price-art">
+          <img class="price-art" src="/assets/img/cards/videos/card-videos-1min.svg" width="600" height="600" alt="">
 
           <h3 class="price-duration">
             1 minuto
@@ -1174,8 +1175,8 @@
 
         <!-- 2 MINUTOS -->
 
-        <article class="price-card">
-          <img class="price-art" src="/assets/img/cards/videos/card-videos-2min.svg" width="600" height="600" alt="" decoding="async" hidden>
+        <article class="price-card has-price-art">
+          <img class="price-art" src="/assets/img/cards/videos/card-videos-2min.svg" width="600" height="600" alt="">
 
           <h3 class="price-duration">
             2 minutos
@@ -1320,14 +1321,13 @@
 
 
   <script>
-    document.querySelectorAll('.price-card .price-art').forEach((art) => {
-      const showArt = () => {
-        if (!art.naturalWidth) return;
-        art.closest('.price-card').classList.add('has-price-art');
-        art.hidden = false;
+    document.querySelectorAll(".price-art").forEach(image => {
+      const showFallback = () => {
+        image.hidden = true;
+        image.closest(".price-card").classList.remove("has-price-art");
       };
-      if (art.complete) showArt();
-      else art.addEventListener('load', showArt, { once: true });
+      image.addEventListener("error", showFallback, { once:true });
+      if (image.complete && !image.naturalWidth) showFallback();
     });
   </script>
 </body>

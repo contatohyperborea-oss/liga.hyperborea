@@ -2222,6 +2222,7 @@
   <script src="/assets/js/botoes-mobile-setores.js?v=instant1" defer></script>
   <link rel="stylesheet" href="/assets/css/feedback-toque-cards.css?v=1">
   <script src="/assets/js/feedback-toque-cards.js?v=1" defer></script>
+  <link rel="preload" as="image" href="/assets/img/cards/sites/card-sites-pagina.svg" fetchpriority="high">
 </head>
 
 <body>
@@ -2325,29 +2326,29 @@
         <p>Comece com o que precisa. Você pode ampliar seu site depois.</p>
       </header>
       <div class="test-grid">
-        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+        <a class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
           <div class="test-card-copy"><h3>Desenvolvimento de página</h3><strong>R$ 20</strong><p>Por página, com cores da marca e botões padrão.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-pagina.svg" alt="" width="640" height="720" decoding="async">
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-pagina.svg" alt="" width="640" height="720" fetchpriority="high">
         </a>
-        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+        <a class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
           <div class="test-card-copy"><h3>Inserção de conteúdo</h3><strong>R$ 2,50</strong><p>Por texto pronto ou vídeo por link, em site contratado com a HYPERBOREA.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-conteudo.svg" alt="" width="640" height="720" decoding="async">
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-conteudo.svg" alt="" width="640" height="720">
         </a>
-        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+        <a class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
           <div class="test-card-copy"><h3>Registro de domínio</h3><strong>R$ 50</strong><p>Por um ano, sujeito à disponibilidade do endereço.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dominio.svg" alt="" width="640" height="720" decoding="async">
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dominio.svg" alt="" width="640" height="720">
         </a>
-        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+        <a class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
           <div class="test-card-copy"><h3>Apontamento básico de DNS</h3><strong>R$ 15</strong><p>Configuração básica do domínio. Casos complexos sob orçamento.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dns.svg" alt="" width="640" height="720" decoding="async">
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dns.svg" alt="" width="640" height="720">
         </a>
-        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+        <a class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
           <div class="test-card-copy"><h3>Inserção de Imagens</h3><strong>R$ 2,50</strong><p>Por imagem pronta. Banners, logotipos, cards e botões.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-banner-imagem.svg" alt="" width="640" height="720" decoding="async">
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-banner-imagem.svg" alt="" width="640" height="720">
         </a>
-        <a class="test-card test-package-card" href="/sites02.html#presenca-digital">
+        <a class="test-card test-package-card has-art" href="/sites02.html#presenca-digital">
           <div class="test-card-copy"><h3>Site + Identidade Visual</h3><strong>R$ 320</strong><p>Pagamento único. Até 5 páginas. Ver o que inclui</p></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-completo.svg" alt="" width="640" height="720" decoding="async">
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-completo.svg" alt="" width="640" height="720">
         </a>
       </div>
       <nav class="test-choices" aria-label="Próximos passos">
@@ -3041,11 +3042,9 @@
       "use strict";
 
       document.querySelectorAll(".test-card-art").forEach(image => {
-        const displayArt = () => {
-          if (image.naturalWidth > 0) image.closest(".test-card").classList.add("has-art");
-        };
-        image.addEventListener("load", displayArt, { once: true });
-        if (image.complete) displayArt();
+        const showFallback = () => image.closest(".test-card").classList.remove("has-art");
+        image.addEventListener("error", showFallback, { once:true });
+        if (image.complete && !image.naturalWidth) showFallback();
       });
 
 
