@@ -1235,6 +1235,43 @@
 
     }
 
+
+    @media (min-width:851px) {
+      .card-stage { perspective:none; }
+      .motion-card { transform-style:flat; }
+      .motion-card::before,
+      .card-frame::before,
+      .card-frame::after { display:none; }
+
+      .card-link { border-radius:22px; }
+      .card-frame {
+        border:0;
+        border-radius:inherit;
+        background:none;
+        box-shadow:0 12px 24px #0003;
+        transform:none;
+        transition:transform 180ms ease-out;
+      }
+
+      .card-fallback { background:var(--area); }
+      .card-link:focus-visible .card-frame {
+        transform:translateY(-3px);
+        box-shadow:0 12px 24px #0003;
+      }
+    }
+
+    @media (min-width:851px) and (hover:hover) and (pointer:fine) {
+      .card-link:hover .card-frame {
+        transform:translateY(-4px) scale(1.025);
+        filter:none;
+        box-shadow:0 12px 24px #0003;
+      }
+    }
+
+    @media (min-width:851px) and (prefers-reduced-motion:reduce) {
+      .card-link:hover .card-frame,
+      .card-link:focus-visible .card-frame { transform:none; }
+    }
   </style>
   <link rel="stylesheet" href="/assets/css/marmore-e-menu.css">
 </head>
@@ -1983,9 +2020,58 @@
 
       if(!cards.length) return;
 
-      document.documentElement.classList.add(
-        "motion-enabled"
-      );
+      const desktopCards = window.matchMedia("(min-width:851px)");
+      const desktopAnimations = new Map();
+      const seenDesktopCards = new WeakSet();
+      const desktopObserver = "IntersectionObserver" in window && "animate" in Element.prototype
+        ? new IntersectionObserver((entries) => {
+            if(!desktopCards.matches || reduced.matches) return;
+
+            for(const entry of entries) {
+              if(!entry.isIntersecting) continue;
+
+              const card = entry.target;
+              desktopObserver.unobserve(card);
+              if(seenDesktopCards.has(card)) continue;
+              seenDesktopCards.add(card);
+
+              if(card.contains(document.activeElement)) continue;
+
+              const frame = card.querySelector(".card-frame");
+              const distance = card.dataset.direction === "right" ? 42 : -42;
+              const animation = frame.animate([
+                { transform:`translate(${distance}px, 8px) scale(.98)`, opacity:.7 },
+                { transform:"none", opacity:1 }
+              ], { duration:360, easing:"cubic-bezier(.2,.65,.3,1)" });
+
+              desktopAnimations.set(card, animation);
+              animation.finished.then(
+                () => desktopAnimations.delete(card),
+                () => desktopAnimations.delete(card)
+              );
+            }
+          }, { threshold:.22 })
+        : null;
+
+      function updateCardMode() {
+        desktopObserver?.disconnect();
+        desktopAnimations.forEach(animation => animation.cancel());
+        desktopAnimations.clear();
+        document.documentElement.classList.toggle("motion-enabled", !desktopCards.matches);
+
+        for(const card of cards) {
+          card.style.removeProperty("transform");
+          card.style.removeProperty("opacity");
+          states.delete(card);
+
+          if(desktopCards.matches && !seenDesktopCards.has(card)) {
+            desktopObserver?.observe(card);
+          }
+        }
+
+        lastTime = 0;
+        schedule();
+      }
 
       const clamp = (value,min,max) =>
         Math.max(min,Math.min(max,value));
@@ -2002,6 +2088,7 @@
       function render(now) {
 
         queued = false;
+        if(desktopCards.matches) return;
 
         const dt = lastTime
           ? Math.min(
@@ -2136,7 +2223,7 @@
 
       function schedule() {
 
-        if(!queued) {
+        if(!queued && !desktopCards.matches) {
 
           queued = true;
 
@@ -2168,7 +2255,8 @@
         () => window.location.reload()
       );
 
-      schedule();
+      desktopCards.addEventListener("change", updateCardMode);
+      updateCardMode();
 
     })();
 
