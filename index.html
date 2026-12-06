@@ -1966,6 +1966,8 @@
          ESTRUTURA ORIGINAL PRESERVADA
          ===================================== */
 
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
       if(
         reduced.matches ||
         !("requestAnimationFrame" in window)
