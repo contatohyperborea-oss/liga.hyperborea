@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "Hyperbórea — Agência Criativa",
+  "short_name": "Hyperbórea",
+  "description": "Vídeos comerciais, design e sites da Hyperbórea.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#081421",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/assets/img/pwa/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/pwa/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -7,6 +7,9 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="HYPERBOREA — criação de logotipos e identidade visual, vídeos comerciais e sites institucionais.">
 
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/img/pwa/icone-192.png">
+
   <title>HYPERBOREA — Agência Criativa</title>
 
   <link rel="icon"
@@ -2263,5 +2266,14 @@
 
   </script>
 
+  <script>
+    if ("serviceWorker" in navigator) {
+      const registerAppWorker = () => navigator.serviceWorker
+        .register("/sw.js", { updateViaCache: "none" })
+        .catch(error => console.warn("Hyperborea: não foi possível iniciar o app.", error));
+      if (document.readyState === "complete") registerAppWorker();
+      else window.addEventListener("load", registerAppWorker, { once: true });
+    }
+  </script>
 </body>
 </html>
