@@ -10,6 +10,15 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/pwa/icone-192.png">
 
+  <script>
+    let installPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      installPrompt = event;
+    });
+  </script>
+
   <title>HYPERBOREA — Agência Criativa</title>
 
   <link rel="icon"
@@ -1275,6 +1284,18 @@
       .card-link:hover .card-frame,
       .card-link:focus-visible .card-frame { transform:none; }
     }
+    .app-install { margin: 1rem 0 1.5rem; }
+    .app-install button {
+      padding: .65rem 1rem;
+      border: 1px solid currentColor;
+      border-radius: .4rem;
+      background: #F7AE08;
+      color: #000;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .app-install p { margin: .65rem 0 0; }
   </style>
   <link rel="stylesheet" href="/assets/css/marmore-e-menu.css">
   <link rel="stylesheet" href="/assets/css/libre-baskerville-titulos.css">
@@ -1380,6 +1401,13 @@
             Conheça nossa apresentação audiovisual.
             Aperte o play para assistir.
           </p>
+
+          <div class="app-install" id="app-install" hidden>
+            <button type="button" aria-controls="app-install-help" aria-expanded="false">
+              Instalar Hyperborea
+            </button>
+            <p id="app-install-help" hidden></p>
+          </div>
 
           <div class="video-shell"
                id="welcomeVideoShell">
@@ -2267,6 +2295,61 @@
   </script>
 
   <script>
+    const installPanel = document.getElementById("app-install");
+    const installButton = installPanel.querySelector("button");
+    const installHelp = document.getElementById("app-install-help");
+    const standalone = window.matchMedia("(display-mode: standalone)");
+    const appleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const android = /Android/i.test(navigator.userAgent);
+    let installed = false;
+
+    function updateInstallPanel() {
+      installPanel.hidden = installed || standalone.matches || navigator.standalone === true ||
+        !(appleMobile || android || installPrompt);
+    }
+
+    function showInstallHelp() {
+      installHelp.textContent = appleMobile
+        ? "No Safari, toque em Compartilhar, depois em Adicionar à Tela de Início. Se aparecer a opção Abrir como App da Web, ative-a e toque em Adicionar."
+        : "No Chrome, abra o menu ⋮ e toque em Instalar app ou Adicionar à tela inicial.";
+      installHelp.hidden = false;
+      installButton.setAttribute("aria-expanded", "true");
+    }
+
+    installButton.addEventListener("click", async () => {
+      if (!installPrompt) {
+        if (installHelp.hidden) showInstallHelp();
+        else {
+          installHelp.hidden = true;
+          installButton.setAttribute("aria-expanded", "false");
+        }
+        return;
+      }
+
+      const prompt = installPrompt;
+      installPrompt = null;
+      installButton.disabled = true;
+      try {
+        const { outcome } = await prompt.prompt();
+        if (outcome === "accepted") installed = true;
+      } catch {
+        showInstallHelp();
+      } finally {
+        installButton.disabled = false;
+        updateInstallPanel();
+      }
+    });
+
+    window.addEventListener("beforeinstallprompt", updateInstallPanel);
+    window.addEventListener("appinstalled", () => {
+      installed = true;
+      installPrompt = null;
+      updateInstallPanel();
+    });
+    standalone.addEventListener("change", updateInstallPanel);
+    updateInstallPanel();
+
     if ("serviceWorker" in navigator) {
       const registerAppWorker = () => navigator.serviceWorker
         .register("/sw.js", { updateViaCache: "none" })
