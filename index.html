@@ -329,7 +329,7 @@
 
     .welcome-slogan {
       max-width:30ch;
-      margin:0 auto 12px;
+      margin:0;
       color:#232323;
       font:600 clamp(1.32rem,3vw,2rem)/1.22 Georgia,serif;
       text-wrap:balance;
@@ -429,11 +429,9 @@
 
     .video-after {
       margin-top:12px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:15px;
-      flex-wrap:wrap;
+      display:grid;
+      justify-items:center;
+      gap:9px;
     }
 
     .video-after a {
@@ -1405,9 +1403,10 @@
             Conheça a HYPERBOREA
           </h1>
 
-          <p class="welcome-slogan">Um norte para a identidade visual da sua marca.</p>
-
-          <p class="video-intro">Aperte o play para assistir ao vídeo institucional.</p>
+          <p class="video-intro">
+            Conheça nossa apresentação audiovisual.
+            Aperte o play para assistir.
+          </p>
 
           <div class="app-install" id="app-install" hidden>
             <button type="button" aria-controls="app-install-help" aria-expanded="false">
@@ -1456,6 +1455,8 @@
               Sejam bem-vindos!
 
             </p>
+
+            <p class="welcome-slogan">Um norte para a identidade visual da sua marca.</p>
 
             <a href="https://youtu.be/cCJrxT0yjLk"
                target="_blank"
@@ -1840,7 +1841,7 @@
 
         © <span id="anoAtual">2026</span>
 
-        HYPERBOREA · Identidade, criatividade e futuro.
+        HYPERBOREA · Um norte para a identidade visual da sua marca.
 
       </div>
 
