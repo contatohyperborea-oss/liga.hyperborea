@@ -1892,7 +1892,7 @@
         <!-- POST DEMONSTRATIVO -->
 
         <article class="work-card"
-                 data-category="social">
+                 data-category="social" data-overview-hidden="true" hidden>
 
           <div class="work-art art-post">
 
@@ -1931,7 +1931,7 @@
         <!-- CARROSSEL DEMONSTRATIVO -->
 
         <article class="work-card"
-                 data-category="social">
+                 data-category="social" data-overview-hidden="true" hidden>
 
           <div class="work-art art-carousel">
 
@@ -2184,7 +2184,7 @@
 
           const visible =
             categoria === "todos"
-              ? !pendente
+              ? !pendente && card.dataset.overviewHidden !== "true"
               : categorias.includes(categoria);
 
           card.hidden = !visible;
