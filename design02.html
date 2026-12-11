@@ -1552,7 +1552,8 @@
       background:#081421;
     }
     .work-art-cards img {width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
-  </style>
+  .work-zoom{width:100%;border:0;cursor:zoom-in;font:inherit}.work-zoom:focus-visible{outline:2px solid #d4af37;outline-offset:-4px}.portfolio-lightbox{border:1px solid #d4af37;border-radius:12px;padding:12px;background:#fff;color:#111;max-width:94vw;max-height:94vh;width:min(900px,94vw);box-sizing:border-box}.portfolio-lightbox::backdrop{background:rgba(0,0,0,.82)}.portfolio-lightbox img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}.portfolio-lightbox button{display:block;margin:0 0 8px auto;padding:8px 14px;cursor:pointer;border:1px solid #aaa;border-radius:6px;background:#fff;color:#111}.portfolio-lightbox p{text-align:center;margin:8px 0 0;color:#111}
+</style>
   <link rel="stylesheet" href="/assets/css/marmore-e-menu.css">
   <link rel="stylesheet" href="/assets/css/botoes-mobile-setores.css?v=instant1">
   <script src="/assets/js/botoes-mobile-setores.js?v=instant1" defer></script>
@@ -1774,7 +1775,7 @@
         <article class="work-card"
                  data-category="logotipo identidade">
 
-          <div class="work-art art-marajoara">
+          <button type="button" class="work-art art-marajoara work-zoom" aria-label="Ampliar logotipo">
 
             <img
               src="/assets/img/realizacoes/logo-marajoara-oficial.svg"
@@ -1782,7 +1783,7 @@
               loading="lazy"
               decoding="async">
 
-          </div>
+          </button>
 
           <div class="work-caption">
 
@@ -1806,7 +1807,7 @@
         <article class="work-card"
                  data-category="logotipo identidade">
 
-          <div class="work-art art-hyperborea">
+          <button type="button" class="work-art art-hyperborea work-zoom" aria-label="Ampliar logotipo">
 
             <img src="/assets/img/realizacoes/logo-hyperborea-oficial-completo.svg"
                  alt="Logotipo oficial da HYPERBOREA"
@@ -1814,7 +1815,7 @@
                  loading="lazy"
                  decoding="async">
 
-          </div>
+          </button>
 
           <div class="work-caption">
 
@@ -1837,14 +1838,14 @@
         <article class="work-card"
                  data-category="logotipo identidade">
 
-          <div class="work-art art-marajoara" style="background:#fff">
+          <button type="button" class="work-art art-marajoara work-zoom" style="background:#fff" aria-label="Ampliar logotipo">
 
             <img src="/assets/img/realizacoes/logo-dr-luis-marcos.svg"
                  alt="Logotipo do Dr. Luís Marcos — Odontologia"
                  loading="lazy"
                  decoding="async">
 
-          </div>
+          </button>
 
           <div class="work-caption">
 
@@ -2069,9 +2070,9 @@
         </article>
 
         <article class="work-card" data-category="informativo">
-          <a class="work-art work-art-informativo" href="https://www.marajoara3.com.br/jornal.html" aria-label="Ver as edições do Jornal Marajoara III">
+          <button type="button" class="work-art work-art-informativo work-zoom" aria-label="Ampliar capa do jornal">
             <img src="/assets/img/realizacoes/jornal-marajoara-02-thumb.webp" alt="Capa da segunda edição do Jornal Marajoara III" loading="lazy" decoding="async">
-          </a>
+          </button>
           <div class="work-caption">
             <span class="work-category">PROJETO · INFORMATIVO</span>
             <h3>Jornal Marajoara III</h3>
@@ -2316,5 +2317,9 @@
 
   </script>
 
+<dialog class="portfolio-lightbox" id="portfolioLightbox" aria-label="Visualização ampliada"><button type="button" id="portfolioClose">Fechar ×</button><img id="portfolioImage" alt=""><p id="portfolioImageCaption"></p></dialog>
+<script>
+(()=>{const dialog=document.getElementById("portfolioLightbox"), image=document.getElementById("portfolioImage"), caption=document.getElementById("portfolioImageCaption"), close=document.getElementById("portfolioClose");document.querySelectorAll(".work-zoom").forEach(button=>button.addEventListener("click",()=>{const source=button.querySelector("img");image.src=source.currentSrc||source.src;image.alt=source.alt;caption.textContent=source.alt;dialog.showModal();close.focus()}));close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()}})})();
+</script>
 </body>
 </html>
