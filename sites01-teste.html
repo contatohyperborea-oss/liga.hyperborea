@@ -2215,7 +2215,61 @@
     @media (min-width:851px) {
       .test-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
     }
-  </style>
+  /* TESTE — menu horizontal estilo aplicativo, com identidade oficial */
+    #precos .service-menu-panel {
+      width:min(100%,680px); margin-inline:auto;
+      padding:clamp(12px,2.6vw,24px);
+      background:linear-gradient(155deg,#232323 0%,#151515 48%,#090909 100%);
+      border:1px solid #373737; border-radius:16px;
+      color:var(--branco-polar);
+    }
+    #precos .service-menu-list { display:grid; gap:12px; }
+    #precos .service-menu-item {
+      display:grid; grid-template-areas:"item"; width:100%; min-width:0;
+      min-height:48px; aspect-ratio:6/1; padding:0;
+      background:linear-gradient(135deg,#002161,#00102F);
+      color:var(--branco-polar); border:0; border-radius:8px;
+      overflow:hidden; text-align:left; cursor:pointer;
+      text-decoration:none; box-shadow:inset 0 0 0 1px rgba(198,131,1,.55);
+      transition:filter .16s ease;
+    }
+    #precos .service-menu-item:focus-visible { outline:2px solid var(--dourado-solar); outline-offset:4px; }
+    #precos .service-menu-item:hover { filter:brightness(1.07); }
+    #precos .service-menu-item:active { filter:brightness(.94); }
+    #precos .service-menu-fallback {
+      grid-area:item; display:flex; align-items:center; justify-content:space-between;
+      gap:8px; padding:5px clamp(12px,3vw,22px); min-width:0;
+    }
+    #precos .service-menu-fallback strong { display:block; font-size:clamp(.83rem,2.4vw,1.18rem); font-weight:650; line-height:1.18; }
+    #precos .service-menu-fallback small { display:block; margin-top:3px; font-size:clamp(.72rem,1.7vw,.92rem); color:var(--branco-polar); }
+    #precos .service-menu-arrow { color:var(--dourado-solar); font-size:1.5rem; line-height:1; }
+    #precos .service-menu-image { grid-area:item; width:100%; height:100%; object-fit:contain; align-self:center; }
+    #precos .service-menu-item.has-menu-art { background:transparent; box-shadow:none; border-radius:0; overflow:visible; }
+    #precos .service-menu-item.has-menu-art .service-menu-fallback { visibility:hidden; }
+    #precos .service-menu-contact {
+      margin-top:19px; color:#00102F;
+      background:var(--marmore-grego) url("/assets/img/marmore-grego-teste.svg") center / 600px auto;
+    }
+    #precos .service-menu-contact .service-menu-arrow { color:#002161; }
+    #precos .service-menu-contact.has-menu-art { background:transparent; }
+    .service-menu-dialog { width:min(90vw,360px); border:1px solid var(--dourado-radar); padding:24px; background:var(--marmore-grego); color:var(--preto); }
+    .service-menu-dialog::backdrop { background:#0009; }
+    .service-menu-dialog p { margin:12px 0 18px; line-height:1.55; }
+    .service-menu-dialog button { background:#002161; color:var(--branco-polar); border:0; padding:10px 18px; }
+    @media(max-width:570px) {
+      #precos { padding-inline:0; }
+      #precos .service-menu-panel { padding:12px; }
+      #precos .service-menu-list { gap:10px; }
+    }
+    @media(prefers-reduced-motion:reduce) { #precos .service-menu-item { transition:none; } }
+
+  
+#precos .service-menu-contact { scroll-margin-top:95px; }
+#precos .service-menu-dialog h2 { color:var(--preto); }
+#precos .service-menu-dialog-contact { display:block; background:#002161; color:#FEF9EF; padding:12px 14px; margin-bottom:12px; text-align:center; border-radius:5px; }
+#precos .service-menu-dialog form button { background:transparent; color:#00102F; border:1px solid #00102F; }
+
+</style>
   <link rel="stylesheet" href="/assets/css/libre-baskerville-titulos.css">
 </head>
 
@@ -2319,36 +2373,19 @@
         <h2 id="pricingTitle">Valores e ofertas</h2>
         <p>Comece com o que precisa. Você pode ampliar seu site depois.</p>
       </header>
-      <div class="test-grid">
-        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
-          <div class="test-card-copy"><h3>Desenvolvimento de página</h3><strong>R$ 20</strong><p>Por página, com cores da marca e botões padrão.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-pagina.svg" alt="" width="640" height="720" decoding="async">
-        </a>
-        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
-          <div class="test-card-copy"><h3>Inserção de conteúdo</h3><strong>R$ 5</strong><p>Por item pronto: logotipo, texto ou vídeo via streaming.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-conteudo.svg" alt="" width="640" height="720" decoding="async">
-        </a>
-        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
-          <div class="test-card-copy"><h3>Registro de domínio</h3><strong>R$ 50</strong><p>Por um ano, sujeito à disponibilidade do endereço.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dominio.svg" alt="" width="640" height="720" decoding="async">
-        </a>
-        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
-          <div class="test-card-copy"><h3>Apontamento básico de DNS</h3><strong>R$ 15</strong><p>Configuração básica do domínio. Casos complexos sob orçamento.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dns.svg" alt="" width="640" height="720" decoding="async">
-        </a>
-        <a class="test-card" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
-          <div class="test-card-copy"><h3>Inserção de banner ou imagem</h3><strong>R$ 5</strong><p>Por banner ou imagem fornecida por você.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-banner-imagem.svg" alt="" width="640" height="720" decoding="async">
-        </a>
-        <a class="test-card test-package-card" href="/sites02-teste.html#presenca-digital">
-          <div class="test-card-copy"><h3>Site completo</h3><strong>R$ 320</strong><p>Pagamento único. Ver o que está incluso ↗</p></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-completo.svg" alt="" width="640" height="720" decoding="async">
-        </a>
-      </div>
-      <nav class="test-choices" aria-label="Próximos passos">
-        <a href="/design01.html"><strong>Personalize seu site</strong><span>Se preferir, criamos pra você.</span></a>
-      </nav>
-    </section>
+      <div class="service-menu-panel"><nav class="service-menu-list" aria-label="Serviços de Sites">
+<button class="service-menu-item" type="button" data-service-title="Desenvolvimento de página" data-service-price="R$ 20,00 por página" data-service-description="Por página, com cores da marca e botões padrão." aria-label="Desenvolvimento de página — R$ 20,00 por página"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Desenvolvimento de página</strong><small>R$ 20,00 por página</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-pagina.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+<button class="service-menu-item" type="button" data-service-title="Inserção de conteúdo" data-service-price="R$ 5,00 por item" data-service-description="Por item pronto: logotipo, texto ou vídeo via streaming." aria-label="Inserção de conteúdo — R$ 5,00 por item"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Inserção de conteúdo</strong><small>R$ 5,00 por item</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-conteudo.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+<button class="service-menu-item" type="button" data-service-title="Registro de domínio" data-service-price="R$ 50,00 por ano" data-service-description="Por um ano, sujeito à disponibilidade do endereço." aria-label="Registro de domínio — R$ 50,00 por ano"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Registro de domínio</strong><small>R$ 50,00 por ano</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-dominio.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+<button class="service-menu-item" type="button" data-service-title="Apontamento básico de DNS" data-service-price="R$ 15,00" data-service-description="Configuração básica do domínio. Casos complexos sob orçamento." aria-label="Apontamento básico de DNS — R$ 15,00"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Apontamento básico de DNS</strong><small>R$ 15,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-dns.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+<button class="service-menu-item" type="button" data-service-title="Inserção de banner ou imagem" data-service-price="R$ 5,00 por item" data-service-description="Por banner ou imagem fornecida pelo cliente." aria-label="Inserção de banner ou imagem — R$ 5,00 por item"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Inserção de banner ou imagem</strong><small>R$ 5,00 por item</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-imagem.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+<a class="service-menu-item" href="/sites02-teste.html#presenca-digital" aria-label="Site completo — R$ 320,00"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Site completo</strong><small>R$ 320,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-completo.svg" width="1200" height="200" alt="" decoding="async" hidden></a>
+<button class="service-menu-item" type="button" data-service-title="Cards para site" data-service-price="A partir de R$ 20,00" data-service-description="Criação de card para site, por card." aria-label="Cards para site — A partir de R$ 20,00"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Cards para site</strong><small>A partir de R$ 20,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-card.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+<button class="service-menu-item" type="button" data-service-title="Botões para site" data-service-price="A partir de R$ 10,00" data-service-description="Criação de botão para site, por botão." aria-label="Botões para site — A partir de R$ 10,00"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Botões para site</strong><small>A partir de R$ 10,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-botao.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+<button class="service-menu-item" type="button" data-service-title="Favicon e ícones" data-service-price="A partir de R$ 10,00" data-service-description="Criação do ícone da aba do navegador e dos ícones do app, por conjunto." aria-label="Favicon e ícones — A partir de R$ 10,00"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Favicon e ícones</strong><small>A partir de R$ 10,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-favicon.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+</nav><a id="contato" class="service-menu-item service-menu-contact" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Fale com a HYPERBOREA pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><strong>Fale com a HYPERBOREA</strong><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-contato.svg" width="1200" height="200" alt="" decoding="async" hidden></a></div>
+ <dialog class="service-menu-dialog" id="service-menu-dialog" aria-labelledby="service-menu-dialog-title"><h2 id="service-menu-dialog-title"></h2><p id="service-menu-dialog-price"></p><p id="service-menu-dialog-description"></p><a class="service-menu-dialog-contact" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">Contatar pelo WhatsApp ↗</a><form method="dialog"><button type="submit">Fechar</button></form></dialog>
+</section>
 
   </main>
 
@@ -2460,5 +2497,6 @@
 
 </script>
 
+<script>(()=>{const dialog=document.getElementById("service-menu-dialog");document.querySelectorAll(".service-menu-image").forEach(img=>{const ready=()=>{if(!img.naturalWidth)return;img.hidden=false;img.closest(".service-menu-item").classList.add("has-menu-art");};img.addEventListener("load",ready);if(img.complete)ready();});document.querySelectorAll("[data-service-title]").forEach(button=>button.addEventListener("click",()=>{document.getElementById("service-menu-dialog-title").textContent=button.dataset.serviceTitle;document.getElementById("service-menu-dialog-price").textContent=button.dataset.servicePrice;document.getElementById("service-menu-dialog-description").textContent=button.dataset.serviceDescription;dialog.showModal();}));})();</script>
 </body>
                               </html>

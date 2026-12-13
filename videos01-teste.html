@@ -919,7 +919,61 @@
       box-shadow:0 0 0 5px var(--dourado-contraste);
     }
 
-  </style>
+  /* TESTE — menu horizontal estilo aplicativo, com identidade oficial */
+    #precos .service-menu-panel {
+      width:min(100%,680px); margin-inline:auto;
+      padding:clamp(12px,2.6vw,24px);
+      background:linear-gradient(155deg,#232323 0%,#151515 48%,#090909 100%);
+      border:1px solid #373737; border-radius:16px;
+      color:var(--branco-polar);
+    }
+    #precos .service-menu-list { display:grid; gap:12px; }
+    #precos .service-menu-item {
+      display:grid; grid-template-areas:"item"; width:100%; min-width:0;
+      min-height:48px; aspect-ratio:6/1; padding:0;
+      background:linear-gradient(135deg,#005B33,#002B19);
+      color:var(--branco-polar); border:0; border-radius:8px;
+      overflow:hidden; text-align:left; cursor:pointer;
+      text-decoration:none; box-shadow:inset 0 0 0 1px rgba(198,131,1,.55);
+      transition:filter .16s ease;
+    }
+    #precos .service-menu-item:focus-visible { outline:2px solid var(--dourado-solar); outline-offset:4px; }
+    #precos .service-menu-item:hover { filter:brightness(1.07); }
+    #precos .service-menu-item:active { filter:brightness(.94); }
+    #precos .service-menu-fallback {
+      grid-area:item; display:flex; align-items:center; justify-content:space-between;
+      gap:8px; padding:5px clamp(12px,3vw,22px); min-width:0;
+    }
+    #precos .service-menu-fallback strong { display:block; font-size:clamp(.83rem,2.4vw,1.18rem); font-weight:650; line-height:1.18; }
+    #precos .service-menu-fallback small { display:block; margin-top:3px; font-size:clamp(.72rem,1.7vw,.92rem); color:var(--branco-polar); }
+    #precos .service-menu-arrow { color:var(--dourado-solar); font-size:1.5rem; line-height:1; }
+    #precos .service-menu-image { grid-area:item; width:100%; height:100%; object-fit:contain; align-self:center; }
+    #precos .service-menu-item.has-menu-art { background:transparent; box-shadow:none; border-radius:0; overflow:visible; }
+    #precos .service-menu-item.has-menu-art .service-menu-fallback { visibility:hidden; }
+    #precos .service-menu-contact {
+      margin-top:19px; color:#002B19;
+      background:var(--marmore-grego) url("/assets/img/marmore-grego-teste.svg") center / 600px auto;
+    }
+    #precos .service-menu-contact .service-menu-arrow { color:#005B33; }
+    #precos .service-menu-contact.has-menu-art { background:transparent; }
+    .service-menu-dialog { width:min(90vw,360px); border:1px solid var(--dourado-radar); padding:24px; background:var(--marmore-grego); color:var(--preto); }
+    .service-menu-dialog::backdrop { background:#0009; }
+    .service-menu-dialog p { margin:12px 0 18px; line-height:1.55; }
+    .service-menu-dialog button { background:#005B33; color:var(--branco-polar); border:0; padding:10px 18px; }
+    @media(max-width:570px) {
+      #precos { padding-inline:0; }
+      #precos .service-menu-panel { padding:12px; }
+      #precos .service-menu-list { gap:10px; }
+    }
+    @media(prefers-reduced-motion:reduce) { #precos .service-menu-item { transition:none; } }
+
+  
+#precos .service-menu-contact { scroll-margin-top:95px; }
+#precos .service-menu-dialog h2 { color:var(--preto); }
+#precos .service-menu-dialog-contact { display:block; background:#005B33; color:#FEF9EF; padding:12px 14px; margin-bottom:12px; text-align:center; border-radius:5px; }
+#precos .service-menu-dialog form button { background:transparent; color:#002B19; border:1px solid #002B19; }
+
+</style>
   <link rel="stylesheet" href="/assets/css/botoes-audiovisual.css">
   <script src="/assets/js/botoes-audiovisual.js" defer></script>
   <link rel="stylesheet" href="/assets/css/libre-baskerville-titulos.css">
@@ -1066,108 +1120,14 @@
         <h2 id="pricingTitle">Valores e durações</h2>
       </div>
 
-      <div class="prices-grid">
-
-        <!-- 15 SEGUNDOS -->
-
-        <article class="price-card">
-          <img class="price-art" src="/assets/img/cards/videos/card-videos-15s.svg" width="600" height="600" alt="" decoding="async" hidden>
-
-          <h3 class="price-duration">
-            15 segundos
-          </h3>
-
-          <p class="price-value">
-            R$ 30,00
-          </p>
-
-          <a class="btn"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar vídeo de 15 segundos por 30 reais">
-
-            <span class="btn-label">Contratar ↗</span>
-
-          </a>
-
-        </article>
-
-        <!-- 30 SEGUNDOS -->
-
-        <article class="price-card">
-
-          <h3 class="price-duration">
-            30 segundos
-          </h3>
-
-          <p class="price-value">
-            R$ 60,00
-          </p>
-
-          <a class="btn"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar vídeo de 30 segundos por 60 reais">
-
-            Contratar ↗
-
-          </a>
-
-        </article>
-
-        <!-- 1 MINUTO -->
-
-        <article class="price-card">
-
-          <h3 class="price-duration">
-            1 minuto
-          </h3>
-
-          <p class="price-value">
-            R$ 100,00
-          </p>
-
-          <a class="btn"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar vídeo de 1 minuto por 100 reais">
-
-            Contratar ↗
-
-          </a>
-
-        </article>
-
-        <!-- 2 MINUTOS -->
-
-        <article class="price-card">
-
-          <h3 class="price-duration">
-            2 minutos
-          </h3>
-
-          <p class="price-value">
-            R$ 180,00
-          </p>
-
-          <a class="btn"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar vídeo de 2 minutos por 180 reais">
-
-            Contratar ↗
-
-          </a>
-
-        </article>
-
-      </div>
-
-      <div class="preview-terms" aria-labelledby="termsTitle">
+      <div class="service-menu-panel"><nav class="service-menu-list" aria-label="Serviços de Vídeos">
+<button class="service-menu-item" type="button" data-service-title="Vídeo de 15 segundos" data-service-price="R$ 30,00" data-service-description="Produção de vídeo comercial de 15 segundos." aria-label="Vídeo de 15 segundos — R$ 30,00"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Vídeo de 15 segundos</strong><small>R$ 30,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/videos/menu-videos-15s.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+<button class="service-menu-item" type="button" data-service-title="Vídeo de 30 segundos" data-service-price="R$ 60,00" data-service-description="Produção de vídeo comercial de 30 segundos." aria-label="Vídeo de 30 segundos — R$ 60,00"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Vídeo de 30 segundos</strong><small>R$ 60,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/videos/menu-videos-30s.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+<button class="service-menu-item" type="button" data-service-title="Vídeo de 1 minuto" data-service-price="R$ 100,00" data-service-description="Produção de vídeo comercial de 1 minuto." aria-label="Vídeo de 1 minuto — R$ 100,00"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Vídeo de 1 minuto</strong><small>R$ 100,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/videos/menu-videos-1min.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+<button class="service-menu-item" type="button" data-service-title="Vídeo de 2 minutos" data-service-price="R$ 180,00" data-service-description="Produção de vídeo comercial de 2 minutos." aria-label="Vídeo de 2 minutos — R$ 180,00"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Vídeo de 2 minutos</strong><small>R$ 180,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/videos/menu-videos-2min.svg" width="1200" height="200" alt="" decoding="async" hidden></button>
+</nav><a id="contato" class="service-menu-item service-menu-contact" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Fale com a HYPERBOREA pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><strong>Fale com a HYPERBOREA</strong><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/videos/menu-videos-contato.svg" width="1200" height="200" alt="" decoding="async" hidden></a></div>
+ <dialog class="service-menu-dialog" id="service-menu-dialog" aria-labelledby="service-menu-dialog-title"><h2 id="service-menu-dialog-title"></h2><p id="service-menu-dialog-price"></p><p id="service-menu-dialog-description"></p><a class="service-menu-dialog-contact" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">Contatar pelo WhatsApp ↗</a><form method="dialog"><button type="submit">Fechar</button></form></dialog>
+<div class="preview-terms" aria-labelledby="termsTitle">
         <h3 id="termsTitle">Para planejar seu vídeo</h3>
         <ul>
           <li>1 a 3 dias úteis</li>
@@ -1185,31 +1145,7 @@
          PADRÃO PARA AS TRÊS PÁGINAS
          ===================================== -->
 
-    <section class="contact-panel"
-             id="contato"
-             aria-labelledby="contactTitle">
-
-      <h2 id="contactTitle">
-        Contrate seu vídeo comercial
-      </h2>
-
-
-
-      <a class="btn btn-primary"
-         href="https://wa.me/message/FHWOVDSQ3AKCO1"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <img src="/assets/img/whats-icon.svg"
-             alt=""
-             width="27"
-             height="27">
-
-        Contatar pelo WhatsApp ↗
-
-      </a>
-
-    </section>
+    
 
   </main>
 
@@ -1328,5 +1264,6 @@
       else art.addEventListener('load', showArt, { once: true });
     });
   </script>
+<script>(()=>{const dialog=document.getElementById("service-menu-dialog");document.querySelectorAll(".service-menu-image").forEach(img=>{const ready=()=>{if(!img.naturalWidth)return;img.hidden=false;img.closest(".service-menu-item").classList.add("has-menu-art");};img.addEventListener("load",ready);if(img.complete)ready();});document.querySelectorAll("[data-service-title]").forEach(button=>button.addEventListener("click",()=>{document.getElementById("service-menu-dialog-title").textContent=button.dataset.serviceTitle;document.getElementById("service-menu-dialog-price").textContent=button.dataset.servicePrice;document.getElementById("service-menu-dialog-description").textContent=button.dataset.serviceDescription;dialog.showModal();}));})();</script>
 </body>
 </html>
