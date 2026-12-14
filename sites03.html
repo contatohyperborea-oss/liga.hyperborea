@@ -2899,7 +2899,8 @@
   'use strict';
   const phone='5519999371521';
   const short='https://wa.me/message/FHWOVDSQ3AKCO1';
-  const makeLink=(subject)=>'https://wa.me/'+phone+'?text='+encodeURIComponent(subject ? 'Olá, HYPERBOREA! Tenho interesse em '+subject+' e gostaria de saber mais sobre esse serviço.' : 'Olá, HYPERBOREA! Gostaria de conversar sobre os serviços da agência.');
+  const interestIn=(subject)=>/^(o|a|os|as)\s/.test(subject) ? 'n'+subject : 'em '+subject;
+  const makeLink=(subject)=>'https://wa.me/'+phone+'?text='+encodeURIComponent(subject ? 'Olá, HYPERBOREA! Tenho interesse '+interestIn(subject)+' e gostaria de saber mais sobre esse serviço.' : 'Olá, HYPERBOREA! Gostaria de conversar sobre os serviços da agência.');
   const clean=s=>(s||'').replace(/\\s+/g,' ').trim().replace(/[↗→]+$/,'').trim();
   const title=el=>clean(el?.querySelector('h3,h2,.service-name,.work-category')?.textContent || el?.querySelector('img[alt]')?.alt || el?.getAttribute('aria-label') || '');
   const subjectFor=el=>{
