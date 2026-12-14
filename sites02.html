@@ -2411,6 +2411,8 @@ q('#trialCopy').onclick=async()=>{try{await navigator.clipboard.writeText(summar
     return '';
   };
   function setLink(a){
+    // Estes dois links já contêm o modelo, os itens e o total montados pelo simulador.
+    if (a.id === 'trialContact' || a.id === 'trialPackageContact') return;
     const href=a.getAttribute('href')||'';
     if(!href.includes('wa.me/message/FHWOVDSQ3AKCO1') && !href.startsWith('https://wa.me/'+phone+'?text='))return;
     a.href=makeLink(subjectFor(a));
