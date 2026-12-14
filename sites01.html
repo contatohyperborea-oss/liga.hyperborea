@@ -2271,6 +2271,28 @@
     #precos .service-menu-list .service-menu-arrow { color:#CDAF47; }
     #precos .service-menu-list .service-menu-item:focus-visible { outline-color:#CDAF47; }
 
+
+    /* Catálogo responsivo: cards originais no desktop, menu SVG no mobile. */
+    @media (max-width:850px) {
+      #precos .desktop-service-catalog { display:none !important; }
+    }
+    @media (min-width:851px) {
+      #precos .service-menu-panel { display:none !important; }
+      /* Valores novos: exibe texto atual sem reutilizar SVG com valor antigo. */
+      #precos .test-card.updated-desktop-price {
+        background:linear-gradient(145deg,#002161,#00102F);
+        color:#FFEED3; border:1px solid #CDAF47; text-align:center;
+        align-content:center;
+      }
+      #precos .updated-desktop-price h3, #precos .updated-desktop-price strong {color:#FFEED3}
+      #precos .updated-desktop-price .test-card-copy {gap:14px}
+      #precos .updated-desktop-price .test-card-action {
+        position:static;width:auto;height:auto;padding:9px;
+        overflow:visible;clip-path:none;white-space:normal;
+        color:#FFEED3;border:1px solid #CDAF47;
+      }
+    }
+
 </style>
   <link rel="stylesheet" href="/assets/css/marmore-e-menu.css">
   <link rel="stylesheet" href="/assets/css/botoes-mobile-setores.css?v=instant1">
@@ -2394,6 +2416,35 @@
         <h2 id="pricingTitle">Valores e ofertas</h2>
         <p>Comece com o que precisa. Você pode ampliar seu site depois.</p>
       </header>
+      <div class="test-grid desktop-service-catalog">
+        <a id="desktop-pagina" class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Desenvolvimento de página</h3><strong>R$ 20</strong><p>Por página, com cores da marca e botões padrão.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-pagina.svg" alt="" width="640" height="720" loading="lazy">
+        </a>
+        <a id="desktop-insercao-conteudo" class="test-card updated-desktop-price" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Inserção de conteúdo</h3><strong>R$ 3,00</strong><p>Por texto pronto ou vídeo por link, em site contratado com a HYPERBOREA.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          
+        </a>
+        <a id="desktop-dominio" class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Registro de domínio</h3><strong>R$ 50</strong><p>Por um ano, sujeito à disponibilidade do endereço.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dominio.svg" alt="" width="640" height="720">
+        </a>
+        <a id="desktop-dns" class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Apontamento básico de DNS</h3><strong>R$ 15</strong><p>Configuração básica do domínio. Casos complexos sob orçamento.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dns.svg" alt="" width="640" height="720">
+        </a>
+        <a id="desktop-insercao-imagens" class="test-card updated-desktop-price" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
+          <div class="test-card-copy"><h3>Inserção de banner ou imagem</h3><strong>R$ 5,00</strong><p>Por imagem pronta. Banners, logotipos, cards e botões.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
+          
+        </a>
+        <a id="desktop-site-completo" class="test-card test-package-card has-art" href="/sites02.html#presenca-digital">
+          <div class="test-card-copy"><h3>Site + Identidade Visual</h3><strong>R$ 320</strong><p>Pagamento único. Até 5 páginas. Ver o que inclui</p></div>
+          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-completo.svg" alt="" width="640" height="720">
+        </a>
+      </div>
+      <nav class="test-choices desktop-service-catalog" id="desktop-personalize" aria-label="Próximos passos">
+        <a href="/design01.html"><strong>Personalize seu site</strong><span>Se preferir, criamos pra você.</span></a>
+      </nav>
       <div class="service-menu-panel"><nav class="service-menu-list" aria-label="Serviços de Sites">
 <a class="service-menu-item" id="pagina" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Desenvolvimento de página — R$ 20,00 por página — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Desenvolvimento de página</strong><small>R$ 20,00 por página</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-pagina.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
 <a class="service-menu-item" id="insercao-conteudo" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Inserção de conteúdo — R$ 3,00 por item — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Inserção de conteúdo</strong><small>R$ 3,00 por item</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-conteudo.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
@@ -3090,6 +3141,17 @@
     (() => {
 
       "use strict";
+
+      const desktopServiceHash = () => {
+        if (!window.matchMedia("(min-width:851px)").matches || !location.hash) return;
+        const id = location.hash.slice(1);
+        const card = document.getElementById("desktop-" + id)
+          || (["cards","botoes","favicon"].includes(id) ? document.getElementById("desktop-personalize") : null);
+        if (card) card.scrollIntoView({block:"start"});
+      };
+      window.addEventListener("hashchange", desktopServiceHash);
+      window.addEventListener("load", desktopServiceHash, {once:true});
+
 
       // Carrega as artes SVG; preserva os textos acessíveis se uma arte falhar.
       document.querySelectorAll(".service-menu-image").forEach(img => {
