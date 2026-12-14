@@ -2964,5 +2964,63 @@
 
   </script>
 
+
+<!-- HYPERBOREA: atendimento contextual por WhatsApp (14/12/2026) -->
+<script>
+(()=>{
+  'use strict';
+  const phone='5519999371521';
+  const short='https://wa.me/message/FHWOVDSQ3AKCO1';
+  const makeLink=(subject)=>'https://wa.me/'+phone+'?text='+encodeURIComponent(subject ? 'Olá, HYPERBOREA! Tenho interesse em '+subject+' e gostaria de saber mais sobre esse serviço.' : 'Olá, HYPERBOREA! Gostaria de conversar sobre os serviços da agência.');
+  const clean=s=>(s||'').replace(/\\s+/g,' ').trim().replace(/[↗→]+$/,'').trim();
+  const title=el=>clean(el?.querySelector('h3,h2,.service-name,.work-category')?.textContent || el?.querySelector('img[alt]')?.alt || el?.getAttribute('aria-label') || '');
+  const subjectFor=el=>{
+    const card=el.closest('.service-card,.price-card,.video-card,.work-card,.model-card,.custom-card,.demo-card');
+    if(card){
+      const t=title(card);
+      if(t) return 'o serviço ou exemplo de '+t;
+    }
+    const menu=el.closest('.service-menu-item');
+    if(menu){const t=clean(menu.getAttribute('aria-label')||menu.textContent).split('—')[0];if(t)return 'o serviço de '+t;}
+    const label=clean(el.getAttribute('aria-label')||'');
+    if(label && /contratar|solicitar/i.test(label)) return label.replace(/^(contratar|solicitar)[:\\s]*/i,'o serviço de ');
+    return '';
+  };
+  function setLink(a){
+    const href=a.getAttribute('href')||'';
+    if(!href.includes('wa.me/message/FHWOVDSQ3AKCO1') && !href.startsWith('https://wa.me/'+phone+'?text='))return;
+    a.href=makeLink(subjectFor(a));
+    a.target='_blank';a.rel='noopener noreferrer';
+  }
+  function init(){
+    document.querySelectorAll('a[href*="wa.me/message/FHWOVDSQ3AKCO1"]').forEach(setLink);
+    // O portfólio continua ampliável; o contato adicional identifica o exemplo escolhido.
+    document.querySelectorAll('.work-card').forEach(card=>{
+      if(card.querySelector('.hb-contact'))return;
+      const a=document.createElement('a');a.className='hb-contact';a.href=makeLink('um projeto semelhante a '+title(card));
+      a.target='_blank';a.rel='noopener noreferrer';a.textContent='Consultar projeto pelo WhatsApp ↗';
+      a.style.cssText='display:inline-block;margin:10px 14px 14px;padding:9px 12px;border:1px solid currentColor;border-radius:8px;font-size:.8rem;text-decoration:none';
+      (card.querySelector('.work-caption')||card).appendChild(a);
+    });
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a');
+    if(a && (a.getAttribute('href')||'').includes('wa.me/')){
+      if(a.classList.contains('hb-contact')) a.href=makeLink('um projeto semelhante a '+title(a.closest('.work-card')));
+      else setLink(a);
+      return;
+    }
+    if(e.target.closest('button,a,input,select,textarea,[role="button"],.work-zoom,.thumb'))return;
+    const card=e.target.closest('.service-card,.price-card,.video-card');
+    if(!card)return;
+    // Não interferir com demonstrações, formulários ou calculadoras.
+    if(card.closest('form')||card.querySelector('input,select,textarea'))return;
+    const s=title(card);if(!s)return;
+    window.open(makeLink('o serviço de '+s),'_blank','noopener,noreferrer');
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 </body>
 </html>
