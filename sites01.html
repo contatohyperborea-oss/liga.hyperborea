@@ -2216,7 +2216,62 @@
     }
     .production-deep-link:not(:target) {display:none}
     .production-deep-link {scroll-margin-top:100px}
-  </style>
+  /* Menu horizontal de serviços — identidade oficial */
+    #precos .service-menu-panel {
+      width:min(100%,680px); margin-inline:auto;
+      padding:clamp(12px,2.6vw,24px);
+      background:linear-gradient(155deg,#232323 0%,#151515 48%,#090909 100%);
+      border:1px solid #373737; border-radius:16px;
+      color:var(--branco-polar);
+    }
+    #precos .service-menu-list { display:grid; gap:12px; }
+    #precos .service-menu-item {
+      display:grid; grid-template-areas:"item"; width:100%; min-width:0;
+      min-height:48px; aspect-ratio:6/1; padding:0;
+      background:linear-gradient(135deg,#002161,#00102F);
+      color:var(--branco-polar); border:0; border-radius:8px;
+      overflow:hidden; text-align:left; cursor:pointer;
+      text-decoration:none; box-shadow:inset 0 0 0 1px rgba(198,131,1,.55);
+      transition:filter .16s ease;
+    }
+    #precos .service-menu-item:focus-visible { outline:2px solid var(--dourado-solar); outline-offset:4px; }
+    #precos .service-menu-item:hover { filter:brightness(1.07); }
+    #precos .service-menu-item:active { filter:brightness(.94); }
+    #precos .service-menu-fallback {
+      grid-area:item; display:flex; align-items:center; justify-content:space-between;
+      gap:8px; padding:5px clamp(12px,3vw,22px); min-width:0;
+    }
+    #precos .service-menu-fallback strong { display:block; font-size:clamp(.83rem,2.4vw,1.18rem); font-weight:650; line-height:1.18; }
+    #precos .service-menu-fallback small { display:block; margin-top:3px; font-size:clamp(.72rem,1.7vw,.92rem); color:var(--branco-polar); }
+    #precos .service-menu-arrow { color:var(--dourado-solar); font-size:1.5rem; line-height:1; }
+    #precos .service-menu-image { grid-area:item; width:100%; height:100%; object-fit:contain; align-self:center; }
+    #precos .service-menu-item.has-menu-art { background:transparent; box-shadow:none; border-radius:0; overflow:visible; }
+    #precos .service-menu-item.has-menu-art .service-menu-fallback { visibility:hidden; }
+    #precos .service-menu-contact {
+      margin-top:19px; color:#00102F;
+      background:var(--marmore-grego) url("/assets/img/marmore-grego-teste.svg") center / 600px auto;
+    }
+    #precos .service-menu-contact .service-menu-arrow { color:#002161; }
+    #precos .service-menu-contact.has-menu-art { background:transparent; }
+    @media(max-width:570px) {
+      #precos { padding-inline:0; }
+      #precos .service-menu-panel { padding:12px; }
+      #precos .service-menu-list { gap:10px; }
+    }
+    @media(prefers-reduced-motion:reduce) { #precos .service-menu-item { transition:none; } }
+
+  
+#precos .service-menu-contact { scroll-margin-top:95px; }
+
+
+    /* Cores aprovadas para botões de serviço; contato em mármore preservado. */
+    #precos .service-menu-list .service-menu-item,
+    #precos .service-menu-list .service-menu-fallback strong,
+    #precos .service-menu-list .service-menu-fallback small { color:#FFEED3; }
+    #precos .service-menu-list .service-menu-arrow { color:#CDAF47; }
+    #precos .service-menu-list .service-menu-item:focus-visible { outline-color:#CDAF47; }
+
+</style>
   <link rel="stylesheet" href="/assets/css/marmore-e-menu.css">
   <link rel="stylesheet" href="/assets/css/botoes-mobile-setores.css?v=instant1">
   <script src="/assets/js/botoes-mobile-setores.js?v=instant1" defer></script>
@@ -2339,36 +2394,19 @@
         <h2 id="pricingTitle">Valores e ofertas</h2>
         <p>Comece com o que precisa. Você pode ampliar seu site depois.</p>
       </header>
-      <div class="test-grid">
-        <a class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
-          <div class="test-card-copy"><h3>Desenvolvimento de página</h3><strong>R$ 20</strong><p>Por página, com cores da marca e botões padrão.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-pagina.svg" alt="" width="640" height="720" fetchpriority="high">
-        </a>
-        <a class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
-          <div class="test-card-copy"><h3>Inserção de conteúdo</h3><strong>R$ 2,50</strong><p>Por texto pronto ou vídeo por link, em site contratado com a HYPERBOREA.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-conteudo.svg" alt="" width="640" height="720">
-        </a>
-        <a class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
-          <div class="test-card-copy"><h3>Registro de domínio</h3><strong>R$ 50</strong><p>Por um ano, sujeito à disponibilidade do endereço.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dominio.svg" alt="" width="640" height="720">
-        </a>
-        <a class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
-          <div class="test-card-copy"><h3>Apontamento básico de DNS</h3><strong>R$ 15</strong><p>Configuração básica do domínio. Casos complexos sob orçamento.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-dns.svg" alt="" width="640" height="720">
-        </a>
-        <a class="test-card has-art" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer">
-          <div class="test-card-copy"><h3>Inserção de Imagens</h3><strong>R$ 2,50</strong><p>Por imagem pronta. Banners, logotipos, cards e botões.</p><span class="test-card-action">Contatar pelo WhatsApp</span></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-insercao-banner-imagem.svg" alt="" width="640" height="720">
-        </a>
-        <a class="test-card test-package-card has-art" href="/sites02.html#presenca-digital">
-          <div class="test-card-copy"><h3>Site + Identidade Visual</h3><strong>R$ 320</strong><p>Pagamento único. Até 5 páginas. Ver o que inclui</p></div>
-          <img class="test-card-art" src="/assets/img/cards/sites/card-sites-completo.svg" alt="" width="640" height="720">
-        </a>
-      </div>
-      <nav class="test-choices" aria-label="Próximos passos">
-        <a href="/design01.html"><strong>Personalize seu site</strong><span>Se preferir, criamos pra você.</span></a>
-      </nav>
-    </section>
+      <div class="service-menu-panel"><nav class="service-menu-list" aria-label="Serviços de Sites">
+<a class="service-menu-item" id="pagina" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Desenvolvimento de página — R$ 20,00 por página — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Desenvolvimento de página</strong><small>R$ 20,00 por página</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-pagina.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
+<a class="service-menu-item" id="insercao-conteudo" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Inserção de conteúdo — R$ 3,00 por item — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Inserção de conteúdo</strong><small>R$ 3,00 por item</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-conteudo.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
+<a class="service-menu-item" id="dominio" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Registro de domínio — R$ 50,00 por ano — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Registro de domínio</strong><small>R$ 50,00 por ano</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-dominio.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
+<a class="service-menu-item" id="dns" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Apontamento básico de DNS — R$ 15,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Apontamento básico de DNS</strong><small>R$ 15,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-dns.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
+<a class="service-menu-item" id="insercao-imagens" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Inserção de banner ou imagem — R$ 5,00 por item — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Inserção de banner ou imagem</strong><small>R$ 5,00 por item</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-imagem.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
+<a class="service-menu-item" id="site-completo" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Site completo — R$ 320,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Site completo</strong><small>R$ 320,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-completo.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
+<a class="service-menu-item" id="cards" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Cards para site — A partir de R$ 20,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Cards para site</strong><small>A partir de R$ 20,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-card.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
+<a class="service-menu-item" id="botoes" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Botões para site — A partir de R$ 10,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Botões para site</strong><small>A partir de R$ 10,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-botao.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
+<a class="service-menu-item" id="favicon" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Favicon e ícones — A partir de R$ 10,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Favicon e ícones</strong><small>A partir de R$ 10,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-favicon.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
+</nav><a class="service-menu-item service-menu-contact" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Fale com a HYPERBOREA pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><strong>Fale com a HYPERBOREA</strong><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-contato.svg" width="1200" height="200" alt="" decoding="async" hidden></a></div>
+
+      </section>
 
     <section class="content-panel production-deep-link"
              id="simulador"
@@ -2604,7 +2642,7 @@
 
         <p class="presence-old-price">
           Em serviços individuais:
-          <del>R$ 357,50</del>
+          <del>R$ 360,00</del>
         </p>
 
         <p class="presence-price">
@@ -2616,7 +2654,7 @@
         </p>
 
         <p class="presence-saving">
-          Economize R$ 37,50 — aproximadamente 10%
+          Economize R$ 40,00 — aproximadamente 11%
           em relação à contratação individual
           de todos os itens do comparativo.
         </p>
@@ -2773,7 +2811,7 @@
                 <tr><td>Três banners</td><td>R$ 90,00</td></tr>
                 <tr><td>Um logotipo vetorizado</td><td>R$ 50,00</td></tr>
                 <tr><td>Quatro elementos gráficos</td><td>R$ 40,00</td></tr>
-                <tr><td>Cinco inserções de texto</td><td>R$ 12,50</td></tr>
+                <tr><td>Cinco inserções de texto</td><td>R$ 15,00</td></tr>
                 <tr><td>Domínio por um ano</td><td>R$ 50,00</td></tr>
                 <tr><td>Apontamento do DNS</td><td>R$ 15,00</td></tr>
               </tbody>
@@ -2782,7 +2820,7 @@
 
                 <tr class="comparison-total">
                   <th scope="row">Total individual</th>
-                  <td>R$ 357,50</td>
+                  <td>R$ 360,00</td>
                 </tr>
 
                 <tr class="comparison-package">
@@ -2798,9 +2836,9 @@
 
               <small>Sua economia no comparativo</small>
 
-              <strong>R$ 37,50</strong>
+              <strong>R$ 40,00</strong>
 
-              <small>Aproximadamente 10% de economia</small>
+              <small>Aproximadamente 11% de economia</small>
 
             </div>
 
@@ -3053,6 +3091,18 @@
 
       "use strict";
 
+      // Carrega as artes SVG; preserva os textos acessíveis se uma arte falhar.
+      document.querySelectorAll(".service-menu-image").forEach(img => {
+        const ready = () => {
+          if (!img.naturalWidth) return;
+          img.hidden = false;
+          img.closest(".service-menu-item").classList.add("has-menu-art");
+        };
+        img.addEventListener("load", ready);
+        if (img.complete) ready();
+      });
+
+
       document.querySelectorAll(".test-card-art").forEach(image => {
         const showFallback = () => image.closest(".test-card").classList.remove("has-art");
         image.addEventListener("error", showFallback, { once:true });
@@ -3085,7 +3135,7 @@
         {
           id:"logotipos",
           nome:"Inserções de logotipo",
-          preco:2.5,
+          preco:3,
           minimo:0,
           quantidade:0
         },
@@ -3093,7 +3143,7 @@
         {
           id:"banners",
           nome:"Inserções de banner",
-          preco:2.5,
+          preco:5,
           minimo:0,
           quantidade:0
         },
@@ -3101,7 +3151,7 @@
         {
           id:"videos",
           nome:"Inserções de vídeo via streaming",
-          preco:2.5,
+          preco:3,
           minimo:0,
           quantidade:0
         },
@@ -3109,7 +3159,7 @@
         {
           id:"imagens",
           nome:"Inserções de imagem",
-          preco:2.5,
+          preco:5,
           minimo:0,
           quantidade:0
         },
@@ -3117,7 +3167,7 @@
         {
           id:"textos",
           nome:"Inserções de texto",
-          preco:2.5,
+          preco:3,
           minimo:0,
           quantidade:0
         },
