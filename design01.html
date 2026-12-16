@@ -1697,6 +1697,47 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/libre-baskerville-titulos.css">
+<style>
+/* Catálogo fosco: somente o painel de valores mobile. */
+@media(max-width:850px){
+#servicos .service-menu-panel.hb-matte-panel{
+ --hb-matte-base:var(--vinho);
+ --hb-matte-deep:var(--vinho-profundo);
+ --hb-matte-gold:#CDAF47;
+ --hb-matte-text:#FFEED3;
+ background:linear-gradient(155deg,#1D1D1D,#101010);border:1px solid #333;border-radius:16px;
+ padding:clamp(10px,3vw,22px);
+}
+#servicos .hb-matte-catalog{display:grid;gap:12px;}
+#servicos .hb-matte-group{min-width:0;margin:0;}
+#servicos .hb-matte-button{
+ display:grid;grid-template-columns:clamp(30px,9vw,54px) minmax(0,1fr) 14px;
+ align-items:center;gap:clamp(10px,3vw,20px);min-height:96px;
+ padding:clamp(12px,3vw,20px);width:100%;min-width:0;
+ color:var(--hb-matte-text);text-align:left;text-decoration:none;list-style:none;
+ background:var(--hb-matte-deep);
+ background:linear-gradient(112deg,color-mix(in srgb,var(--hb-matte-base) 60%,var(--hb-matte-deep)),var(--hb-matte-deep));
+ border:1px solid rgba(198,131,1,.40);border-radius:13px;
+ box-shadow:0 3px 8px rgba(0,0,0,.18);cursor:pointer;
+}
+#servicos .hb-matte-button::-webkit-details-marker{display:none;}
+#servicos .hb-matte-button::marker{content:"";}
+#servicos .hb-matte-icon{width:100%;height:auto;max-height:55px;color:var(--hb-matte-gold);}
+#servicos .hb-matte-copy{display:grid;gap:4px;min-width:0;padding-left:clamp(9px,2.5vw,18px);border-left:1px solid rgba(205,175,71,.62);}
+#servicos .hb-matte-price{color:var(--hb-matte-text);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.45rem,5.5vw,2.15rem);font-weight:600;line-height:1.05;white-space:nowrap;letter-spacing:-.025em;}
+#servicos .hb-matte-name{color:var(--hb-matte-text);font-size:clamp(.88rem,3.5vw,1.12rem);line-height:1.32;font-weight:550;overflow-wrap:anywhere;}
+#servicos .hb-matte-copy small{font-size:.72rem;line-height:1.3;color:var(--hb-matte-text);opacity:.86;}
+#servicos .hb-matte-arrow{color:var(--hb-matte-gold);font-size:1.5rem;line-height:1;text-align:center;}
+#servicos .hb-matte-group[open] .hb-matte-arrow{transform:rotate(90deg);}
+#servicos .hb-matte-options{display:grid;gap:6px;padding:7px 0 0;}
+#servicos .hb-matte-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;min-height:48px;background:#232323;color:var(--hb-matte-text);border:1px solid #414141;border-radius:8px;font-size:.91rem;line-height:1.35;}
+#servicos .hb-matte-option small{display:block;font-size:.73rem;opacity:.85;margin-top:3px;}
+#servicos .hb-matte-option>span:last-child{color:var(--hb-matte-gold);font-size:1.2rem;}
+#servicos .hb-matte-button:focus-visible,#servicos .hb-matte-option:focus-visible{outline:2px solid var(--hb-matte-gold);outline-offset:3px;}
+#servicos .hb-matte-button:active,#servicos .hb-matte-option:active{filter:brightness(.93);}
+#servicos .hb-matte-note{color:var(--hb-matte-text);font-size:.75rem;line-height:1.45;text-align:center;margin:12px 3px 0;opacity:.9;}
+}
+</style>
 </head>
 
 <body>
@@ -2001,16 +2042,15 @@
 
       </div>
 
-      <div class="service-menu-panel">
-        <nav class="service-menu-list" aria-label="Serviços de Design">
-          <a class="service-menu-item" id="logotipo" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Logotipo 2D — a partir de R$ 50,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Logotipo 2D</strong><small>A partir de R$ 50,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/design/logotipo.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-          <a class="service-menu-item" id="banner" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Banner digital — a partir de R$ 30,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Banner digital</strong><small>A partir de R$ 30,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/design/banner.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-          <a class="service-menu-item" id="cartao" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Cartão de visita — a partir de R$ 30,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Cartão de visita</strong><small>A partir de R$ 30,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/design/cartao.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-          <a class="service-menu-item" id="post" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Post individual — a partir de R$ 20,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Post individual</strong><small>A partir de R$ 20,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/design/post.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-          <a class="service-menu-item" id="carrossel" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Carrossel (5 posts) — a partir de R$ 80,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Carrossel (5 posts)</strong><small>A partir de R$ 80,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/design/carrossel.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-          <a class="service-menu-item" id="panfleto" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Informativo digital A4 — a partir de R$ 50,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Informativo digital A4</strong><small>A partir de R$ 50,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/design/panfleto.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-          <a class="service-menu-item" id="elemento" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Elementos gráficos — a partir de R$ 10,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Elementos gráficos</strong><small>A partir de R$ 10,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/design/elementos.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-        </nav>
+      <div class="service-menu-panel hb-matte-panel">
+        <nav class="service-menu-list hb-matte-catalog" aria-label="Serviços de Design por valor">
+  <details class="hb-matte-group"><summary class="hb-matte-button"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 12 4l9 13-9 7zM12 4v11"/><circle cx="12" cy="17" r="2"/><path d="M3 5h18M3 3v4M21 3v4"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 10,00</strong><span class="hb-matte-name">Elementos gráficos, botões para site, favicon e ícones</span><small>por elemento, botão ou conjunto</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options"><a class="hb-matte-option" id="elemento" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Elementos%20gr%C3%A1ficos." target="_blank" rel="noopener noreferrer"><span>Elementos gráficos<small>Por elemento</small></span><span aria-hidden="true">›</span></a><a class="hb-matte-option" id="botoes" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Bot%C3%B5es%20para%20site." target="_blank" rel="noopener noreferrer"><span>Botões para site<small>Por botão</small></span><span aria-hidden="true">›</span></a><a class="hb-matte-option" id="favicon" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Favicon%20e%20%C3%ADcones." target="_blank" rel="noopener noreferrer"><span>Favicon e ícones<small>Por conjunto</small></span><span aria-hidden="true">›</span></a></div></details>
+  <details class="hb-matte-group"><summary class="hb-matte-button"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="24" height="20" rx="3"/><circle cx="10" cy="9" r="2.5"/><path d="m3 20 8-7 5 4 5-6 5 5"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 20,00</strong><span class="hb-matte-name">Post individual · Cards para site</span><small>por arte ou card</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options"><a class="hb-matte-option" id="post" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Post%20individual." target="_blank" rel="noopener noreferrer"><span>Post individual<small>Por publicação visual</small></span><span aria-hidden="true">›</span></a><a class="hb-matte-option" id="cards" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Cards%20para%20site." target="_blank" rel="noopener noreferrer"><span>Cards para site<small>Por card</small></span><span aria-hidden="true">›</span></a></div></details>
+  <details class="hb-matte-group"><summary class="hb-matte-button"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="24" height="15" rx="2"/><path d="M7 3v3m14-3v3M6 16l5-4 4 4m3-5h5m-5 4h5"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 30,00</strong><span class="hb-matte-name">Banner digital · Cartão de visita</span><small>por arte ou banner</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options"><a class="hb-matte-option" id="banner" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Banner%20digital." target="_blank" rel="noopener noreferrer"><span>Banner digital<small>Para sites e divulgação digital</small></span><span aria-hidden="true">›</span></a><a class="hb-matte-option" id="cartao" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Cart%C3%A3o%20de%20visita." target="_blank" rel="noopener noreferrer"><span>Cartão de visita<small>Por arte</small></span><span aria-hidden="true">›</span></a></div></details>
+  <details class="hb-matte-group"><summary class="hb-matte-button"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="24" height="15" rx="2"/><path d="m5 8 17-5 2 5M6 17l5-5 4 5m3-4h5m-5 4h5"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 50,00</strong><span class="hb-matte-name">Logotipo profissional · Informativo digital A4</span><small>por logotipo ou arte</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options"><a class="hb-matte-option" id="logotipo" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Logotipo%20profissional." target="_blank" rel="noopener noreferrer"><span>Logotipo profissional<small>Por logotipo 2D vetorizado</small></span><span aria-hidden="true">›</span></a><a class="hb-matte-option" id="panfleto" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Informativo%20digital%20A4." target="_blank" rel="noopener noreferrer"><span>Informativo digital A4<small>Por arte digital</small></span><span aria-hidden="true">›</span></a></div></details>
+  <a class="hb-matte-button" id="carrossel" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Carrossel%20com%205%20posts." target="_blank" rel="noopener noreferrer"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="16" height="16" rx="2"/><path d="M9 4h15v16M3 10v12m7-4 4-5 4 4m-5 10h.1m3 0h.1m3 0h.1"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 80,00</strong><span class="hb-matte-name">Carrossel com 5 posts</span><small>por carrossel</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></a>
+</nav>
+<p class="hb-matte-note">Valores por serviço, não por pacote. Toque para escolher.</p>
         <a class="service-menu-item service-menu-contact" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Fale com a HYPERBOREA pelo WhatsApp">
           <span class="service-menu-fallback" aria-hidden="true"><strong>Fale com a HYPERBOREA</strong><span class="service-menu-arrow">›</span></span>
           <img class="service-menu-image" src="/assets/img/botoes/design/contato.svg" width="1200" height="200" alt="" decoding="async" hidden>
@@ -2220,6 +2260,7 @@
     return '';
   };
   function setLink(a){
+    if(a.closest('.hb-matte-catalog'))return;
     const href=a.getAttribute('href')||'';
     if(!href.includes('wa.me/message/FHWOVDSQ3AKCO1') && !href.startsWith('https://wa.me/'+phone+'?text='))return;
     a.href=makeLink(subjectFor(a));
@@ -2255,5 +2296,9 @@
 })();
 </script>
 
+<script>
+/* Mantém os atalhos antigos do catálogo mobile. */
+(()=>{const mq=matchMedia("(max-width:850px)");const reveal=()=>{if(!mq.matches||!location.hash)return;const id=location.hash.slice(1);const item=document.getElementById(id);if(!item||!item.closest(".hb-matte-catalog"))return;const group=item.closest("details");if(group)group.open=true;item.scrollIntoView({block:"nearest"});};window.addEventListener("hashchange",reveal);window.addEventListener("load",reveal,{once:true});})();
+</script>
 </body>
 </html>
