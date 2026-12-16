@@ -1738,6 +1738,55 @@
 #servicos .hb-matte-note{color:var(--hb-matte-text);font-size:.75rem;line-height:1.45;text-align:center;margin:12px 3px 0;opacity:.9;}
 }
 </style>
+<style>
+/* Bento Grid de valores — desktop somente. Artes futuras: dimensões em data-svg-width e data-svg-height. */
+@media (max-width:850px){#servicos .hb-bento-catalog,#servicos .hb-bento-note{display:none!important;}}
+@media (min-width:851px){
+#servicos .hb-bento-catalog{
+ --hb-bento-base:#810123;
+ --hb-bento-deep:#3C0F1E;
+ --hb-bento-gold:#CDAF47;
+ --hb-bento-text:#FEF9EF;
+ display:grid;grid-template-columns:minmax(0,548fr) minmax(0,248fr) minmax(0,548fr);
+ grid-template-rows:minmax(142px,auto) minmax(142px,auto) minmax(168px,auto);
+ gap:clamp(12px,1.72vw,24px);width:100%;max-width:1392px;margin-inline:auto;
+}
+#servicos .hb-bento-card{
+ min-width:0;position:relative;isolation:isolate;overflow:hidden;
+ display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(12px,1.6vw,24px);
+ padding:clamp(14px,1.8vw,26px);
+ color:var(--hb-bento-text);
+ border:1px solid rgba(198,131,1,.58);border-radius:12px;
+ background:var(--hb-bento-deep);
+ background:linear-gradient(125deg,color-mix(in srgb,var(--hb-bento-base) 75%,var(--hb-bento-deep)),var(--hb-bento-deep));
+ box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+#servicos .hb-bento-1{grid-column:1;grid-row:1 / 3;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;align-items:start;}
+#servicos .hb-bento-2{grid-column:2 / 4;grid-row:1;background:linear-gradient(125deg,#262426,#101010);}
+#servicos .hb-bento-3{grid-column:2 / 4;grid-row:2;}
+#servicos .hb-bento-4{grid-column:1 / 3;grid-row:3;background:linear-gradient(125deg,#262426,#101010);}
+#servicos .hb-bento-5{grid-column:3;grid-row:3;grid-template-columns:minmax(0,1fr);gap:10px;}
+#servicos .hb-bento-heading,#servicos .hb-bento-links{position:relative;z-index:1;min-width:0;}
+#servicos .hb-bento-heading h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1rem,1.45vw,1.35rem);line-height:1.2;color:var(--hb-bento-text);margin:0 0 9px;overflow-wrap:anywhere;}
+#servicos .hb-bento-price{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.85rem,3.15vw,3rem);line-height:1.04;letter-spacing:-.035em;white-space:nowrap;font-weight:600;color:var(--hb-bento-text);margin:0;}
+#servicos .hb-bento-unit{display:block;color:var(--hb-bento-gold);font-size:.76rem;margin-top:5px;}
+#servicos .hb-bento-ornament{position:absolute;z-index:0;right:-22px;top:-25px;width:clamp(110px,16vw,210px);height:auto;color:var(--hb-bento-gold);opacity:.15;pointer-events:none;}
+#servicos .hb-bento-links{display:grid;gap:0;border-left:1px solid rgba(205,175,71,.38);padding-left:clamp(10px,1.25vw,20px);}
+#servicos .hb-bento-1 .hb-bento-links,#servicos .hb-bento-5 .hb-bento-links{border-left:0;padding-left:0;border-top:1px solid rgba(205,175,71,.38);padding-top:6px;}
+#servicos .hb-bento-link{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:7px 0;color:var(--hb-bento-text);text-decoration:none;border-bottom:1px solid rgba(205,175,71,.18);}
+#servicos .hb-bento-link:last-child{border-bottom:0;}
+#servicos .hb-bento-link-copy{min-width:0;overflow-wrap:anywhere;}
+#servicos .hb-bento-link strong{display:block;font-size:clamp(.85rem,1.12vw,1.02rem);font-weight:650;line-height:1.25;color:var(--hb-bento-text);}
+#servicos .hb-bento-link small{display:block;font-size:clamp(.69rem,.85vw,.79rem);line-height:1.35;opacity:.9;margin-top:3px;}
+#servicos .hb-bento-link svg{width:17px;height:17px;flex:0 0 17px;color:var(--hb-bento-gold);}
+#servicos .hb-bento-link:hover strong{color:var(--hb-bento-gold);text-decoration:underline;text-underline-offset:3px;}
+#servicos .hb-bento-link:focus-visible{outline:2px solid var(--hb-bento-gold);outline-offset:3px;border-radius:3px;}
+#servicos .hb-bento-link:target{scroll-margin-top:110px;}
+#servicos .hb-bento-note{margin:14px 0 18px;text-align:center;font-size:.83rem;line-height:1.5;}
+#servicos .hb-bento-package{border-color:var(--hb-bento-gold);}
+}
+@media (min-width:1250px){#servicos .hb-bento-catalog{grid-template-rows:minmax(155px,auto) minmax(155px,auto) minmax(190px,auto);}}
+</style>
 </head>
 
 <body>
@@ -1849,200 +1898,70 @@
 
       </div>
 
-      <div class="service-grid desktop-service-catalog">
-
-        <article class="service-card has-design-art" id="desktop-logotipo">
-          <div class="design-art-copy">
-            <span class="service-type">01 / MARCA</span>
-            <h3>Logotipo profissional</h3>
-            <p class="service-description">Criação de logotipo 2D vetorizado para sua marca.</p>
-            <p class="service-price">R$ 50,00</p>
-            <p class="service-unit">Por logotipo</p>
-          </div>
-          <a class="btn btn-outline"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar: Logotipo profissional, 50 reais. Por logotipo. Criação de logotipo 2D vetorizado para sua marca.">
-            <span class="design-art-label">Contratar ↗</span>
-            <img class="design-card-art" src="/assets/img/cards/design/card-design-logotipo.svg" alt="" width="640" height="840" loading="lazy">
-          </a>
-        </article>
-
-
-        <article class="service-card has-design-art" id="desktop-banner">
-          <div class="design-art-copy">
-            <span class="service-type">02 / DIGITAL</span>
-            <h3>Banner digital</h3>
-            <p class="service-description">Criação de banner para destacar produtos, serviços ou campanhas.</p>
-            <p class="service-price">R$ 30,00</p>
-            <p class="service-unit">Por banner</p>
-          </div>
-          <a class="btn btn-outline"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar: Banner digital, 30 reais. Por banner. Criação de banner para destacar produtos, serviços ou campanhas.">
-            <span class="design-art-label">Contratar ↗</span>
-            <img class="design-card-art" src="/assets/img/cards/design/card-design-banner.svg" alt="" width="640" height="840">
-          </a>
-        </article>
-
-
-        <article class="service-card has-design-art" id="desktop-cartao">
-          <div class="design-art-copy">
-            <span class="service-type">03 / COMUNICAÇÃO</span>
-            <h3>Cartão de visita</h3>
-            <p class="service-description">Criação de cartão para apresentar sua marca e seus contatos.</p>
-            <p class="service-price">R$ 30,00</p>
-            <p class="service-unit">Por arte</p>
-          </div>
-          <a class="btn btn-outline"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar: Cartão de visita, 30 reais. Por arte. Criação de cartão para apresentar sua marca e seus contatos.">
-            <span class="design-art-label">Contratar ↗</span>
-            <img class="design-card-art" src="/assets/img/cards/design/card-design-cartao-visita.svg" alt="" width="640" height="840">
-          </a>
-        </article>
-
-
-        <article class="service-card has-design-art" id="desktop-post">
-          <div class="design-art-copy">
-            <span class="service-type">04 / REDES SOCIAIS</span>
-            <h3>Post individual</h3>
-            <p class="service-description">Criação de uma arte para divulgar sua marca nas redes sociais.</p>
-            <p class="service-price">R$ 20,00</p>
-            <p class="service-unit">Por publicação visual</p>
-          </div>
-          <a class="btn btn-outline"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar: Post individual, 20 reais. Por publicação visual. Criação de uma arte para divulgar sua marca nas redes sociais.">
-            <span class="design-art-label">Contratar ↗</span>
-            <img class="design-card-art" src="/assets/img/cards/design/card-design-post.svg" alt="" width="640" height="840">
-          </a>
-        </article>
-
-
-        <article class="service-card has-design-art" id="desktop-carrossel">
-          <div class="design-art-copy">
-            <span class="service-type">05 / REDES SOCIAIS</span>
-            <h3>Post carrossel</h3>
-            <p class="service-description">Sequência de cinco artes para apresentar uma ideia em etapas.</p>
-            <p class="service-price">R$ 80,00</p>
-            <p class="service-unit">Carrossel com 5 imagens</p>
-          </div>
-          <a class="btn btn-outline"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar: Post carrossel, 80 reais. Carrossel com 5 imagens. Sequência de cinco artes para apresentar uma ideia em etapas.">
-            <span class="design-art-label">Contratar ↗</span>
-            <img class="design-card-art" src="/assets/img/cards/design/card-design-carrossel.svg" alt="" width="640" height="840">
-          </a>
-        </article>
-
-
-        <article class="service-card has-design-art" id="desktop-panfleto">
-          <div class="design-art-copy">
-            <span class="service-type">06 / PUBLICIDADE</span>
-            <h3>Informativo digital A4</h3>
-            <p class="service-description">Criação de folheto digital para divulgar produtos, serviços ou avisos.</p>
-            <p class="service-price">R$ 50,00</p>
-            <p class="service-unit">Por arte digital A4</p>
-          </div>
-          <a class="btn btn-outline"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar: Informativo digital A4, 50 reais. Por arte digital A4. Criação de folheto digital para divulgar produtos, serviços ou avisos.">
-            <span class="design-art-label">Contratar ↗</span>
-            <img class="design-card-art" src="/assets/img/cards/design/card-design-panfleto-a4.svg" alt="" width="640" height="840">
-          </a>
-        </article>
-
-
-        <article class="service-card has-design-art" id="desktop-elemento">
-          <div class="design-art-copy">
-            <span class="service-type">07 / VETORIZAÇÃO</span>
-            <h3>Elementos gráficos</h3>
-            <p class="service-description">Criação de um ícone, símbolo ou ornamento em 2D.</p>
-            <p class="service-price">R$ 10,00</p>
-            <p class="service-unit">Por elemento</p>
-          </div>
-          <a class="btn btn-outline"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar: Elementos gráficos, 10 reais. Por elemento. Criação de um ícone, símbolo ou ornamento em 2D.">
-            <span class="design-art-label">Contratar ↗</span>
-            <img class="design-card-art" src="/assets/img/cards/design/card-design-elemento-grafico.svg" alt="" width="640" height="840">
-          </a>
-        </article>
-
-
-        <article class="service-card has-design-art" id="desktop-cards">
-          <div class="design-art-copy">
-            <span class="service-type">08 / DESIGN PARA SITE</span>
-            <h3>Cards para site</h3>
-            <p class="service-description">Criação de cards para destacar produtos, serviços ou projetos no seu site.</p>
-            <p class="service-price">R$ 20,00</p>
-            <p class="service-unit">Por card</p>
-          </div>
-          <a class="btn btn-outline"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar: Cards para site, 20 reais. Por card. Criação de cards para destacar produtos, serviços ou projetos no seu site.">
-            <span class="design-art-label">Contratar ↗</span>
-            <img class="design-card-art" src="/assets/img/cards/design/card-design-cards-site.svg" alt="" width="640" height="840">
-          </a>
-        </article>
-
-
-        <article class="service-card has-design-art" id="desktop-botoes">
-          <div class="design-art-copy">
-            <span class="service-type">09 / DESIGN PARA SITE</span>
-            <h3>Botões para site</h3>
-            <p class="service-description">Criação de botões para menus, links e ações como “Contatar”.</p>
-            <p class="service-price">R$ 10,00</p>
-            <p class="service-unit">Por botão</p>
-          </div>
-          <a class="btn btn-outline"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar: Botões para site, 10 reais. Por botão. Criação de botões para menus, links e ações como “Contatar”.">
-            <span class="design-art-label">Contratar ↗</span>
-            <img class="design-card-art" src="/assets/img/cards/design/card-design-botoes-site.svg" alt="" width="640" height="840">
-          </a>
-        </article>
-
-
-        <article class="service-card has-design-art" id="desktop-favicon">
-          <div class="design-art-copy">
-            <span class="service-type">10 / DESIGN PARA SITE</span>
-            <h3>Favicon e ícones</h3>
-            <p class="service-description">Criação do ícone da aba do navegador e dos ícones do app.</p>
-            <p class="service-price">R$ 10,00</p>
-            <p class="service-unit">Por conjunto</p>
-          </div>
-          <a class="btn btn-outline"
-             href="https://wa.me/message/FHWOVDSQ3AKCO1"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Contratar: Favicon e ícones, 10 reais. Por conjunto. Criação do ícone da aba do navegador e dos ícones do app.">
-            <span class="design-art-label">Contratar ↗</span>
-            <img class="design-card-art" src="/assets/img/cards/design/card-design-favicon-icones.svg" alt="" width="640" height="840">
-          </a>
-        </article>
-
-      </div>
-
-      <div class="service-menu-panel hb-matte-panel">
+      <div class="desktop-service-catalog hb-bento-catalog" aria-label="Serviços e valores por faixa de preço">
+  <article class="hb-bento-card hb-bento-1" id="desktop-grupo-10" data-svg-width="548" data-svg-height="420">
+    <svg class="hb-bento-ornament" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><path d="M14 98V14h84M24 80V24h56M36 63V36h27"/><path d="m70 14 14 14-14 14-14-14z"/></svg>
+    <div class="hb-bento-heading">
+      <h3>Elementos visuais</h3>
+      <p class="hb-bento-price">R$ 10,00</p>
+      <span class="hb-bento-unit">Por serviço</span>
+    </div>
+    <div class="hb-bento-links">
+      <a class="hb-bento-link" id="desktop-elemento" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Elementos%20gr%C3%A1ficos." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Elementos gráficos</strong><small>Por elemento · ícones, símbolos e ornamentos 2D</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
+      <a class="hb-bento-link" id="desktop-botoes" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Bot%C3%B5es%20para%20site." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Botões para site</strong><small>Por botão personalizado</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
+      <a class="hb-bento-link" id="desktop-favicon" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Favicon%20e%20%C3%ADcones." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Favicon e ícones</strong><small>Por conjunto</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
+    </div>
+  </article>
+  <article class="hb-bento-card hb-bento-2" id="desktop-grupo-20" data-svg-width="820" data-svg-height="198">
+    <svg class="hb-bento-ornament" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="34"/><path d="M60 14v92M14 60h92"/></svg>
+    <div class="hb-bento-heading">
+      <h3>Peças digitais</h3>
+      <p class="hb-bento-price">R$ 20,00</p>
+      <span class="hb-bento-unit">Por serviço</span>
+    </div>
+    <div class="hb-bento-links">
+      <a class="hb-bento-link" id="desktop-post" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Post%20individual." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Post individual</strong><small>Por arte para redes sociais</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
+      <a class="hb-bento-link" id="desktop-cards" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Cards%20para%20site." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Cards para site</strong><small>Por card personalizado</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
+    </div>
+  </article>
+  <article class="hb-bento-card hb-bento-3" id="desktop-grupo-30" data-svg-width="820" data-svg-height="198">
+    <svg class="hb-bento-ornament" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><path d="M12 30h96M12 45h96M12 60h96M12 75h96M12 90h96M30 12v96M90 12v96"/></svg>
+    <div class="hb-bento-heading">
+      <h3>Divulgação</h3>
+      <p class="hb-bento-price">R$ 30,00</p>
+      <span class="hb-bento-unit">Por serviço</span>
+    </div>
+    <div class="hb-bento-links">
+      <a class="hb-bento-link" id="desktop-banner" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Banner%20digital." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Banner digital</strong><small>Para sites e divulgação digital</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
+      <a class="hb-bento-link" id="desktop-cartao" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Cart%C3%A3o%20de%20visita." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Cartão de visita</strong><small>Por arte digital</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
+    </div>
+  </article>
+  <article class="hb-bento-card hb-bento-4" id="desktop-grupo-50" data-svg-width="820" data-svg-height="240">
+    <svg class="hb-bento-ornament" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><path d="M8 94 60 16l52 78zM25 94l35-53 35 53zM46 94l14-22 14 22z"/></svg>
+    <div class="hb-bento-heading">
+      <h3>Identidade e comunicação</h3>
+      <p class="hb-bento-price">R$ 50,00</p>
+      <span class="hb-bento-unit">Por serviço</span>
+    </div>
+    <div class="hb-bento-links">
+      <a class="hb-bento-link" id="desktop-logotipo" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Logotipo%20profissional." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Logotipo profissional</strong><small>Por logotipo 2D vetorizado</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
+      <a class="hb-bento-link" id="desktop-panfleto" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Informativo%20digital%20A4." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Informativo digital A4</strong><small>Por arte digital</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
+    </div>
+  </article>
+  <article class="hb-bento-card hb-bento-5" id="desktop-grupo-80" data-svg-width="548" data-svg-height="240">
+    <svg class="hb-bento-ornament" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><rect x="20" y="35" width="65" height="65" rx="5"/><path d="M30 35V25h65v65H85M40 25V15h65v65H95"/></svg>
+    <div class="hb-bento-heading">
+      <h3>Carrossel</h3>
+      <p class="hb-bento-price">R$ 80,00</p>
+      <span class="hb-bento-unit">Por carrossel</span>
+    </div>
+    <div class="hb-bento-links">
+      <a class="hb-bento-link" id="desktop-carrossel" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Carrossel%20com%205%20posts." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Carrossel com 5 posts</strong><small>Sequência de cinco artes</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
+    </div>
+  </article>
+</div>
+<p class="hb-bento-note desktop-service-catalog">Valores por serviço, não por pacote. Selecione o serviço desejado para conversar pelo WhatsApp.</p>
+<div class="service-menu-panel hb-matte-panel">
         <nav class="service-menu-list hb-matte-catalog" aria-label="Serviços de Design por valor">
   <details class="hb-matte-group"><summary class="hb-matte-button"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 12 4l9 13-9 7zM12 4v11"/><circle cx="12" cy="17" r="2"/><path d="M3 5h18M3 3v4M21 3v4"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 10,00</strong><span class="hb-matte-name">Elementos gráficos, botões para site, favicon e ícones</span><small>por elemento, botão ou conjunto</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options"><a class="hb-matte-option" id="elemento" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Elementos%20gr%C3%A1ficos." target="_blank" rel="noopener noreferrer"><span>Elementos gráficos<small>Por elemento</small></span><span aria-hidden="true">›</span></a><a class="hb-matte-option" id="botoes" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Bot%C3%B5es%20para%20site." target="_blank" rel="noopener noreferrer"><span>Botões para site<small>Por botão</small></span><span aria-hidden="true">›</span></a><a class="hb-matte-option" id="favicon" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Favicon%20e%20%C3%ADcones." target="_blank" rel="noopener noreferrer"><span>Favicon e ícones<small>Por conjunto</small></span><span aria-hidden="true">›</span></a></div></details>
   <details class="hb-matte-group"><summary class="hb-matte-button"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="24" height="20" rx="3"/><circle cx="10" cy="9" r="2.5"/><path d="m3 20 8-7 5 4 5-6 5 5"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 20,00</strong><span class="hb-matte-name">Post individual · Cards para site</span><small>por arte ou card</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options"><a class="hb-matte-option" id="post" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Post%20individual." target="_blank" rel="noopener noreferrer"><span>Post individual<small>Por publicação visual</small></span><span aria-hidden="true">›</span></a><a class="hb-matte-option" id="cards" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Cards%20para%20site." target="_blank" rel="noopener noreferrer"><span>Cards para site<small>Por card</small></span><span aria-hidden="true">›</span></a></div></details>
@@ -2260,7 +2179,7 @@
     return '';
   };
   function setLink(a){
-    if(a.closest('.hb-matte-catalog'))return;
+    if(a.closest('.hb-matte-catalog,.hb-bento-catalog'))return;
     const href=a.getAttribute('href')||'';
     if(!href.includes('wa.me/message/FHWOVDSQ3AKCO1') && !href.startsWith('https://wa.me/'+phone+'?text='))return;
     a.href=makeLink(subjectFor(a));
