@@ -39,3 +39,42 @@
   .services-grid .service-copy .card-indicator {color:#805400;}
   .services-grid .service-tags span {border-color:#aa8237; background:#fef9ef;}
 }
+
+/* HYPERBOREA — acabamento de interação institucional (mobile e desktop).
+   Não bloqueia seleção de conteúdo editorial, menus do navegador ou zoom.
+   Mantém os estados de foco, hover e active já definidos pelos componentes. */
+:is(button, summary, [role="button"], nav a, .brand, .nav-cta, .btn,
+    .card-link, .hb-contact, .hb-bento-link, .hb-bento-art-main,
+    .hb-bento-art-hotspot, .hb-matte-option, .service-menu-item,
+    .service-menu-contact, .presence-btn, .trial-btn, .trial-model-link,
+    .whatsapp, .whatsapp-float, .video-trigger, .work-zoom, .filter,
+    .budget-package) {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Artes da interface: sem seleção ou arraste acidental.
+   Não altera pointer-events: a ampliação, os links e o vídeo continuam ativos. */
+:is(img[src*="/assets/img/banners/"], img[src*="/assets/img/cards/"],
+    img[src*="/assets/img/botoes/"], img[data-src*="/assets/img/botoes/"],
+    .brand img, .hb-menu-symbol, .mobile-art-nav__art img,
+    .sector-nav-art img, .hb-matte-art, .hb-bento-art-image,
+    .hb-bento-ornament, .price-art, .design-card-art, .service-menu-image,
+    .presence-monogram, .video-poster, .whatsapp img, .whatsapp-float img,
+    button svg, nav a svg, summary svg, .hb-bento-link svg) {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Controles editáveis preservam a seleção e edição nativas. */
+:is(input, textarea, [contenteditable="true"], [contenteditable="plaintext-only"]) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
