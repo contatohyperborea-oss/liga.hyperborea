@@ -2315,6 +2315,47 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/libre-baskerville-titulos.css">
+<style>
+/* Catálogo fosco: somente o painel de valores mobile. */
+@media(max-width:850px){
+#precos .service-menu-panel.hb-matte-panel{
+ --hb-matte-base:var(--azul-boreal);
+ --hb-matte-deep:var(--azul-profundo);
+ --hb-matte-gold:#CDAF47;
+ --hb-matte-text:#FFEED3;
+ background:linear-gradient(155deg,#1D1D1D,#101010);border:1px solid #333;border-radius:16px;
+ padding:clamp(10px,3vw,22px);
+}
+#precos .hb-matte-catalog{display:grid;gap:12px;}
+#precos .hb-matte-group{min-width:0;margin:0;}
+#precos .hb-matte-button{
+ display:grid;grid-template-columns:clamp(30px,9vw,54px) minmax(0,1fr) 14px;
+ align-items:center;gap:clamp(10px,3vw,20px);min-height:96px;
+ padding:clamp(12px,3vw,20px);width:100%;min-width:0;
+ color:var(--hb-matte-text);text-align:left;text-decoration:none;list-style:none;
+ background:var(--hb-matte-deep);
+ background:linear-gradient(112deg,color-mix(in srgb,var(--hb-matte-base) 60%,var(--hb-matte-deep)),var(--hb-matte-deep));
+ border:1px solid rgba(198,131,1,.40);border-radius:13px;
+ box-shadow:0 3px 8px rgba(0,0,0,.18);cursor:pointer;
+}
+#precos .hb-matte-button::-webkit-details-marker{display:none;}
+#precos .hb-matte-button::marker{content:"";}
+#precos .hb-matte-icon{width:100%;height:auto;max-height:55px;color:var(--hb-matte-gold);}
+#precos .hb-matte-copy{display:grid;gap:4px;min-width:0;padding-left:clamp(9px,2.5vw,18px);border-left:1px solid rgba(205,175,71,.62);}
+#precos .hb-matte-price{color:var(--hb-matte-text);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.45rem,5.5vw,2.15rem);font-weight:600;line-height:1.05;white-space:nowrap;letter-spacing:-.025em;}
+#precos .hb-matte-name{color:var(--hb-matte-text);font-size:clamp(.88rem,3.5vw,1.12rem);line-height:1.32;font-weight:550;overflow-wrap:anywhere;}
+#precos .hb-matte-copy small{font-size:.72rem;line-height:1.3;color:var(--hb-matte-text);opacity:.86;}
+#precos .hb-matte-arrow{color:var(--hb-matte-gold);font-size:1.5rem;line-height:1;text-align:center;}
+#precos .hb-matte-group[open] .hb-matte-arrow{transform:rotate(90deg);}
+#precos .hb-matte-options{display:grid;gap:6px;padding:7px 0 0;}
+#precos .hb-matte-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;min-height:48px;background:#232323;color:var(--hb-matte-text);border:1px solid #414141;border-radius:8px;font-size:.91rem;line-height:1.35;}
+#precos .hb-matte-option small{display:block;font-size:.73rem;opacity:.85;margin-top:3px;}
+#precos .hb-matte-option>span:last-child{color:var(--hb-matte-gold);font-size:1.2rem;}
+#precos .hb-matte-button:focus-visible,#precos .hb-matte-option:focus-visible{outline:2px solid var(--hb-matte-gold);outline-offset:3px;}
+#precos .hb-matte-button:active,#precos .hb-matte-option:active{filter:brightness(.93);}
+#precos .hb-matte-note{color:var(--hb-matte-text);font-size:.75rem;line-height:1.45;text-align:center;margin:12px 3px 0;opacity:.9;}
+}
+</style>
 </head>
 
 <body>
@@ -2447,17 +2488,14 @@
       <nav class="test-choices desktop-service-catalog" id="desktop-personalize" aria-label="Próximos passos">
         <a href="/design01.html"><strong>Personalize seu site</strong><span>Se preferir, criamos pra você.</span></a>
       </nav>
-      <div class="service-menu-panel"><nav class="service-menu-list" aria-label="Serviços de Sites">
-<a class="service-menu-item" id="pagina" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Desenvolvimento%20de%20p%C3%A1gina." target="_blank" rel="noopener noreferrer" aria-label="Desenvolvimento de página — R$ 20,00 por página — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Desenvolvimento de página</strong><small>R$ 20,00 por página</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-pagina.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-<a class="service-menu-item" id="insercao-conteudo" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Inser%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20de%20conte%C3%BAdo." target="_blank" rel="noopener noreferrer" aria-label="Inserção ou atualização de conteúdo — R$ 3,00 por item — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Inserção ou atualização de conteúdo</strong><small>R$ 3,00 por item</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-conteudo.svg?v=3" width="1200" height="200" alt="" decoding="async" hidden></a>
-<a class="service-menu-item" id="dominio" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Registro%20de%20dom%C3%ADnio." target="_blank" rel="noopener noreferrer" aria-label="Registro de domínio — R$ 50,00 por ano — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Registro de domínio</strong><small>R$ 50,00 por ano</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-dominio.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-<a class="service-menu-item" id="dns" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Apontamento%20b%C3%A1sico%20de%20DNS." target="_blank" rel="noopener noreferrer" aria-label="Apontamento básico de DNS — R$ 15,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Apontamento básico de DNS</strong><small>R$ 15,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-dns.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-<a class="service-menu-item" id="insercao-imagens" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Inser%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20de%20banner%20ou%20imagem." target="_blank" rel="noopener noreferrer" aria-label="Inserção ou atualização de banner ou imagem — R$ 3,00 por item — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Inserção ou atualização de banner ou imagem</strong><small>R$ 3,00 por item</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-imagem.svg?v=4" width="1200" height="200" alt="" decoding="async" hidden></a>
-<a class="service-menu-item" id="site-completo" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Site%20completo%20(Site%20%2B%20Identidade%20Visual)." target="_blank" rel="noopener noreferrer" aria-label="Site completo — R$ 320,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Site completo</strong><small>R$ 320,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-completo.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-<a class="service-menu-item" id="cards" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Cards%20para%20site." target="_blank" rel="noopener noreferrer" aria-label="Cards para site — A partir de R$ 20,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Cards para site</strong><small>A partir de R$ 20,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-card.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-<a class="service-menu-item" id="botoes" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Bot%C3%B5es%20para%20site." target="_blank" rel="noopener noreferrer" aria-label="Botões para site — A partir de R$ 10,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Botões para site</strong><small>A partir de R$ 10,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-botao.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-<a class="service-menu-item" id="favicon" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Favicon%20e%20%C3%ADcones." target="_blank" rel="noopener noreferrer" aria-label="Favicon e ícones — A partir de R$ 10,00 — conversar pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><span><strong>Favicon e ícones</strong><small>A partir de R$ 10,00</small></span><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-favicon.svg?v=2" width="1200" height="200" alt="" decoding="async" hidden></a>
-</nav><a class="service-menu-item service-menu-contact" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Fale com a HYPERBOREA pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><strong>Fale com a HYPERBOREA</strong><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-contato.svg" width="1200" height="200" alt="" decoding="async" hidden></a></div>
+      <div class="service-menu-panel hb-matte-panel"><nav class="service-menu-list hb-matte-catalog" aria-label="Serviços de Sites por valor">
+  <details class="hb-matte-group"><summary class="hb-matte-button"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h13l5 5v7M17 2v6h5M4 2v23h9M8 10h9m-9 4h5m-5 4h3"/><rect x="14" y="15" width="12" height="11" rx="2"/><path d="m15 24 4-4 3 3 3-3"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 3,00</strong><span class="hb-matte-name">Inserção ou atualização de textos, vídeos e imagens</span><small>por item pronto</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options"><a class="hb-matte-option" id="insercao-conteudo" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Inser%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20de%20conte%C3%BAdo." target="_blank" rel="noopener noreferrer"><span>Inserção ou atualização de conteúdo<small>Texto pronto ou vídeo por link</small></span><span aria-hidden="true">›</span></a><a class="hb-matte-option" id="insercao-imagens" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Inser%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20de%20banner%20ou%20imagem." target="_blank" rel="noopener noreferrer"><span>Inserção ou atualização de banner ou imagem<small>Imagem pronta</small></span><span aria-hidden="true">›</span></a></div></details>
+  <a class="hb-matte-button" id="dns" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Apontamento%20b%C3%A1sico%20de%20DNS." target="_blank" rel="noopener noreferrer"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M5 6h14M5 18h8M12 2c-6 6-6 14 0 20M12 2c4 4 6 8 4 12"/><circle cx="22" cy="22" r="4"/><path d="M22 16v2m0 8v2m-6-6h2m8 0h2"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 15,00</strong><span class="hb-matte-name">Apontamento básico de DNS</span><small>configuração básica</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></a>
+  <a class="hb-matte-button" id="pagina" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Desenvolvimento%20de%20p%C3%A1gina." target="_blank" rel="noopener noreferrer"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="24" height="21" rx="2"/><path d="M2 8h24M6 5.5h.1M9 5.5h.1m1 7-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 20,00</strong><span class="hb-matte-name">Desenvolvimento de página</span><small>por página</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></a>
+  <a class="hb-matte-button" id="dominio" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Registro%20de%20dom%C3%ADnio." target="_blank" rel="noopener noreferrer"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="11"/><path d="M14 3c-7 6-7 16 0 22M14 3c7 6 7 16 0 22M4 9h20M4 19h20"/><rect x="1" y="10" width="26" height="8" rx="3" fill="var(--hb-matte-deep)"/><path d="m5 12 1 4 2-3 2 3 1-4m2 0 1 4 2-3 2 3 1-4m2 0 1 4 2-3 2 3 1-4" stroke-width="1"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 50,00</strong><span class="hb-matte-name">Registro de domínio por um ano</span><small>por ano</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></a>
+  <a class="hb-matte-button" id="site-completo" href="/sites02.html#presenca-digital"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="20" height="18" rx="2"/><path d="M2 21h24l-2 4H4zM9 17v-4h3v4m3 0V9h3v8m3 0V6"/></svg><span class="hb-matte-copy"><strong class="hb-matte-price">R$ 320,00</strong><span class="hb-matte-name">Presença Digital Completa</span><small>pagamento único</small></span><span class="hb-matte-arrow" aria-hidden="true">›</span></a>
+</nav>
+<p class="hb-matte-note">Valores conforme a unidade indicada. Inserções de R$ 3,00 em sites contratados com a HYPERBOREA.</p><a class="service-menu-item service-menu-contact" href="https://wa.me/message/FHWOVDSQ3AKCO1" target="_blank" rel="noopener noreferrer" aria-label="Fale com a HYPERBOREA pelo WhatsApp"><span class="service-menu-fallback" aria-hidden="true"><strong>Fale com a HYPERBOREA</strong><span class="service-menu-arrow">›</span></span><img class="service-menu-image" src="/assets/img/botoes/sites/menu-sites-contato.svg" width="1200" height="200" alt="" decoding="async" hidden></a></div>
 
       </section>
 
@@ -3739,5 +3777,9 @@
 
   </script>
 
+<script>
+/* Mantém os atalhos antigos do catálogo mobile. */
+(()=>{const mq=matchMedia("(max-width:850px)");const reveal=()=>{if(!mq.matches||!location.hash)return;const id=location.hash.slice(1);if(["cards","botoes","favicon"].includes(id)){location.replace("/design01.html#"+id);return;}const item=document.getElementById(id);if(!item||!item.closest(".hb-matte-catalog"))return;const group=item.closest("details");if(group)group.open=true;item.scrollIntoView({block:"nearest"});};window.addEventListener("hashchange",reveal);window.addEventListener("load",reveal,{once:true});})();
+</script>
 </body>
                               </html>
