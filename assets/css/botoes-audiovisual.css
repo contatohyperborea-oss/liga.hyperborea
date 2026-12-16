@@ -68,3 +68,24 @@
         max-width:600px;
       }
     }
+
+/* Mobile: a arte SVG define o estado visual, sem a régua dourada legada.
+   Mesmo princípio da navegação vetorial de Sites; desktop permanece intacto. */
+@media (max-width:850px) {
+  .sector-nav.sector-nav-responsive {
+    gap:clamp(5px,1.4vw,14px);
+    padding:0;
+    background:transparent;
+  }
+  .sector-nav.sector-nav-responsive a.sector-nav-art,
+  .sector-nav.sector-nav-responsive a.sector-nav-art:is([aria-current="page"],:hover,:active,:focus-visible,.is-touch-pressed) {
+    background:transparent;
+    border:0;
+    box-shadow:none;
+    text-decoration:none;
+  }
+  .sector-nav.sector-nav-responsive a.sector-nav-art:focus-visible {
+    outline:2px solid var(--dourado-contraste,#805400);
+    outline-offset:2px;
+  }
+}
