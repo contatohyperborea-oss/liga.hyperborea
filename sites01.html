@@ -2338,6 +2338,14 @@
  border:1px solid rgba(198,131,1,.40);border-radius:13px;
  box-shadow:0 3px 8px rgba(0,0,0,.18);cursor:pointer;
 }
+/* Cards vetoriais de autoria da HYPERBOREA: proporção 4:1, seta já incorporada. */
+#precos .hb-matte-art{display:none;width:100%;height:auto;aspect-ratio:4/1;object-fit:contain;pointer-events:none;}
+#precos .hb-matte-art-button.has-category-art{display:block;min-height:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;}
+#precos .hb-matte-art-button.has-category-art .hb-matte-art:not([hidden]){display:block;}
+#precos .hb-matte-art-button.has-category-art > .hb-matte-icon,
+#precos .hb-matte-art-button.has-category-art > .hb-matte-copy,
+#precos .hb-matte-art-button.has-category-art > .hb-matte-arrow{display:none;}
+#precos .hb-matte-group[open] > .hb-matte-art-button.has-category-art{filter:brightness(1.07);}
 #precos .hb-matte-button::-webkit-details-marker{display:none;}
 #precos .hb-matte-button::marker{content:"";}
 #precos .hb-matte-icon{width:100%;height:auto;max-height:55px;color:var(--hb-matte-gold);}
@@ -2586,18 +2594,18 @@
         <a href="/design01.html"><strong>Personalize seu site</strong><span>Se preferir, criamos pra você.</span></a>
       </nav>
       <div class="service-menu-panel hb-matte-panel"><nav class="service-menu-list hb-matte-catalog" aria-label="Serviços por categoria">
-  <details class="hb-matte-group"><summary class="hb-matte-button"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="24" height="21" rx="2"/><path d="M2 8h24M6 5.5h.1M9 5.5h.1m1 7-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></svg><span class="hb-matte-copy"><span class="hb-matte-name">Desenvolvimento de Sites</span></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options">
+  <details class="hb-matte-group"><summary class="hb-matte-button hb-matte-art-button" aria-label="Desenvolvimento de Sites"><img class="hb-matte-art" data-src="/assets/img/botoes/sites/card-mobile-desenvolvimento.svg?v=1" width="1200" height="300" alt="" decoding="async" hidden><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="24" height="21" rx="2"/><path d="M2 8h24M6 5.5h.1M9 5.5h.1m1 7-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></svg><span class="hb-matte-copy"><span class="hb-matte-name">Desenvolvimento de Sites</span></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options">
     <a class="hb-matte-option" id="pagina" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Desenvolvimento%20de%20p%C3%A1gina." target="_blank" rel="noopener noreferrer"><span class="hb-matte-option-label">Desenvolvimento de página<small>por página</small></span><span class="hb-matte-option-end"><strong class="hb-matte-option-price">R$ 20,00</strong><span aria-hidden="true">›</span></span></a>
   </div></details>
-  <details class="hb-matte-group"><summary class="hb-matte-button"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="11"/><path d="M14 3c-7 6-7 16 0 22M14 3c7 6 7 16 0 22M4 9h20M4 19h20"/><rect x="1" y="10" width="26" height="8" rx="3" fill="var(--hb-matte-deep)"/><path d="m5 12 1 4 2-3 2 3 1-4m2 0 1 4 2-3 2 3 1-4m2 0 1 4 2-3 2 3 1-4" stroke-width="1"/></svg><span class="hb-matte-copy"><span class="hb-matte-name">Domínios e DNS</span></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options">
+  <details class="hb-matte-group"><summary class="hb-matte-button hb-matte-art-button" aria-label="Domínios e DNS"><img class="hb-matte-art" data-src="/assets/img/botoes/sites/card-mobile-dominios-dns.svg?v=1" width="1200" height="300" alt="" decoding="async" hidden><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="11"/><path d="M14 3c-7 6-7 16 0 22M14 3c7 6 7 16 0 22M4 9h20M4 19h20"/><rect x="1" y="10" width="26" height="8" rx="3" fill="var(--hb-matte-deep)"/><path d="m5 12 1 4 2-3 2 3 1-4m2 0 1 4 2-3 2 3 1-4m2 0 1 4 2-3 2 3 1-4" stroke-width="1"/></svg><span class="hb-matte-copy"><span class="hb-matte-name">Domínios e DNS</span></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options">
     <a class="hb-matte-option" id="dominio" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Registro%20de%20dom%C3%ADnio." target="_blank" rel="noopener noreferrer"><span class="hb-matte-option-label">Registro de domínio por um ano<small>por ano</small></span><span class="hb-matte-option-end"><strong class="hb-matte-option-price">R$ 50,00</strong><span aria-hidden="true">›</span></span></a>
     <a class="hb-matte-option" id="dns" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Apontamento%20b%C3%A1sico%20de%20DNS." target="_blank" rel="noopener noreferrer"><span class="hb-matte-option-label">Apontamento básico de DNS<small>configuração básica</small></span><span class="hb-matte-option-end"><strong class="hb-matte-option-price">R$ 15,00</strong><span aria-hidden="true">›</span></span></a>
   </div></details>
-  <details class="hb-matte-group"><summary class="hb-matte-button"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h13l5 5v7M17 2v6h5M4 2v23h9M8 10h9m-9 4h5m-5 4h3"/><rect x="14" y="15" width="12" height="11" rx="2"/><path d="m15 24 4-4 3 3 3-3"/></svg><span class="hb-matte-copy"><span class="hb-matte-name">Atualização de Conteúdo</span></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options">
+  <details class="hb-matte-group"><summary class="hb-matte-button hb-matte-art-button" aria-label="Atualização de Conteúdo"><img class="hb-matte-art" data-src="/assets/img/botoes/sites/card-mobile-atualizacao.svg?v=1" width="1200" height="300" alt="" decoding="async" hidden><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h13l5 5v7M17 2v6h5M4 2v23h9M8 10h9m-9 4h5m-5 4h3"/><rect x="14" y="15" width="12" height="11" rx="2"/><path d="m15 24 4-4 3 3 3-3"/></svg><span class="hb-matte-copy"><span class="hb-matte-name">Atualização de Conteúdo</span></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options">
     <a class="hb-matte-option" id="insercao-conteudo" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Inser%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20de%20conte%C3%BAdo." target="_blank" rel="noopener noreferrer"><span class="hb-matte-option-label">Inserção ou atualização de conteúdo<small>Texto pronto ou vídeo por link</small></span><span class="hb-matte-option-end"><strong class="hb-matte-option-price">R$ 3,00</strong><span aria-hidden="true">›</span></span></a>
     <a class="hb-matte-option" id="insercao-imagens" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Inser%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20de%20banner%20ou%20imagem." target="_blank" rel="noopener noreferrer"><span class="hb-matte-option-label">Inserção ou atualização de banner ou imagem<small>Imagem pronta</small></span><span class="hb-matte-option-end"><strong class="hb-matte-option-price">R$ 3,00</strong><span aria-hidden="true">›</span></span></a>
   </div></details>
-  <details class="hb-matte-group"><summary class="hb-matte-button"><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="20" height="18" rx="2"/><path d="M2 21h24l-2 4H4zM9 17v-4h3v4m3 0V9h3v8m3 0V6"/></svg><span class="hb-matte-copy"><span class="hb-matte-name">Pacotes de Presença Digital</span></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options">
+  <details class="hb-matte-group"><summary class="hb-matte-button hb-matte-art-button" aria-label="Pacotes de Presença Digital"><img class="hb-matte-art" data-src="/assets/img/botoes/sites/card-mobile-pacotes.svg?v=1" width="1200" height="300" alt="" decoding="async" hidden><svg class="hb-matte-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="20" height="18" rx="2"/><path d="M2 21h24l-2 4H4zM9 17v-4h3v4m3 0V9h3v8m3 0V6"/></svg><span class="hb-matte-copy"><span class="hb-matte-name">Pacotes de Presença Digital</span></span><span class="hb-matte-arrow" aria-hidden="true">›</span></summary><div class="hb-matte-options">
     <a class="hb-matte-option" id="site-completo" href="/sites02.html#presenca-digital"><span class="hb-matte-option-label">Presença Digital Completa<small>pagamento único</small></span><span class="hb-matte-option-end"><strong class="hb-matte-option-price">R$ 320,00</strong><span aria-hidden="true">›</span></span></a>
   </div></details>
 </nav>
@@ -3887,6 +3895,27 @@
 <script>
 /* Mantém os atalhos antigos do catálogo mobile. */
 (()=>{const mq=matchMedia("(max-width:850px)");const reveal=()=>{if(!mq.matches||!location.hash)return;const id=location.hash.slice(1);if(["cards","botoes","favicon"].includes(id)){location.replace("/design01.html#"+id);return;}const item=document.getElementById(id);if(!item||!item.closest(".hb-matte-catalog"))return;const group=item.closest("details");if(group)group.open=true;item.scrollIntoView({block:"nearest"});};window.addEventListener("hashchange",reveal);window.addEventListener("load",reveal,{once:true});})();
+</script>
+<script>
+/* Carrega os SVGs somente no mobile; mantém o botão HTML se o arquivo estiver ausente. */
+(()=>{
+  const mq=matchMedia("(max-width:850px)");
+  function loadArt(){
+    if(!mq.matches)return;
+    document.querySelectorAll("#precos .hb-matte-art[data-src]").forEach(img=>{
+      if(img.hasAttribute("src"))return;
+      const summary=img.closest("summary");
+      const ready=()=>{if(img.naturalWidth>0){img.hidden=false;summary.classList.add("has-category-art");}};
+      const fallback=()=>{img.hidden=true;summary.classList.remove("has-category-art");img.removeAttribute("src");};
+      img.addEventListener("load",ready,{once:true});
+      img.addEventListener("error",fallback,{once:true});
+      img.src=img.dataset.src;
+      if(img.complete&&img.naturalWidth>0)ready();
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",loadArt,{once:true});else loadArt();
+  if(mq.addEventListener)mq.addEventListener("change",loadArt);else mq.addListener(loadArt);
+})();
 </script>
 </body>
                               </html>
