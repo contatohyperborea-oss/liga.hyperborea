@@ -1,0 +1,60 @@
+/* HYPERBOREA — menu móvel institucional, versão 2026-12-16. */
+.mobile-menu.hb-menu {--hb-menu-accent:#725628;--hb-menu-gold:#CDAF47;--hb-menu-solar:#FAC002;--hb-menu-ink:#FEF9EF;position:relative;flex:none;}
+.mobile-menu.hb-menu[data-sector="design"] {--hb-menu-accent:#650C2A;}
+.mobile-menu.hb-menu[data-sector="sites"] {--hb-menu-accent:#002161;}
+.mobile-menu.hb-menu[data-sector="videos"] {--hb-menu-accent:#005B33;}
+.mobile-menu.hb-menu > summary {
+  box-sizing:border-box;position:relative;display:grid;place-items:center;
+  padding:0;border:0;background:transparent;border-radius:50%;cursor:pointer;
+  width:48px;height:48px;min-width:48px;min-height:48px;list-style:none;
+  color:var(--hb-menu-ink);-webkit-tap-highlight-color:transparent;
+}
+.mobile-menu.hb-menu > summary::-webkit-details-marker {display:none;}
+.mobile-menu.hb-menu > summary::marker {content:"";}
+.mobile-menu.hb-menu > summary:focus-visible {outline:2px solid var(--hb-menu-solar);outline-offset:3px;}
+.mobile-menu.hb-menu .hb-menu-fallback {font-size:1.65rem;line-height:1;}
+.mobile-menu.hb-menu .hb-menu-symbol {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;opacity:0;transform:rotate(-14deg) scale(.88);transition:opacity .2s ease,transform .2s ease;}
+.mobile-menu.hb-menu.hb-icon-ready .hb-menu-fallback {visibility:hidden;}
+.mobile-menu.hb-menu.hb-icon-ready:not([open]) .hb-menu-closed,
+.mobile-menu.hb-menu.hb-icon-ready[open] .hb-menu-open {opacity:1;transform:rotate(0) scale(1);}
+.mobile-menu.hb-menu > nav {
+  box-sizing:border-box;position:absolute;right:0;left:auto;top:calc(100% + 12px);
+  width:min(290px,calc(100vw - 32px));min-width:0;max-width:calc(100vw - 32px);
+  padding:14px;gap:8px;max-height:75vh;max-height:75dvh;overflow-y:auto;overscroll-behavior:contain;
+  background:#171717;background-image:linear-gradient(145deg,#262626 0%,#171717 45%,#090909 100%);
+  border:1px solid #8b7139;border-radius:18px;box-shadow:0 18px 40px #0009;
+  color:var(--hb-menu-ink);z-index:100;isolation:isolate;
+}
+.mobile-menu.hb-menu:not([open]) > nav {display:none;}
+.mobile-menu.hb-menu[open] > nav {display:grid;animation:hb-menu-reveal .18s ease-out both;}
+@keyframes hb-menu-reveal {from{opacity:0;transform:translateY(-5px) scale(.98);}to{opacity:1;transform:translateY(0) scale(1);}}
+.mobile-menu.hb-menu > nav::before {
+  content:"NAVEGAÇÃO";display:block;text-align:center;color:var(--hb-menu-gold);
+  font-size:.68rem;letter-spacing:.18em;font-weight:650;padding:2px 0 8px;
+  border-bottom:1px solid #665334;margin-bottom:2px;
+}
+.mobile-menu.hb-menu > nav > a {
+  box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:11px;
+  min-height:48px;padding:10px 12px;text-align:left;white-space:normal;line-height:1.25;
+  overflow-wrap:anywhere;color:var(--hb-menu-ink);font-size:.87rem;font-weight:600;
+  background:#292929;background-image:linear-gradient(145deg,#303030,#202020);
+  border:1px solid #51483b;border-radius:11px;text-decoration:none;
+  transition:background-color .16s ease,border-color .16s ease,filter .16s ease;
+}
+.mobile-menu.hb-menu .hb-menu-link-icon {flex:0 0 21px;width:21px;height:21px;color:var(--hb-menu-solar);display:grid;place-items:center;}
+.mobile-menu.hb-menu .hb-menu-link-icon svg {display:block;width:21px;height:21px;}
+.mobile-menu.hb-menu .hb-menu-link-text {flex:1;min-width:0;}
+.mobile-menu.hb-menu .hb-menu-chevron {flex:0 0 7px;width:7px;height:7px;border-right:1.5px solid var(--hb-menu-gold);border-top:1.5px solid var(--hb-menu-gold);transform:rotate(45deg);margin-right:3px;}
+.mobile-menu.hb-menu > nav > a[aria-current]:not([aria-current="false"]) {
+  color:var(--hb-menu-ink);background:var(--hb-menu-accent);border-color:var(--hb-menu-gold);font-weight:700;
+}
+.mobile-menu.hb-menu > nav > a.hb-menu-contact:not([aria-current]) {
+  margin-top:3px;background:linear-gradient(145deg,#12503a,#092b20);border-color:#8b7139;color:var(--hb-menu-ink);
+}
+.mobile-menu.hb-menu > nav > a:hover,.mobile-menu.hb-menu > nav > a:focus-visible {color:var(--hb-menu-ink);border-color:var(--hb-menu-solar);filter:brightness(1.14);}
+.mobile-menu.hb-menu > nav > a:focus-visible {outline:2px solid var(--hb-menu-solar);outline-offset:2px;}
+.mobile-menu.hb-menu > nav > a:active {filter:brightness(.92);}
+@media (prefers-reduced-motion:reduce) {
+ .mobile-menu.hb-menu .hb-menu-symbol,.mobile-menu.hb-menu > nav > a {transition:none;}
+ .mobile-menu.hb-menu[open] > nav {animation:none;}
+}
