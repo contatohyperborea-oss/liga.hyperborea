@@ -2370,66 +2370,37 @@
 }
 </style>
 <style>
-/* Bento Grid de valores — desktop somente. Artes futuras: dimensões em data-svg-width e data-svg-height. */
-@media (max-width:850px){#precos .hb-bento-catalog,#precos .hb-bento-note{display:none!important;}}
+/* Artes de Sites para desktop. Grade original de 1392 x 684 com vãos de 24px. */
+@media (max-width:850px){
+  #precos .hb-bento-catalog,#precos .hb-bento-note{display:none!important}
+}
 @media (min-width:851px){
-#precos .hb-bento-catalog{
- --hb-bento-base:#002161;
- --hb-bento-deep:#00102F;
- --hb-bento-gold:#CDAF47;
- --hb-bento-text:#FEF9EF;
- display:grid;grid-template-columns:minmax(0,548fr) minmax(0,248fr) minmax(0,548fr);
- grid-template-rows:minmax(142px,auto) minmax(142px,auto) minmax(168px,auto);
- gap:clamp(12px,1.72vw,24px);width:100%;max-width:1392px;margin-inline:auto;
+  #precos{grid-template-columns:minmax(0,1fr)}
+  #precos .hb-bento-catalog{
+    position:relative;left:50%;transform:translateX(-50%);
+    display:grid;width:min(1392px,calc(100vw - 204px));aspect-ratio:1392/684;
+    grid-template-columns:548fr 248fr 548fr;grid-template-rows:198fr 198fr 240fr;
+    gap:3.508772% 1.724138%;
+  }
+  #precos .hb-bento-card{position:relative;min-width:0;min-height:0;scroll-margin-top:115px}
+  #precos .hb-bento-1{grid-area:1/1/3/2}
+  #precos .hb-bento-2{grid-area:1/2/2/4}
+  #precos .hb-bento-3{grid-area:2/2/3/4}
+  #precos .hb-bento-4{grid-area:3/1/4/2}
+  #precos .hb-bento-5{grid-area:3/2/4/4}
+  #precos .hb-bento-card picture,.hb-bento-card picture img{display:block;width:100%;height:auto;user-select:none}
+  #precos .hb-art-link{
+    position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
+    border-radius:1rem;scroll-margin-top:115px;transition:background-color .15s;
+  }
+  #precos .hb-art-link:hover{background-color:rgba(250,192,2,.12)}
+  #precos .hb-art-link:focus-visible{outline:2px solid #fac002;outline-offset:1px}
+  #precos .hb-bento-note{margin:14px 0 18px;text-align:center;font-size:.83rem;line-height:1.5}
 }
-#precos .hb-bento-card{
- min-width:0;position:relative;isolation:isolate;overflow:hidden;
- display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(12px,1.6vw,24px);
- padding:clamp(14px,1.8vw,26px);
- color:var(--hb-bento-text);
- border:1px solid rgba(198,131,1,.58);border-radius:12px;
- background:var(--hb-bento-deep);
- background:linear-gradient(125deg,color-mix(in srgb,var(--hb-bento-base) 75%,var(--hb-bento-deep)),var(--hb-bento-deep));
- box-shadow:0 4px 12px rgba(0,0,0,.15);
-}
-#precos .hb-bento-1{grid-column:1;grid-row:1 / 3;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;align-items:start;}
-#precos .hb-bento-2{grid-column:2 / 4;grid-row:1;background:linear-gradient(125deg,#262426,#101010);}
-#precos .hb-bento-3{grid-column:2 / 4;grid-row:2;}
-#precos .hb-bento-4{grid-column:1;grid-row:3;background:linear-gradient(125deg,#262426,#101010);grid-template-columns:minmax(0,1fr);gap:10px;}
-#precos .hb-bento-5{grid-column:2 / 4;grid-row:3;}
-#precos .hb-bento-heading,#precos .hb-bento-links{position:relative;z-index:1;min-width:0;}
-#precos .hb-bento-heading h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1rem,1.45vw,1.35rem);line-height:1.2;color:var(--hb-bento-text);margin:0 0 9px;overflow-wrap:anywhere;}
-#precos .hb-bento-price{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.85rem,3.15vw,3rem);line-height:1.04;letter-spacing:-.035em;white-space:nowrap;font-weight:600;color:var(--hb-bento-text);margin:0;}
-#precos .hb-bento-unit{display:block;color:var(--ambar-solar);font-size:.76rem;margin-top:5px;}
-#precos .hb-bento-ornament{position:absolute;z-index:0;right:-22px;top:-25px;width:clamp(110px,16vw,210px);height:auto;color:var(--hb-bento-gold);opacity:.15;pointer-events:none;}
-#precos .hb-bento-links{display:grid;gap:0;border-left:1px solid rgba(205,175,71,.38);padding-left:clamp(10px,1.25vw,20px);}
-#precos .hb-bento-1 .hb-bento-links,#precos .hb-bento-4 .hb-bento-links{border-left:0;padding-left:0;border-top:1px solid rgba(205,175,71,.38);padding-top:6px;}
-#precos .hb-bento-link{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:7px 0;color:var(--hb-bento-text);text-decoration:none;border-bottom:1px solid rgba(205,175,71,.18);}
-#precos .hb-bento-link:last-child{border-bottom:0;}
-#precos .hb-bento-link-copy{min-width:0;overflow-wrap:anywhere;}
-#precos .hb-bento-link strong{display:block;font-size:clamp(.85rem,1.12vw,1.02rem);font-weight:650;line-height:1.25;color:var(--hb-bento-text);}
-#precos .hb-bento-link small{display:block;font-size:clamp(.69rem,.85vw,.79rem);line-height:1.35;opacity:.9;margin-top:3px;}
-#precos .hb-bento-link svg{width:17px;height:17px;flex:0 0 17px;color:var(--ambar-solar);}
-#precos .hb-bento-link:hover strong{color:var(--ambar-solar);text-decoration:underline;text-underline-offset:3px;}
-#precos .hb-bento-link:focus-visible{outline:2px solid var(--hb-bento-gold);outline-offset:3px;border-radius:3px;}
-#precos .hb-bento-link:target{scroll-margin-top:110px;}
-#precos .hb-bento-note{margin:14px 0 18px;text-align:center;font-size:.83rem;line-height:1.5;}
-#precos .hb-bento-package{border-color:var(--hb-bento-gold);}
-}
-@media (min-width:1250px){#precos .hb-bento-catalog{grid-template-rows:minmax(155px,auto) minmax(155px,auto) minmax(190px,auto);}}
-</style>
-<style>
-/* Teste de arte original Canva — somente o card de inserções desktop. */
-@media(min-width:851px){
-#precos #desktop-grupo-3.hb-bento-custom-art{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;align-content:stretch;align-items:center;gap:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;}
-#precos #desktop-grupo-3 .hb-bento-art-frame{position:relative;width:100%;min-width:0;line-height:0;}
-#precos #desktop-grupo-3 .hb-bento-art-main{display:block;width:100%;border-radius:12px;}
-#precos #desktop-grupo-3 .hb-bento-art-main img{display:block;width:100%;height:auto;aspect-ratio:548 / 420;object-fit:contain;}
-#precos #desktop-grupo-3 .hb-bento-art-hotspot{position:absolute;left:4%;right:44%;display:block;border-radius:4px;scroll-margin-top:110px;}
-#precos #desktop-grupo-3 .hb-bento-art-text{top:33.5%;height:15.5%;}
-#precos #desktop-grupo-3 .hb-bento-art-image{top:53%;height:19%;}
-#precos #desktop-grupo-3 .hb-bento-art-main:focus-visible,#precos #desktop-grupo-3 .hb-bento-art-hotspot:focus-visible{outline:2px solid #FAC002;outline-offset:3px;}
-#precos #desktop-grupo-3 .hb-bento-art-hotspot:hover{box-shadow:inset 0 -1px #FAC002;}
+@media (min-width:851px) and (max-width:1099px){
+  #precos .hb-bento-catalog{width:min(820px,calc(100vw - 204px));aspect-ratio:auto;grid-template-columns:1fr;grid-template-rows:none;gap:20px;justify-items:center}
+  #precos .hb-bento-catalog .hb-bento-card{grid-area:auto;width:100%}
+  #precos .hb-bento-catalog :is(.hb-bento-1,.hb-bento-4){max-width:548px}
 }
 </style>
 <link rel="stylesheet" href="/assets/css/menu-hyperborea.css?v=hb-menu-20261216-2">
@@ -2532,61 +2503,44 @@
     </nav>
 
     <section class="test-prices" id="precos" aria-labelledby="pricingTitle">
-      <div class="desktop-service-catalog hb-bento-catalog" aria-label="Serviços e valores por faixa de preço">
-  <article class="hb-bento-card hb-bento-1 hb-bento-custom-art" id="desktop-grupo-3" data-svg-width="548" data-svg-height="420">
-    <div class="hb-bento-art-frame">
-      <a class="hb-bento-art-main" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20a%20inser%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20de%20conte%C3%BAdo%20pronto%20no%20meu%20site." target="_blank" rel="noopener noreferrer" aria-label="Contatar pelo WhatsApp: atualização de conteúdo, R$ 3,00 por item pronto">
-        <img draggable="false" src="/assets/img/cards/sites/card-sites-insercoes.svg?v=20261217-ambar" width="548" height="420" alt="Atualização de conteúdo — R$ 3,00. Textos e vídeos por link; banners e imagens prontas. Contatar pelo WhatsApp." decoding="async">
-      </a>
-      <a class="hb-bento-art-hotspot hb-bento-art-text" id="desktop-insercao-conteudo" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Inser%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20de%20conte%C3%BAdo." target="_blank" rel="noopener noreferrer" aria-label="Consultar inserção ou atualização de textos e vídeos pelo WhatsApp"></a>
-      <a class="hb-bento-art-hotspot hb-bento-art-image" id="desktop-insercao-imagens" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Inser%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20de%20banner%20ou%20imagem." target="_blank" rel="noopener noreferrer" aria-label="Consultar inserção ou atualização de banners e imagens pelo WhatsApp"></a>
-    </div>
-  </article>
-  <article class="hb-bento-card hb-bento-2" id="desktop-grupo-15" data-svg-width="820" data-svg-height="198">
-    <svg class="hb-bento-ornament" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="34"/><path d="M60 14v92M14 60h92"/></svg>
-    <div class="hb-bento-heading">
-      <h3>Configuração de domínio</h3>
-      <p class="hb-bento-price">R$ 15,00</p>
-      <span class="hb-bento-unit">Configuração básica</span>
-    </div>
-    <div class="hb-bento-links">
-      <a class="hb-bento-link" id="desktop-dns" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Apontamento%20b%C3%A1sico%20de%20DNS." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Apontamento básico de DNS</strong><small>Casos complexos sob orçamento</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
-    </div>
-  </article>
-  <article class="hb-bento-card hb-bento-3" id="desktop-grupo-20" data-svg-width="820" data-svg-height="198">
-    <svg class="hb-bento-ornament" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><path d="M12 30h96M12 45h96M12 60h96M12 75h96M12 90h96M30 12v96M90 12v96"/></svg>
-    <div class="hb-bento-heading">
-      <h3>Desenvolvimento</h3>
-      <p class="hb-bento-price">R$ 20,00</p>
-      <span class="hb-bento-unit">Por página</span>
-    </div>
-    <div class="hb-bento-links">
-      <a class="hb-bento-link" id="desktop-pagina" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Desenvolvimento%20de%20p%C3%A1gina." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Desenvolvimento de página</strong><small>Cores da marca e botões padrão</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
-    </div>
-  </article>
-  <article class="hb-bento-card hb-bento-4" id="desktop-grupo-50" data-svg-width="548" data-svg-height="240">
-    <svg class="hb-bento-ornament" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><path d="M8 94 60 16l52 78zM25 94l35-53 35 53zM46 94l14-22 14 22z"/></svg>
-    <div class="hb-bento-heading">
-      <h3>Registro de domínio</h3>
-      <p class="hb-bento-price">R$ 50,00</p>
-      <span class="hb-bento-unit">Por ano</span>
-    </div>
-    <div class="hb-bento-links">
-      <a class="hb-bento-link" id="desktop-dominio" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Registro%20de%20dom%C3%ADnio." target="_blank" rel="noopener noreferrer"><span class="hb-bento-link-copy"><strong>Registro de domínio</strong><small>Sujeito à disponibilidade</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
-    </div>
-  </article>
-  <article class="hb-bento-card hb-bento-5 hb-bento-package" id="desktop-grupo-320" data-svg-width="820" data-svg-height="240">
-    <svg class="hb-bento-ornament" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><rect x="20" y="35" width="65" height="65" rx="5"/><path d="M30 35V25h65v65H85M40 25V15h65v65H95"/></svg>
-    <div class="hb-bento-heading">
-      <h3>Presença Digital Completa</h3>
-      <p class="hb-bento-price">R$ 320,00</p>
-      <span class="hb-bento-unit">Pagamento único</span>
-    </div>
-    <div class="hb-bento-links">
-      <a class="hb-bento-link" id="desktop-site-completo" href="/sites02.html#presenca-digital"><span class="hb-bento-link-copy"><strong>Site + Identidade Visual</strong><small>Até 5 páginas · consulte o que inclui</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
-    </div>
-  </article>
-</div>
+      <div class="desktop-service-catalog hb-bento-catalog" aria-label="Serviços e valores de sites">
+        <article class="hb-bento-card hb-bento-1" id="desktop-grupo-3" aria-label="Atualização de Conteúdo">
+          <picture>
+            <source media="(min-width:851px)" srcset="/assets/img/cards/sites/sites-01-atualizacao.svg?v=9f0f78df62">
+            <img alt="" width="548" height="420" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+          </picture>
+          <a class="hb-art-link" id="desktop-insercao-conteudo" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Inser%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20de%20conte%C3%BAdo." target="_blank" rel="noopener noreferrer" aria-label="Inserção ou atualização de conteúdo · Texto pronto ou vídeo por link · R$ 3,00" style="--x:4.74453%;--y:46.19048%;--w:90.51095%;--h:18.09524%"></a>
+          <a class="hb-art-link" id="desktop-insercao-imagens" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Inser%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20de%20banner%20ou%20imagem." target="_blank" rel="noopener noreferrer" aria-label="Inserção ou atualização de banner ou imagem · Imagem pronta · R$ 3,00" style="--x:4.74453%;--y:67.61905%;--w:90.51095%;--h:18.09524%"></a>
+        </article>
+        <article class="hb-bento-card hb-bento-2" id="desktop-grupo-15" aria-label="Domínios e DNS">
+          <picture>
+            <source media="(min-width:851px)" srcset="/assets/img/cards/sites/sites-02-dns.svg?v=fe4cbeb537">
+            <img alt="" width="820" height="198" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+          </picture>
+          <a class="hb-art-link" id="desktop-dns" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Apontamento%20b%C3%A1sico%20de%20DNS." target="_blank" rel="noopener noreferrer" aria-label="Apontamento básico de DNS · configuração básica · R$ 15,00" style="--x:40.00000%;--y:24.74747%;--w:56.95122%;--h:38.38384%"></a>
+        </article>
+        <article class="hb-bento-card hb-bento-3" id="desktop-grupo-20" aria-label="Desenvolvimento de Sites">
+          <picture>
+            <source media="(min-width:851px)" srcset="/assets/img/cards/sites/sites-03-desenvolvimento.svg?v=316002920f">
+            <img alt="" width="820" height="198" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+          </picture>
+          <a class="hb-art-link" id="desktop-pagina" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Desenvolvimento%20de%20p%C3%A1gina." target="_blank" rel="noopener noreferrer" aria-label="Desenvolvimento de página · por página · R$ 20,00" style="--x:40.00000%;--y:24.74747%;--w:56.95122%;--h:38.38384%"></a>
+        </article>
+        <article class="hb-bento-card hb-bento-4" id="desktop-grupo-50" aria-label="Registro de domínio">
+          <picture>
+            <source media="(min-width:851px)" srcset="/assets/img/cards/sites/sites-04-registro.svg?v=2c36f21cd8">
+            <img alt="" width="548" height="240" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+          </picture>
+          <a class="hb-art-link" id="desktop-dominio" href="https://wa.me/5519999371521?text=Ol%C3%A1%2C%20HYPERBOREA!%20Gostaria%20de%20saber%20mais%20sobre%20este%20servi%C3%A7o%3A%20Registro%20de%20dom%C3%ADnio." target="_blank" rel="noopener noreferrer" aria-label="Registro de domínio por um ano · por ano · R$ 50,00" style="--x:4.74453%;--y:59.58333%;--w:90.51095%;--h:30.83333%"></a>
+        </article>
+        <article class="hb-bento-card hb-bento-5" id="desktop-grupo-320" aria-label="Pacotes de Presença Digital">
+          <picture>
+            <source media="(min-width:851px)" srcset="/assets/img/cards/sites/sites-05-presenca-digital.svg?v=46c2169b5c">
+            <img alt="" width="820" height="240" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+          </picture>
+          <a class="hb-art-link" id="desktop-site-completo" href="/sites02.html#presenca-digital" aria-label="Presença Digital Completa · pagamento único · R$ 320,00 · Ver o que está incluído no pacote" style="--x:40.00000%;--y:36.25000%;--w:56.95122%;--h:52.08333%"></a>
+        </article>
+      </div>
 <p class="hb-bento-note desktop-service-catalog">Valores conforme a unidade indicada. Inserções de R$ 3,00 por item pronto, em sites contratados com a HYPERBOREA.</p>
 <nav class="test-choices desktop-service-catalog" id="desktop-personalize" aria-label="Próximos passos">
         <a href="/design01.html"><strong>Personalize seu site</strong><span>Se preferir, criamos pra você.</span></a>
