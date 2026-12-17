@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1024" y2="286.72"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
   <title>HYPERBOREA — Cartão de Visita Polar, versão 2</title>
-  <g fill="#FAC002" transform="translate(0 65)">
+  <g fill="url(#hbGold)" transform="translate(0 65)">
     <path id="cartao-posterior" d="M145 320 Q137 278 179 270 L718 169 Q760 161 768 203 L788 309 H267 Q205 309 205 371 V622 Q195 622 187 577 Z"/>
     <path id="cartao-principal" fill-rule="evenodd" d="
       M267 333 H844 Q890 333 890 379 V689 Q890 735 844 735 H267 Q229 735 229 689 V379 Q229 333 267 333 Z

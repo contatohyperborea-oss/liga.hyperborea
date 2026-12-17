@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="143.36"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
   <title>HYPERBOREA — AV-002 Câmera Boreal</title>
-  <desc>Câmera audiovisual monocromática em Âmbar Solar. Rosa solar, frisos clássicos e recortes transparentes. Geometria vetorial editável.</desc>
-  <g fill="#FAC002" fill-rule="evenodd">
+  <desc>Gradiente dourado HYPERBOREA sobre fundo transparente.</desc>
+  <g fill="url(#hbGold)" fill-rule="evenodd">
     <!-- Alça superior inspirada em um lintel clássico -->
     <path id="lintel" d="M108 105 H290 Q295 105 295 110 V119 Q295 124 290 124 H108 Q103 124 103 119 V110 Q103 105 108 105 Z"/>
     <path id="alca" d="M117 132 H281 V170 H252 V147 H146 V170 H117 Z"/>

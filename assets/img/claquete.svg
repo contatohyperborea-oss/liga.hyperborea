@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="143.36"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
   <title>HYPERBOREA — Claquete Solar</title>
-  <desc>Elemento audiovisual monocromático. Âmbar Solar, fundo transparente, recortes vetoriais.</desc>
-  <g fill="#FAC002" fill-rule="evenodd">
+  <desc>Gradiente dourado HYPERBOREA sobre fundo transparente.</desc>
+  <g fill="url(#hbGold)" fill-rule="evenodd">
     <!-- Braço articulado com recortes diagonais -->
     <path d="M76 117 H426 Q434 117 434 125 V165 Q434 173 426 173 H76 Q68 173 68 165 V125 Q68 117 76 117 Z M108 117 H137 L163 173 H134 Z M190 117 H219 L245 173 H216 Z M272 117 H301 L327 173 H298 Z M354 117 H383 L409 173 H380 Z" transform="rotate(-16 68 173)"/>
     <!-- Régua fixa -->

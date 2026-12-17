@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="143.36"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
   <title>HYPERBOREA — AV-004 Rolo Cinematográfico</title>
-  <desc>Rolo de película em Âmbar Solar com estrela do Norte, aro clássico e recortes transparentes. Elemento vetorial monocromático.</desc>
-  <g fill="#FAC002" fill-rule="evenodd">
+  <desc>Gradiente dourado HYPERBOREA sobre fundo transparente.</desc>
+  <g fill="url(#hbGold)" fill-rule="evenodd">
     <!-- Aro externo, separado por um friso circular transparente. -->
     <path id="aro" d="M207 49 A158 158 0 1 1 207 365 A158 158 0 1 1 207 49 Z M207 62 A145 145 0 1 0 207 352 A145 145 0 1 0 207 62 Z"/>
     <!-- Disco com quatro aberturas de bobina e rosa solar central. -->

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="143.36"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
   <title>HYPERBOREA — Paleta Boreal</title>
-  <desc>Paleta artística monocromática com cinco amostras, abertura para o polegar e estrela do Norte. Âmbar Solar, recortes transparentes.</desc>
-  <g fill="#FAC002">
+  <desc>Gradiente dourado HYPERBOREA sobre fundo transparente.</desc>
+  <g fill="url(#hbGold)">
     <path id="paleta" fill-rule="evenodd" d="
       M251 62 C155 57 72 110 48 202 C21 307 78 400 173 434 C264 467 377 441 435 375 C471 334 477 283 438 261 C417 249 388 251 369 235 C349 218 354 193 372 173 C389 154 413 137 406 113 C394 77 321 58 251 62 Z
       M298 115 C314 99 338 98 350 110 C363 123 356 142 340 153 C324 165 303 163 292 150 C282 139 286 127 298 115 Z

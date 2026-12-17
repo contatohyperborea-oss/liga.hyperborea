@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1024" y2="286.72"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
   <title>HYPERBOREA — Chip de Inteligência Artificial</title>
-  <g fill="#FAC002">
+  <g fill="url(#hbGold)">
     <!-- Chamfered microchip frame; transparent center -->
     <path fill-rule="evenodd" d="M322 258H702L766 322V702L702 766H322L258 702V322Z M338 296H686L728 338V686L686 728H338L296 686V338Z"/>
     <!-- Twelve circuit traces, arranged in rotational symmetry -->
-    <g fill="none" stroke="#FAC002" stroke-width="26" stroke-linejoin="round" stroke-linecap="butt">
+    <g fill="none" stroke="url(#hbGold)" stroke-width="26" stroke-linejoin="round" stroke-linecap="butt">
       <path d="M378 272V216L334 172V145 M512 272V130 M646 272V216L690 172V145"/>
       <path d="M378 752V808L334 852V879 M512 752V894 M646 752V808L690 852V879"/>
       <path d="M272 378H216L172 334H145 M272 512H130 M272 646H216L172 690H145"/>

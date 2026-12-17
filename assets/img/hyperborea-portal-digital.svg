@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1024" y2="286.72"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
   <title>HYPERBOREA — Portal Digital</title>
-  <g fill="#FAC002" fill-rule="evenodd">
+  <g fill="url(#hbGold)" fill-rule="evenodd">
     <!-- Browser: solid frame, transparent viewport and toolbar controls -->
     <path d="M168 152H856Q912 152 912 208V804Q912 860 856 860H168Q112 860 112 804V208Q112 152 168 152Z M172 282Q154 282 154 300V800Q154 818 172 818H852Q870 818 870 800V300Q870 282 852 282Z M180 217a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z M226 217a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z M272 217a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z M354 200H809Q826 200 826 217Q826 234 809 234H354Q337 234 337 217Q337 200 354 200Z"/>
     <!-- Solar compass, with transparent diamond at center -->

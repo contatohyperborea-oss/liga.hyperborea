@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1024" y2="286.72"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
+  <title>HYPERBOREA — DV-005 Quadros de Criação</title>
+  <g fill="url(#hbGold)">
+    <!-- Rear frame: only visible portions, with actual transparent spacing -->
+    <path d="M192 169H713Q773 169 773 229V247H727V229Q727 215 713 215H192Q160 215 160 247V652Q160 684 192 684H200V730H192Q114 730 114 652V247Q114 169 192 169Z"/>
+    <!-- Front frame with a transparent opening -->
+    <path fill-rule="evenodd" d="M292 274H832Q910 274 910 352V777Q910 855 832 855H292Q214 855 214 777V352Q214 274 292 274ZM292 324Q264 324 264 352V777Q264 805 292 805H832Q860 805 860 777V352Q860 324 832 324Z"/>
+    <!-- Mountain composition with transparent snow cuts -->
+    <path fill-rule="evenodd" d="M292 778L406 621L450 658L552 478L666 661L707 616L832 778ZM476 649L552 517L625 634L581 608L557 649L536 590ZM352 751L410 669L434 691L401 686ZM673 715L708 661L763 735L716 704L706 728Z"/>
+    <!-- Eight-point northern star with transparent diamond heart -->
+    <path fill-rule="evenodd" d="M744 351L758 402L793 384L775 419L826 433L775 447L793 482L758 464L744 515L730 464L695 482L713 447L662 433L713 419L695 384L730 402ZM744 415L726 433L744 451L762 433Z"/>
+  </g>
+</svg>

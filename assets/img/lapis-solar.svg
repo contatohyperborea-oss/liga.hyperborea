@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="-512" y1="-512" x2="512" y2="-225.27999999999997"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
   <title>HYPERBOREA — Lápis Solar</title>
-  <desc>Lápis de desenho em Âmbar Solar, com caneluras clássicas e rosa solar de oito pontas em recorte transparente.</desc>
-  <g fill="#FAC002" transform="translate(512 512) rotate(43)">
+  <desc>Gradiente dourado HYPERBOREA sobre fundo transparente.</desc>
+  <g fill="url(#hbGold)" transform="translate(512 512) rotate(43)">
     <path id="borracha" d="M-110 -304 V-350 Q-110 -385 -75 -385 H75 Q110 -385 110 -350 V-304 Z"/>
     <path id="anel-classico" d="M-128 -289 Q-136 -289 -136 -281 V-269 Q-136 -261 -128 -261 H128 Q136 -261 136 -269 V-281 Q136 -289 128 -289 Z M-116 -249 H116 V-228 H-116 Z"/>
     <path id="corpo-canelado" fill-rule="evenodd" d="M-110 -214 H110 V180 H-110 Z

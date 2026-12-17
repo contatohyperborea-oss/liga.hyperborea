@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1248" height="1248" viewBox="0 0 1248 1248">
+<svg xmlns="http://www.w3.org/2000/svg" width="1248" height="1248" viewBox="0 0 1248 1248"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1248" y2="349.44000000000005"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
   <title>HYPERBOREA — Bússola do Norte</title>
-  <desc>Rosa dos ventos vetorial monocromática. Dourado Solar, fundo e recortes transparentes.</desc>
-  <g fill="#F7AE08">
+  <desc>Gradiente dourado HYPERBOREA sobre fundo transparente.</desc>
+  <g fill="url(#hbGold)">
     <path id="letra-n" d="M555 40 H596 L664 119 V65 Q664 52 648 50 V40 H695 V50 Q679 52 679 65 V163 H666 L585 68 V133 Q585 147 603 148 V158 H555 V148 Q570 147 570 133 V59 Q570 51 555 50 Z"/>
     <path id="anel" fill-rule="evenodd" d="M623 233 A426 433 0 1 1 623 1099 A426 433 0 1 1 623 233 Z M623 267 A392 399 0 1 0 623 1065 A392 399 0 1 0 623 267 Z"/>
     <path id="norte" d="M623 170 L664 242 L623 292 L582 242 Z"/>

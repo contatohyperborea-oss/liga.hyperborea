@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1024" y2="286.72"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
 <title>HYPERBOREA — Selo de Identidade</title>
-<g fill="#FAC002">
+<g fill="url(#hbGold)">
 <path id="aro" fill-rule="evenodd" d="M512 83 A429 429 0 1 1 512 941 A429 429 0 1 1 512 83 Z M512 113 A399 399 0 1 0 512 911 A399 399 0 1 0 512 113 Z"/>
 <path id="aro-interno" fill-rule="evenodd" d="M512 137 A375 375 0 1 1 512 887 A375 375 0 1 1 512 137 Z M512 146 A366 366 0 1 0 512 878 A366 366 0 1 0 512 146 Z"/>
 <g id="monograma-original" transform="translate(512 510) scale(.49) translate(-763 -762)">
