@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="168 86 1194 1369" width="1194" height="1369"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="168" y1="86" x2="1362" y2="469.32000000000005"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="168 86 1194 1369" width="1194" height="1369">
 <title>HYPERBOREA — Portal de Hiperbórea</title>
-<desc>Gradiente dourado HYPERBOREA sobre fundo transparente.</desc>
-<g fill="url(#hbGold)" fill-rule="evenodd">
+<desc>Vetorização da referência original, cor sólida, espaços vazados e fundo transparente.</desc>
+<g fill="#F7AE08" fill-rule="evenodd">
   <path id="parte-01" d="M196,1424 L197,1426 L1333,1426 L1282,1362 L1277,1359 L248,1359 L244,1362 Z"/>
   <path id="parte-02" d="M321,1338 L322,1340 L1200,1340 L1200,1338 L1166,1293 L1162,1290 L358,1289 L353,1293 Z"/>
   <path id="parte-03" d="M476,1268 L477,1270 L1055,1270 L1054,1265 L1031,1228 L1026,1225 L506,1225 L503,1226 Z"/>

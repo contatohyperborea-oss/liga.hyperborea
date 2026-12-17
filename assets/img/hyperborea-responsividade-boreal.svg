@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1024" y2="286.72"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <title>HYPERBOREA — WD-001 Responsividade Boreal</title>
-  <g fill="url(#hbGold)" transform="translate(0 22)">
+  <g fill="#FAC002" transform="translate(0 22)">
     <!-- Desktop, with a transparent screen and clearance for the tablet -->
     <path id="monitor" d="M137 192H698Q746 192 746 240V320H700V246Q700 238 692 238H143Q135 238 135 246V544H608V590H137Q89 590 89 542V240Q89 192 137 192Z"/>
     <!-- Classical stepped pedestal -->

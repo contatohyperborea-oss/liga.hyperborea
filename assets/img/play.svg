@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="143.36"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <title>HYPERBOREA — AV-003 Megafone Solar</title>
-  <desc>Gradiente dourado HYPERBOREA sobre fundo transparente.</desc>
-  <g fill="url(#hbGold)" fill-rule="evenodd">
+  <desc>Megafone monocromático em Âmbar Solar, com estrela do Norte e frisos clássicos em recortes transparentes.</desc>
+  <g fill="#FAC002" fill-rule="evenodd">
     <!-- Empunhadura com canelura em negativo -->
     <path id="empunhadura" d="M117 310 H176 L210 414 Q214 429 200 434 L167 445 Q153 450 147 435 Z M151 333 Q145 335 148 344 L174 414 Q177 421 183 419 Q189 417 186 410 L160 340 Q157 331 151 333 Z"/>
     <!-- Bocal traseiro -->

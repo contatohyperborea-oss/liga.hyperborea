@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="143.36"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <title>HYPERBOREA — AV-005 Microfone de Apolo</title>
-  <desc>Gradiente dourado HYPERBOREA sobre fundo transparente.</desc>
-  <g fill="url(#hbGold)" fill-rule="evenodd">
+  <desc>Microfone clássico em Âmbar Solar, com estrela do Norte, caneluras e pedestal de inspiração grega. Vetores monocromáticos com recortes transparentes.</desc>
+  <g fill="#FAC002" fill-rule="evenodd">
     <path id="capsula" d="M256 40 C200 40 160 79 160 134 V257 C160 310 201 345 256 345 C311 345 352 310 352 257 V134 C352 79 312 40 256 40 Z
       M218 77 H294 A6 6 0 0 1 294 89 H218 A6 6 0 0 1 218 77 Z
       M201 101 H311 A6 6 0 0 1 311 113 H201 A6 6 0 0 1 201 101 Z

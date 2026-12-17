@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="hbGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1024" y2="286.72"><stop offset="0" stop-color="#D4AF37"/><stop offset="0.18" stop-color="#FFE6A0"/><stop offset="0.36" stop-color="#D4AF37"/><stop offset="0.55" stop-color="#FFE6A0"/><stop offset="0.72" stop-color="#D4AF37"/><stop offset="0.88" stop-color="#FFE6A0"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <title>Código Solar — HYPERBOREA</title>
-  <g fill="url(#hbGold)">
+  <g fill="#FAC002">
     <path d="M512 108 528 178 571 151 546 194 616 210 546 226 571 269 528 242 512 312 496 242 453 269 478 226 408 210 478 194 453 151 496 178Z M512 190 492 210 512 230 532 210Z" fill-rule="evenodd"/>
     <path d="M342 355 111 528 342 701 384 645 228 528 384 411Z"/>
     <path d="M682 355 913 528 682 701 640 645 796 528 640 411Z"/>
