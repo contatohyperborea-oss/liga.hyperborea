@@ -41,8 +41,17 @@
       svg.append(el);
       return el;
     }
-    const ribbons = Array.from({length: 9}, () => shape('path'));
-    const sparks = Array.from({length: 7}, () => shape('circle'));
+    // Quatro faixas compartilham as curvas de até 12 amostras.
+    const ribbons = Array.from({length: 4}, (_, i) => {
+      const path = shape('path');
+      path.setAttribute('stroke-width', 3.6 - i * 0.9);
+      return path;
+    });
+    ribbons[0].id = 'vento-frente';
+
+    const sparks = Array.from({length: 12}, () => ({}));
+    const dust = shape('path');
+    dust.setAttribute('class', 'poeira');
     const pulse = shape('circle');
     pulse.setAttribute('class', 'pulso');
     document.body.append(svg);
@@ -59,24 +68,24 @@
     }
 
     function sample(p) {
-      if (!last || p.t - last.t > 160) points = [];
+      if (!last || p.t - last.t > 240) points = [];
       else {
         const distance = Math.hypot(p.x - last.x, p.y - last.y);
         const speed = distance / Math.max(1, p.t - last.t);
         // Descarta saltos e prolonga o rastro em movimentos rápidos.
-        if (distance > 320) points = [];
+        if (distance > 540) points = [];
         else if (distance > 0) {
           if (!points.length) points.push(last);
           points.push(p);
-          if (points.length > ribbons.length + 1) points.shift();
-          if (distance > 3 && Math.random() < 0.42) {
+          if (points.length > 13) points.shift();
+          if (distance > 3 && Math.random() < 0.68) {
             const dot = sparks[nextSpark++ % sparks.length];
             dot.birth = p;
             dot.wind = Math.random() * 18 - 9;
-            dot.setAttribute('r', 1 + Math.random() * 1.2);
+            dot.radius = 1.4 + Math.random() * 1.8;
           }
         }
-        p.life = 180 + Math.min(180, speed * 60);
+        p.life = 220 + Math.min(200, speed * 60);
       }
       last = p;
     }
@@ -87,32 +96,44 @@
       if (pending) sample(pending);
       pending = null;
       let active = false;
-      ribbons.forEach((line, i) => {
-        const b = points[points.length - 1 - i];
-        const a = points[points.length - 2 - i];
-        const f = a && b ? (1 - i / ribbons.length) * (1 - (now - b.t) / b.life) : 0;
-        line.style.opacity = Math.max(0, f * 0.76);
-        if (f <= 0) return;
+      // Agrupa os trechos por espessura; não redesenha a geometria em repouso.
+      const head = points.length - 1;
+      ribbons.forEach((line, group) => {
+        const end = head - 3 * group;
+        const tip = points[end];
+        const fade = end > 0 ? Math.max(0, 1 - (now - tip.t) / tip.life) : 0;
+        line.style.opacity = fade * (0.96 - group * 0.19);
+        if (!fade) return;
         active = true;
-        const c = points[points.length - 3 - i] || a;
-        const x = i ? (a.x + b.x) / 2 : b.x;
-        const y = i ? (a.y + b.y) / 2 : b.y;
-        if (line.tip !== b) {
-          line.tip = b;
-          line.setAttribute('d', 'M' + (a.x+c.x)/2 + ' ' + (a.y+c.y)/2 +
-          ' Q' + a.x + ' ' + a.y + ' ' + x + ' ' + y);
+        if (line.tip === tip) return;
+        line.tip = tip;
+        let d = '';
+        for (let k = Math.max(1, end - 2); k <= end; k++) {
+          const a = points[k - 1], b = points[k], c = points[k - 2] || a;
+          if (!d) d = 'M' + (a.x+c.x)/2 + ' ' + (a.y+c.y)/2;
+          const x = k === head ? b.x : (a.x+b.x)/2;
+          const y = k === head ? b.y : (a.y+b.y)/2;
+          d += 'Q' + a.x + ' ' + a.y + ' ' + x + ' ' + y;
         }
-        line.setAttribute('stroke-width', 3 * f);
+        line.setAttribute('d', d);
       });
+      // Todas as faíscas em um único caminho vetorial.
+      let stars = '';
       for (const dot of sparks) {
         const p = dot.birth;
-        const age = p ? (now - p.t) / 390 : 1;
-        dot.style.opacity = Math.max(0, 0.9 * (1 - age));
-        if (age >= 1) continue;
+        if (!p) continue;
+        const age = (now - p.t) / 460;
+        if (age >= 1) { dot.birth = null; continue; }
         active = true;
-        dot.setAttribute('cx', p.x + age * dot.wind);
-        dot.setAttribute('cy', p.y - age * 14);
+        const x = Math.round(p.x + age * dot.wind);
+        const y = Math.round(p.y - age * 19);
+        const r = Math.round(dot.radius * (1 - age) * 10) / 10;
+        const w = r * 0.32;
+        stars += 'M' + x + ' ' + (y-r) + 'l' + w + ' ' + (r-w) +
+          ' ' + (r-w) + ' ' + w + ' ' + (w-r) + ' ' + w + ' ' + (-w) + ' ' + (r-w) +
+          ' ' + (-w) + ' ' + (w-r) + ' ' + (w-r) + ' ' + (-w) + ' ' + (r-w) + ' ' + (-w) + 'Z';
       }
+      dust.setAttribute('d', stars);
       const age = flash ? (now - flash.t) / 260 : 1;
       pulse.style.opacity = Math.max(0, 1 - age);
       if (age < 1) {
