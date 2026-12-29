@@ -1,7 +1,8 @@
 
 @media (min-width: 851px) {
   html.hb-vento, html.hb-vento body, html.hb-vento body * {
-    cursor: none !important;
+    /* rosa-solar.svg original, com margem para o brilho e centro em 24,24. */
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%22-165%20-165%201130%201130%22%3E%3Cpath%20fill%3D%22%23C6A069%22%20fill-rule%3D%22evenodd%22%20style%3D%22filter%3Adrop-shadow(0%2024px%2024px%20%23805400)%20drop-shadow(0%200%2070px%20%23F7AE08)%22%20d%3D%22M400%2022%20453%20305%20590%20210%20495%20347%20778%20400%20495%20453%20590%20590%20453%20495%20400%20778%20347%20495%20210%20590%20305%20453%2022%20400%20305%20347%20210%20210%20347%20305Z%20M400%20335%20465%20400%20400%20465%20335%20400Z%22%2F%3E%3C%2Fsvg%3E") 24 24, auto !important;
   }
   html.hb-vento :is(input, textarea, select, video, audio, iframe, [contenteditable], :disabled),
   html.hb-vento :is([contenteditable], :disabled) * {
@@ -11,7 +12,7 @@
     display:block; pointer-events:auto; margin-top:8px; padding:9px 14px;
     border:0; border-radius:6px; background:#F7AE08; color:#000; font:bold 15px Arial;
   }
-  .hb-vento-rastro, .hb-vento-star {
+  .hb-vento-rastro {
     position: fixed;
     inset: 0;
     width: 100%;
@@ -19,14 +20,10 @@
     pointer-events: none;
     z-index: 2147483647;
     overflow: hidden;
+    contain: strict;
     fill: var(--dourado-solar);
   }
-  .hb-vento-star {
-    inset: 0 auto auto 0;
-    width: 34px;
-    height: 34px;
-    filter: drop-shadow(0 1px 1px var(--dourado-contraste)) drop-shadow(0 0 3px var(--dourado-solar));
-  }
+
   .hb-vento-rastro path {
     fill: none;
     stroke: var(--dourado-radar);
