@@ -52,27 +52,40 @@
       svg.style.display = 'none';
     }
 
+    // Cada quadro mantém no máximo 12 trechos de 32 px. Movimentos rápidos
+    // substituem a cauda antiga em vez de apagar a linha ou cobrir a tela.
+    const segments = ribbons.length * 3;
+    const step = 32;
     function sample(p) {
-      if (!last || p.t - last.t > 240) points = [];
-      else {
-        const distance = Math.hypot(p.x - last.x, p.y - last.y);
-        const speed = distance / Math.max(1, p.t - last.t);
-        // Descarta saltos e prolonga o rastro em movimentos rápidos.
-        if (distance > 540) points = [];
-        else if (distance > 0) {
-          if (!points.length) points.push(last);
-          points.push(p);
-          if (points.length > 13) points.shift();
-          if (distance > 3 && Math.random() < 0.68) {
-            const dot = sparks[nextSpark++ % sparks.length];
-            dot.birth = p;
-            dot.wind = Math.random() * 18 - 9;
-            dot.radius = 1.4 + Math.random() * 1.8;
-          }
-        }
-        p.life = 220 + Math.min(200, speed * 60);
-      }
+      const from = last;
       last = p;
+      if (!from || p.t - from.t > 240) {
+        points.length = 0;
+        return;
+      }
+      const dx = p.x - from.x, dy = p.y - from.y;
+      const distance = Math.hypot(dx, dy);
+      if (!distance) return;
+      const dt = Math.max(1, p.t - from.t);
+      const life = 220 + Math.min(200, distance / dt * 60);
+      const count = Math.ceil(distance / step);
+      const start = Math.max(0, count - segments);
+      if (start) points.length = 0;
+      for (let i = start || (points.length ? 1 : 0); i <= count; i++) {
+        const ratio = i / count;
+        const point = {
+          x: from.x + dx * ratio, y: from.y + dy * ratio,
+          t: from.t + (p.t - from.t) * ratio, life
+        };
+        points.push(point);
+        if (i && distance > 3 && Math.random() < 0.68) {
+          const dot = sparks[nextSpark++ % sparks.length];
+          dot.birth = point;
+          dot.wind = Math.random() * 18 - 9;
+          dot.radius = 1.4 + Math.random() * 1.8;
+        }
+      }
+      if (points.length > segments + 1) points.splice(0, points.length - segments - 1);
     }
 
     function draw() {
@@ -107,6 +120,11 @@
       for (const dot of sparks) {
         const p = dot.birth;
         if (!p) continue;
+        // Não repintar partículas distantes em outra região da tela.
+        if (last && (Math.abs(last.x - p.x) > 420 || Math.abs(last.y - p.y) > 420)) {
+          dot.birth = null;
+          continue;
+        }
         const age = (now - p.t) / 460;
         if (age >= 1) { dot.birth = null; continue; }
         active = true;
@@ -141,6 +159,10 @@
         root.classList.add('hb-vento');
       }
       pending = {x: e.clientX, y: e.clientY, t: performance.now()};
+      if (!last || pending.t - last.t > 240) {
+        points.length = 0;
+        last = pending;
+      }
       if (e.type === 'pointerdown' && e.button === 0) flash = pending;
       if (!frame) frame = requestAnimationFrame(draw);
     }
