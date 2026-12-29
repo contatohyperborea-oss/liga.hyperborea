@@ -1,0 +1,2469 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <link rel="preload" as="image" href="/assets/img/botoes/menu/menu-hamburguer.svg?v=3a497e1" media="(max-width:850px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/img/botoes/menu/menu-hyperborea.svg?v=01521c5" media="(max-width:850px)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.hyperborea.com.br/">
+  <meta name="description" content="A HYPERBOREA é uma agência criativa com atendimento 100% online em todo o Brasil. Criamos logotipos, identidades visuais, sites e vídeos comerciais.">
+
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/img/pwa/logo-oficial-192.png">
+
+  <script>
+    let installPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      installPrompt = event;
+    });
+  </script>
+
+  <title>HYPERBOREA — Teste de layout desktop</title>
+
+  <link rel="icon"
+        href="/assets/img/monograma-h.svg"
+        type="image/svg+xml">
+
+  <style>
+
+    /* ========================================
+       01 — PALETA OFICIAL HYPERBOREA
+       ======================================== */
+
+    :root {
+      --institucional:#000000;
+      --marmore-grego:#F5EFE4;
+      --vinho:#810123;
+      --azul-boreal:#002161;
+      --verde:#005B33;
+      --branco-polar:#FEF9EF;
+      --marfim:#FEF7EE;
+      --dourado-solar:#F7AE08;
+      --dourado-radar:#C68301;
+      --dourado-contraste:#805400;
+      --texto:var(--branco-polar);
+      --suave:rgba(254,249,239,.78);
+      --linha:rgba(254,249,239,.22);
+      --linha-solar:rgba(247,174,8,.35);
+    }
+
+    /* ========================================
+       02 — CONFIGURAÇÕES GERAIS
+       ======================================== */
+
+    *,*::before,*::after {
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:86px;
+    }
+
+    body {
+      margin:0;
+      min-width:320px;
+      overflow-x:clip;
+      color:#000000;
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:var(--marmore-grego);
+    }
+
+    img {display:block;max-width:100%}
+    a {color:inherit;text-decoration:none}
+    button,summary {cursor:pointer}
+    button {font:inherit}
+    [hidden] {display:none!important}
+    h1,h2,h3,p {margin:0}
+
+    h1,h2,h3 {
+      font-family:Georgia,"Times New Roman",serif;
+      font-weight:500;
+      color:var(--marfim);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline:2px solid var(--dourado-solar);
+      outline-offset:5px;
+    }
+
+    .container {
+      width:min(1160px,calc(100% - 40px));
+      margin-inline:auto;
+    }
+
+    .eyebrow {
+      font-size:.69rem;
+      font-weight:750;
+      letter-spacing:.25em;
+      text-transform:uppercase;
+      color:var(--dourado-solar);
+    }
+
+    .gold {
+      color:var(--dourado-solar);
+    }
+
+    /* ========================================
+       03 — MÁRMORE GREGO E ELEMENTOS GRÁFICOS
+       ======================================== */
+
+    .page-shell {
+      position:relative;
+      isolation:isolate;
+      overflow:clip;
+    }
+
+    .site-background {
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      background:var(--marmore-grego) url("/assets/img/marmore-grego-teste.svg") center top / 900px repeat;
+    }
+
+    .site-background::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+
+      background-image:
+        url("/assets/img/bussola-solar.svg"),
+        url("/assets/img/montanhas.svg"),
+        url("/assets/img/portal-grego.svg"),
+        url("/assets/img/rosa-solar.svg"),
+        url("/assets/img/ornamento-linear.svg"),
+        url("/assets/img/monograma-h.svg");
+
+      background-position:
+        right -60px top 3%,
+        left -80px top 22%,
+        right -60px top 40%,
+        left -40px top 60%,
+        right -80px top 78%,
+        left -40px top 95%;
+
+      background-size:
+        420px auto,
+        460px auto,
+        350px auto,
+        320px auto,
+        500px auto,
+        300px auto;
+
+      background-repeat:no-repeat;
+      opacity:.16;
+    }
+
+    /* ========================================
+       04 — CABEÇALHO
+       ======================================== */
+
+    .site-header {
+      position:sticky;
+      top:0;
+      z-index:20;
+      min-height:75px;
+      border-bottom:1px solid var(--linha-solar);
+      background:linear-gradient(180deg, #000 0%, #232323 100%);
+      backdrop-filter:blur(12px);
+    }
+
+    .nav-row {
+      min-height:75px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand {
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+      color:var(--marfim);
+    }
+
+    .brand-mark {
+      width:43px;
+      height:48px;
+      display:grid;
+      place-items:center;
+      flex:none;
+    }
+
+    .brand-mark img {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+    }
+
+    .brand-text {
+      font:600 clamp(.99rem,2vw,1.45rem)/1.1 Georgia,serif;
+      letter-spacing:.16em;
+      white-space:nowrap;
+    }
+
+    .brand-text small {
+      display:block;
+      font:600 .55rem/1.5 system-ui,sans-serif;
+      letter-spacing:.35em;
+      color:var(--dourado-solar);
+      margin-top:5px;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:22px;
+      color:var(--branco-polar);
+      font-size:.86rem;
+    }
+
+    .nav-links a {
+      text-align:center;
+    }
+
+    .nav-links a:hover {
+      color:var(--dourado-solar);
+    }
+
+    .nav-links .nav-cta {
+      padding:10px 15px;
+      border:1px solid var(--dourado-radar);
+      color:var(--marfim);
+    }
+
+    /* MENU MOBILE */
+
+    .mobile-menu {
+      display:none;
+      position:relative;
+      flex:none;
+    }
+
+    .mobile-menu summary {
+      list-style:none;
+      border:1px solid var(--marfim);
+      padding:9px 13px;
+      color:var(--marfim);
+      font-size:.85rem;
+      font-weight:700;
+      text-align:center;
+      border-radius:0;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+      display:none;
+    }
+
+    .mobile-menu nav {
+      position:absolute;
+      right:0;
+      top:calc(100% + 12px);
+      min-width:202px;
+      max-height:75vh;
+      max-height:75dvh;
+      overflow-y:auto;
+      z-index:30;
+      padding:12px;
+      background:var(--institucional);
+      border:1px solid var(--dourado-radar);
+      box-shadow:0 18px 40px #000a;
+      display:grid;
+      gap:8px;
+    }
+
+    .mobile-menu:not([open]) nav {
+      display:none;
+    }
+
+    .mobile-menu nav a {
+      display:block;
+      padding:12px 14px;
+      border:1px solid var(--linha);
+      white-space:nowrap;
+      text-align:center;
+      color:var(--branco-polar);
+      transition:border-color .2s,background .2s;
+    }
+
+    .mobile-menu nav a:hover,
+    .mobile-menu nav a:focus-visible {
+      border-color:var(--dourado-solar);
+      background:#FEF9EF12;
+    }
+
+    /* ========================================
+       05 — VÍDEO INSTITUCIONAL
+       ATUALIZAÇÃO: 01/12/2026
+       YOUTUBE: EW9-NG5u4hA
+       ======================================== */
+
+    main {
+      display:block;
+      width:100%;
+    }
+
+    .welcome-media {
+      padding:clamp(25px,5vw,55px) 0 clamp(25px,4vw,48px);
+      border-bottom:1px solid #C6830155;
+      text-align:center;
+    }
+
+    .welcome-media .eyebrow {
+      margin-bottom:10px;
+      color:var(--dourado-contraste);
+    }
+
+    .welcome-media h1 {
+      font-size:clamp(1.55rem,3.1vw,2.55rem);
+      margin-bottom:10px;
+      color:#000000;
+    }
+
+    .welcome-slogan {
+      max-width:30ch;
+      margin:0;
+      color:#232323;
+      font:600 clamp(1.32rem,3vw,2rem)/1.22 Georgia,serif;
+      text-wrap:balance;
+    }
+
+    .video-intro {
+      color:#000000CC;
+      font-size:.92rem;
+      line-height:1.6;
+      margin:0 auto 19px;
+      max-width:600px;
+    }
+
+    .video-shell {
+      position:relative;
+      margin:0 auto;
+      width:min(100%,760px);
+      aspect-ratio:16/9;
+      background:var(--institucional);
+      border:1px solid var(--dourado-radar);
+      box-shadow:0 20px 55px #0009;
+      overflow:hidden;
+    }
+
+    .video-shell iframe {
+      display:block;
+      width:100%;
+      height:100%;
+      border:0;
+      background:var(--institucional);
+    }
+
+    .video-poster {
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .video-trigger {
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      border:0;
+      padding:0;
+      background:linear-gradient(
+        0deg,
+        rgba(0,0,0,.36),
+        transparent 45%
+      );
+      color:var(--branco-polar);
+      transition:background .2s;
+    }
+
+    .video-trigger:hover {
+      background:linear-gradient(
+        0deg,
+        rgba(0,0,0,.50),
+        rgba(0,0,0,.12)
+      );
+    }
+
+    .video-trigger:focus-visible {
+      outline:3px solid var(--marfim);
+      outline-offset:-5px;
+    }
+
+    .video-play-icon {
+      width:clamp(64px,11vw,92px);
+      height:clamp(64px,11vw,92px);
+      border:2px solid var(--marfim);
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:rgba(0,0,0,.88);
+      box-shadow:
+        0 7px 28px #000a,
+        0 0 25px #F7AE0855;
+      transition:transform .24s,box-shadow .24s;
+    }
+
+    .video-play-icon svg {
+      width:36%;
+      height:36%;
+      margin-left:5px;
+      fill:currentColor;
+    }
+
+    .video-trigger:hover .video-play-icon {
+      transform:scale(1.10);
+      box-shadow:
+        0 9px 32px #000b,
+        0 0 40px #F7AE0888;
+    }
+
+    .video-after {
+      margin-top:12px;
+      display:grid;
+      justify-items:center;
+      gap:9px;
+    }
+
+    .video-after a {
+      color:#000000;
+      font-size:.8rem;
+      border-bottom:1px solid var(--dourado-radar);
+      padding-bottom:2px;
+    }
+
+    .video-message {
+      min-height:1.2em;
+      color:#000000CC;
+      font-size:.8rem;
+    }
+
+    /* ========================================
+       06 — NOSSOS SERVIÇOS
+       ESTRUTURA ORIGINAL DESKTOP
+       ======================================== */
+
+    .services-heading {
+      text-align:center;
+      padding:65px 0 7px;
+    }
+
+    .services-heading h2 {
+      font-size:clamp(2.5rem,5.2vw,5.2rem);
+      line-height:1.05;
+      letter-spacing:-.02em;
+      margin:13px auto 17px;
+      color:#000000;
+    }
+
+    .services-heading .eyebrow,
+    .services-heading .gold {
+      color:var(--dourado-contraste);
+    }
+
+    .services-heading p:last-child {
+      margin:0 auto;
+      max-width:650px;
+      line-height:1.8;
+      color:#000000CC;
+    }
+
+    .services-grid {
+      width:min(1180px,calc(100% - 48px));
+      margin:62px auto 46px;
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      align-items:stretch;
+      gap:clamp(14px,1.8vw,26px);
+    }
+
+    .service-panel:nth-child(1) {
+      --area:var(--verde);
+    }
+
+    .service-panel:nth-child(2) {
+      --area:var(--vinho);
+    }
+
+    .service-panel:nth-child(3) {
+      --area:var(--azul-boreal);
+    }
+
+    .service-panel {
+      display:block;
+      min-width:0;
+      min-height:0;
+      padding:0;
+      color:var(--branco-polar);
+      background:linear-gradient(
+        145deg,
+        var(--area),
+        #000000 135%
+      );
+      border:1px solid var(--linha);
+      box-shadow:0 16px 44px #0006;
+    }
+
+    .service-panel > .container {
+      width:100%;
+      height:100%;
+      padding:clamp(14px,1.5vw,22px);
+    }
+
+    .service-layout {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:25px;
+      height:100%;
+      width:100%;
+    }
+
+    /* ========================================
+       CARTÕES VETORIZADOS ANIMADOS
+       TAMANHO DESKTOP PRESERVADO
+       ======================================== */
+
+    .card-stage {
+      width:min(100%,290px);
+      min-width:0;
+      margin-inline:auto;
+      perspective:1100px;
+      transform-style:preserve-3d;
+      pointer-events:none;
+    }
+
+    .motion-card {
+      position:relative;
+      width:100%;
+      transform-origin:center;
+      backface-visibility:hidden;
+      transform-style:preserve-3d;
+    }
+
+    .motion-card::before {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:15px -16px -14px 16px;
+      border:1px solid var(--linha-solar);
+      background:#00000088;
+    }
+
+    .card-link {
+      display:block;
+      position:relative;
+      pointer-events:auto;
+      cursor:pointer;
+      outline-offset:7px;
+      -webkit-tap-highlight-color:#F7AE0822;
+    }
+
+    .card-frame {
+      position:relative;
+      aspect-ratio:812/1024;
+      overflow:hidden;
+      border:1px solid var(--dourado-radar);
+
+      background:radial-gradient(
+        ellipse at 30% 20%,
+        var(--area),
+        transparent 85%
+      ),#000000;
+
+      box-shadow:
+        0 22px 42px #0008,
+        0 0 25px #F7AE0812;
+
+      transform:translateZ(0);
+
+      transition:
+        transform 1.3s cubic-bezier(.45,0,.15,1),
+        box-shadow 1.2s ease-in-out,
+        filter 1.2s ease-in-out;
+    }
+
+    .card-frame::before,
+    .card-frame::after {
+      content:"";
+      position:absolute;
+      z-index:3;
+      width:23px;
+      height:23px;
+      color:var(--marfim);
+      pointer-events:none;
+    }
+
+    .card-frame::before {
+      left:7px;
+      top:7px;
+      border-top:1px solid;
+      border-left:1px solid;
+    }
+
+    .card-frame::after {
+      right:7px;
+      bottom:7px;
+      border-right:1px solid;
+      border-bottom:1px solid;
+    }
+
+    .card-frame img {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      z-index:2;
+    }
+
+    .card-fallback {
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:16px;
+      text-align:center;
+      padding:25px;
+      color:var(--marfim);
+    }
+
+    .card-fallback .monogram {
+      font:400 5rem Georgia,serif;
+      color:var(--marfim);
+      opacity:.7;
+    }
+
+    .card-fallback span:last-child {
+      font:400 1.25rem/1.25 Georgia,serif;
+      letter-spacing:.04em;
+    }
+
+    /* ========================================
+       TEXTOS DOS DEPARTAMENTOS — DESKTOP
+       ======================================== */
+
+    .service-copy {
+      display:flex;
+      flex:1;
+      flex-direction:column;
+      align-items:center;
+      max-width:460px;
+      text-align:center;
+      width:100%;
+    }
+
+    .service-copy .card-indicator {
+      font-size:.69rem;
+      color:var(--dourado-solar);
+      letter-spacing:.20em;
+      margin-bottom:14px;
+    }
+
+    .service-copy h3 {
+      font-size:clamp(1.6rem,2.1vw,2.1rem);
+      letter-spacing:-.025em;
+      line-height:1.09;
+      margin:10px 0 17px;
+      color:var(--marfim);
+    }
+
+    .service-copy p {
+      color:var(--branco-polar);
+      font-size:.95rem;
+      line-height:1.74;
+      max-width:430px;
+    }
+
+    .small-rule {
+      width:77px;
+      height:1px;
+      background:linear-gradient(
+        90deg,
+        var(--dourado-solar),
+        transparent
+      );
+      margin:19px auto;
+    }
+
+    .service-tags {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:7px;
+      margin-bottom:24px;
+    }
+
+    .service-tags span {
+      border:1px solid var(--linha);
+      color:var(--marfim);
+      padding:6px 9px;
+      font-size:.72rem;
+      letter-spacing:.025em;
+    }
+
+    /* ========================================
+       BOTÕES DE ACESSO AOS DEPARTAMENTOS
+       ======================================== */
+
+    .service-link {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      margin-top:auto;
+      border:1px solid var(--dourado-solar);
+      color:var(--marfim);
+      padding:12px 19px;
+      font-weight:700;
+      font-size:.89rem;
+      background:#00000055;
+
+      transition:
+        background .24s,
+        box-shadow .24s,
+        transform .24s;
+
+      animation:pulsarServico 5.8s ease-in-out infinite;
+      animation-delay:var(--pulse-delay,0s);
+    }
+
+    .service-link .arrow {
+      font-size:1.3rem;
+      font-weight:400;
+    }
+
+    .service-panel:nth-child(2) .service-link {
+      --pulse-delay:1.4s;
+    }
+
+    .service-panel:nth-child(3) .service-link {
+      --pulse-delay:2.8s;
+    }
+
+    @keyframes pulsarServico {
+
+      0%,71%,100% {
+        transform:scale(1);
+        box-shadow:0 0 0 0 #F7AE0800;
+      }
+
+      78% {
+        transform:scale(1.055);
+        box-shadow:0 0 0 5px #F7AE0821;
+      }
+
+      83% {
+        transform:scale(.99);
+        box-shadow:0 0 0 2px #F7AE080F;
+      }
+
+      89% {
+        transform:scale(1.02);
+      }
+
+      94% {
+        transform:scale(1);
+      }
+
+    }
+
+    /* EFEITOS EXCLUSIVOS DE MOUSE */
+
+    @media (hover:hover) and (pointer:fine) {
+
+      .service-panel:hover {
+        position:relative;
+        z-index:2;
+      }
+
+      .card-link:hover .card-frame {
+        transform:translateY(-15px) scale(1.22);
+        border-color:var(--marfim);
+        filter:saturate(1.10) brightness(1.06);
+
+        box-shadow:
+          0 35px 75px #000d,
+          0 0 0 2px #F7AE0877,
+          0 0 55px #F7AE0899,
+          0 0 105px #F7AE0840;
+      }
+
+      .service-link:hover {
+        animation:none;
+        transform:translateY(-2px) scale(1.03);
+        background:var(--area);
+        box-shadow:0 7px 22px #0005;
+      }
+
+      .social-links a:hover img {
+        transform:scale(1.12);
+      }
+
+    }
+
+    .card-link:focus-visible .card-frame {
+      transform:translateY(-10px) scale(1.10);
+
+      box-shadow:
+        0 30px 65px #000b,
+        0 0 0 2px #F7AE08aa,
+        0 0 48px #F7AE0877;
+    }
+
+    .service-link:focus-visible {
+      animation:none;
+      transform:scale(1.025);
+      background:var(--area);
+    }
+
+    .copy-reveal {
+      transition:opacity .75s ease,transform .75s ease;
+    }
+
+    .motion-enabled .copy-reveal:not(.shown) {
+      opacity:.12;
+      transform:translateY(28px);
+    }
+
+    /* ========================================
+       08 — REDES SOCIAIS E CONTATO
+       ======================================== */
+
+    .contact {
+      border-top:1px solid #C6830155;
+      text-align:center;
+      padding:30px 0;
+      background:transparent;
+    }
+
+    .social-links {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      gap:24px;
+    }
+
+    .social-links a,
+    .social-links > span {
+      display:grid;
+      place-items:center;
+      width:52px;
+      height:52px;
+      background:transparent;
+      border:none;
+      padding:0;
+      flex:none;
+    }
+
+    .social-links img {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      transition:transform .25s ease;
+    }
+
+    .social-links a:focus-visible img {
+      transform:scale(1.08);
+    }
+
+    /* ========================================
+       09 — RODAPÉ
+       ======================================== */
+
+    .footer {
+      border-top:1px solid var(--linha-solar);
+      padding:26px 0 35px;
+      text-align:center;
+      color:var(--suave);
+      font-size:.78rem;
+      letter-spacing:.06em;
+      background:linear-gradient(180deg, #000 0%, #232323 100%);
+    }
+
+    /* ========================================
+       10 — WHATSAPP FLUTUANTE
+       ======================================== */
+
+    .whatsapp-float {
+      position:fixed;
+      z-index:30;
+      bottom:calc(20px + env(safe-area-inset-bottom,0px));
+      right:calc(20px + env(safe-area-inset-right,0px));
+      width:70px;
+      height:70px;
+      padding:6px;
+      border:2px solid var(--dourado-radar);
+      border-radius:50%;
+      background:var(--institucional);
+      box-shadow:
+        0 7px 24px #0008,
+        0 0 0 3px #F7AE0817;
+      transition:transform .2s;
+    }
+
+    .whatsapp-float:hover {
+      transform:translateY(-3px);
+    }
+
+    .whatsapp-float img {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      position:relative;
+      z-index:1;
+    }
+
+    .wa-fallback {
+      display:grid;
+      place-items:center;
+      position:absolute;
+      inset:0;
+      color:var(--marfim);
+      font-weight:800;
+      font-size:1.1rem;
+    }
+
+    /* ========================================
+       11 — RESPONSIVIDADE DESKTOP
+       ACIMA DE 850 PIXELS
+       ======================================== */
+
+    @media (min-width:851px) {
+
+      /* Molduras das descrições abaixo dos banners, só no desktop. */
+      .services-grid .service-copy {
+        max-width:290px;
+        padding:clamp(12px,1.3vw,18px);
+        border:1px solid #b58c43;
+        border-radius:clamp(12px,1.7vw,24px);
+        background:var(--marmore-grego);
+      }
+
+      .services-grid .service-copy .service-tags {
+        margin-top:auto;
+        margin-bottom:0;
+      }
+
+      .welcome-media {
+        padding:30px 0;
+      }
+
+      .welcome-media > .container {
+        width:min(1160px,calc(100% - 48px));
+      }
+
+      .welcome-media h1 {
+        font-size:clamp(1.5rem,2.1vw,2rem);
+      }
+
+      .video-intro {
+        font-size:.88rem;
+        line-height:1.5;
+        margin-bottom:14px;
+      }
+
+    }
+
+    /* ========================================
+       12 — RESPONSIVIDADE TABLET E MOBILE
+       VITRINE COMPACTA COM BANNERS AMPLIADOS
+       ======================================== */
+
+    @media (max-width:850px) {
+
+      /* MENU */
+
+      .nav-links {
+        display:none;
+      }
+
+      .mobile-menu {
+        display:block;
+      }
+
+      /* FUNDO DECORATIVO */
+
+      .site-background::before {
+
+        background-position:
+          right -30px top 3%,
+          left -40px top 22%,
+          right -30px top 40%,
+          left -25px top 60%,
+          right -40px top 78%,
+          left -25px top 95%;
+
+        background-size:
+          200px auto,
+          230px auto,
+          180px auto,
+          160px auto,
+          250px auto,
+          150px auto;
+
+        opacity:.12;
+      }
+
+      /* CABEÇALHO DOS SERVIÇOS */
+
+      .services-heading {
+        padding:28px 0 0;
+      }
+
+      .services-heading h2 {
+        font-size:clamp(2rem,7vw,2.7rem);
+        margin:10px auto;
+      }
+
+      .services-heading p:last-child {
+        display:none;
+      }
+
+      /* DEPARTAMENTOS COMPACTOS */
+
+      .services-grid {
+        grid-template-columns:1fr;
+        width:calc(100% - 34px);
+        gap:14px;
+        margin:24px auto;
+      }
+
+      .service-panel {
+        padding:18px 0;
+        background:none;
+        border:0;
+        box-shadow:none;
+      }
+
+      .service-panel .service-link {
+        background-color:var(--area);
+      }
+
+      .service-panel > .container {
+        width:calc(100% - 30px);
+        height:auto;
+        padding:0;
+        margin-inline:auto;
+      }
+
+      .service-layout {
+        height:auto;
+        gap:16px;
+      }
+
+      /* =====================================
+         BANNER VETORIZADO AMPLIADO
+         NOVO TAMANHO MOBILE: ATÉ 280PX
+         ===================================== */
+
+      .card-stage {
+        width:min(76vw,280px);
+        margin-inline:auto;
+      }
+
+      .motion-card::before {
+        inset:8px -9px -8px 9px;
+      }
+
+      /* OCULTAR DESCRIÇÕES E ETIQUETAS */
+
+      .service-copy {
+        flex:none;
+        width:100%;
+        max-width:100%;
+      }
+
+      .service-copy p,
+      .service-copy .card-indicator,
+      .service-copy .small-rule,
+      .service-copy .service-tags {
+        display:none;
+      }
+
+      /* TÍTULOS PRESERVADOS PARA ACESSIBILIDADE */
+
+      .service-copy h3 {
+        position:absolute;
+        width:1px;
+        height:1px;
+        padding:0;
+        margin:-1px;
+        overflow:hidden;
+        clip-path:inset(50%);
+        white-space:nowrap;
+        border:0;
+      }
+
+      /* BOTÃO DE ACESSO AO SERVIÇO */
+
+      .service-link {
+        margin:0;
+        min-height:44px;
+        padding:10px 18px;
+        font-size:.80rem;
+      }
+
+      .motion-enabled .service-copy.copy-reveal {
+        opacity:1;
+        transform:none;
+      }
+
+      /* REDES SOCIAIS */
+
+      .contact {
+        padding:22px 0;
+      }
+
+      .social-links {
+        gap:18px;
+      }
+
+      .social-links a,
+      .social-links > span {
+        width:44px;
+        height:44px;
+      }
+
+    }
+
+    /* ========================================
+       13 — SMARTPHONES
+       ATÉ 570 PIXELS
+       ======================================== */
+
+    @media (max-width:570px) {
+
+      html {
+        scroll-padding-top:76px;
+      }
+
+      .container {
+        width:calc(100% - 34px);
+      }
+
+      .site-header,
+      .nav-row {
+        min-height:66px;
+      }
+
+      .nav-row {
+        gap:10px;
+      }
+
+      .brand-mark {
+        width:35px;
+        height:42px;
+      }
+
+      .brand-text {
+        font-size:1.02rem;
+        letter-spacing:.13em;
+      }
+
+      .brand-text small {
+        font-size:.5rem;
+      }
+
+      .footer {
+        padding-bottom:85px;
+      }
+
+      .whatsapp-float {
+        width:64px;
+        height:64px;
+      }
+
+    }
+
+    /* SMARTPHONES COM TELAS MENORES */
+
+    @media (max-width:360px) {
+
+      .brand {
+        gap:7px;
+      }
+
+      .brand-text {
+        font-size:.88rem;
+        letter-spacing:.10em;
+      }
+
+      .brand-text small {
+        font-size:.44rem;
+        letter-spacing:.22em;
+      }
+
+      .mobile-menu summary {
+        padding:9px;
+        font-size:.77rem;
+      }
+
+      .social-links {
+        gap:14px;
+      }
+
+    }
+
+    /* ========================================
+       14 — ACESSIBILIDADE
+       ======================================== */
+
+    @media (prefers-reduced-motion:reduce) {
+
+      html {
+        scroll-behavior:auto;
+      }
+
+      *,*::before,*::after {
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+      }
+
+      .motion-enabled .copy-reveal:not(.shown) {
+        opacity:1;
+        transform:none;
+      }
+
+      .service-link {
+        animation:none!important;
+      }
+
+      .card-frame {
+        transition:none;
+        filter:none;
+      }
+
+      .video-play-icon,
+      .video-trigger {
+        transition:none;
+      }
+
+    }
+
+
+    @media (min-width:851px) {
+      .card-stage { perspective:none; }
+      .motion-card { transform-style:flat; }
+      .motion-card::before,
+      .card-frame::before,
+      .card-frame::after { display:none; }
+
+      .card-link { border-radius:22px; }
+      .card-frame {
+        border:0;
+        border-radius:inherit;
+        background:none;
+        box-shadow:0 12px 24px #0003;
+        transform:none;
+        transition:transform 180ms ease-out;
+      }
+
+      .card-fallback { background:var(--area); }
+      .card-link:focus-visible .card-frame {
+        transform:translateY(-3px);
+        box-shadow:0 12px 24px #0003;
+      }
+    }
+
+    @media (min-width:851px) and (hover:hover) and (pointer:fine) {
+      .card-link:hover .card-frame {
+        transform:translateY(-4px) scale(1.025);
+        filter:none;
+        box-shadow:0 12px 24px #0003;
+      }
+    }
+
+    @media (min-width:851px) and (prefers-reduced-motion:reduce) {
+      .card-link:hover .card-frame,
+      .card-link:focus-visible .card-frame { transform:none; }
+    }
+    .app-install { margin: 1rem 0 1.5rem; }
+    .app-install button {
+      padding: .65rem 1rem;
+      border: 1px solid currentColor;
+      border-radius: .4rem;
+      background: #F7AE08;
+      color: #000;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .app-install p { margin: .65rem 0 0; }
+  </style>
+  <link rel="stylesheet" href="/assets/css/marmore-e-menu.css?v=20261216-ux1">
+  <link rel="stylesheet" href="/assets/css/libre-baskerville-titulos.css">
+<link rel="stylesheet" href="/assets/css/menu-hyperborea.css?v=hb-menu-20261216-2">
+<script src="/assets/js/menu-hyperborea.js?v=hb-menu-20261216-2" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.hyperborea.com.br/#organization",
+    "name": "HYPERBOREA",
+    "url": "https://www.hyperborea.com.br/",
+    "description": "A HYPERBOREA é uma agência criativa com atendimento 100% online em todo o Brasil. Criamos logotipos, identidades visuais, sites e vídeos comerciais.",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Brasil"
+    }
+  }
+  </script>
+<style id="hb-teste-index-desktop">
+/* Prévia desktop: cards 4:3 (arte final 1200 x 900 px); mobile original. */
+.hb-teste-galeria,.hb-teste-video-heading,.hb-teste-essence,.hb-teste-contact-cta{display:none;}
+@media(min-width:851px){
+:root{--hb-teste-gutter:clamp(18px,2.083333vw,40px);--hb-teste-gap:clamp(12px,1.666667vw,32px);--hb-teste-ambar:#FAC002;--hb-teste-gradiente:linear-gradient(180deg,#000000 0%,#353535 100%);}
+.site-header,.footer{background:var(--hb-teste-gradiente);}
+#servicos{display:none;}
+.hb-teste-galeria{display:block;width:min(1840px,calc(100% - 2 * var(--hb-teste-gutter)));margin:clamp(10px,1vw,18px) auto clamp(12px,1vw,20px);}
+.hb-teste-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:clamp(10px,1vw,20px);}
+.hb-teste-eyebrow{font:700 clamp(10px,.75vw,14px)/1.4 system-ui,sans-serif;letter-spacing:.24em;color:var(--dourado-contraste);}
+#hb-teste-titulo{margin:2px 0 0;color:#232323;font-size:clamp(22px,2.05vw,40px);line-height:1.25;font-weight:500;}
+.hb-teste-nav,.welcome-media .video-after .hb-teste-contact-cta{display:inline-flex;align-items:center;justify-content:center;gap:.45em;font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(13px,1.1vw,21px);padding:clamp(10px,.75vw,15px) clamp(16px,1.8vw,34px);border:1.5px solid var(--dourado-radar);border-radius:5px;background:#232323;color:var(--marfim);white-space:nowrap;text-align:center;}
+.hb-teste-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--hb-teste-gap);}
+.hb-teste-card{position:relative;isolation:isolate;overflow:hidden;min-width:0;aspect-ratio:4/3;display:block;container-type:inline-size;border-radius:clamp(14px,1.25vw,25px);color:var(--marfim);background:var(--hb-area-bg);text-align:center;transition:transform .18s ease,box-shadow .18s ease;}
+.hb-teste-card::before{content:"";position:absolute;z-index:2;inset:2.75%;border:clamp(1.4px,.17vw,3px) solid #FAC002;border-radius:clamp(11px,1.15vw,23px);pointer-events:none;}
+.hb-teste-card--video{--hb-area:#005B33;--hb-area-bg:linear-gradient(135deg,#063b22,#086b36);}
+.hb-teste-card--design{--hb-area:#810123;--hb-area-bg:linear-gradient(135deg,#500019,#8d0730);}
+.hb-teste-card--sites{--hb-area:#002161;--hb-area-bg:linear-gradient(135deg,#071631,#123877);}
+.hb-teste-icon{position:absolute;width:32%;height:auto;opacity:.12;z-index:-1;pointer-events:none;}
+.hb-teste-icon--top{top:-3%;left:-2.4%;}
+.hb-teste-icon--bottom{right:-4%;bottom:0;}
+.hb-teste-star{position:absolute;width:5.9%;height:auto;top:7.2%;left:47.05%;}
+.hb-teste-monograma{position:absolute;width:19.1%;height:auto;top:16.35%;left:40.45%;display:block;}
+.hb-teste-wordmark{position:absolute;width:100%;left:0;top:42%;font:500 3.65cqw/1.15 "Libre Baskerville",Georgia,serif;letter-spacing:1.1cqw;color:var(--hb-teste-ambar);}
+.hb-teste-card h2{position:absolute;left:4%;top:51%;width:92%;font-size:6.5cqw;line-height:1.06;font-weight:600;color:var(--marfim);margin:0;overflow-wrap:normal;}
+.hb-teste-subtitle{position:absolute;left:0;width:100%;top:71.8%;font:500 3.15cqw/1.16 "Libre Baskerville",Georgia,serif;color:var(--hb-teste-ambar);}
+.hb-teste-rule{position:absolute;top:78.3%;left:15.6%;width:68.8%;height:1.8%;display:flex;align-items:center;gap:1.8%;}
+.hb-teste-rule::before,.hb-teste-rule::after{content:"";height:1.4px;background:var(--hb-teste-ambar);flex:1;}
+.hb-teste-rule img{width:5.7%;height:auto;}
+.hb-teste-card-button{position:absolute;left:20.5%;top:83.9%;width:59%;height:9.6%;display:flex;align-items:center;justify-content:center;gap:.35em;border:1px solid var(--dourado-radar);border-radius:999px;background:var(--marmore-grego);color:var(--hb-area);font:500 3.95cqw/1 "Libre Baskerville",Georgia,serif;white-space:nowrap;}
+.hb-teste-card:hover,.hb-teste-card:focus-visible{box-shadow:0 8px 22px #0004;transform:translateY(-2px);}
+.hb-teste-card:focus-visible{outline:3px solid var(--dourado-radar);outline-offset:3px;}
+.welcome-media{width:min(1840px,calc(100% - 2 * var(--hb-teste-gutter)));margin:0 auto clamp(15px,1.25vw,24px);padding:0;border:0;background:none;text-align:left;}
+.welcome-media > .container{width:100%;padding:clamp(12px,.95vw,18px);display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:repeat(6,auto);column-gap:clamp(24px,6.4vw,122px);row-gap:clamp(7px,.8vw,15px);align-items:center;align-content:center;position:relative;background:var(--hb-teste-gradiente);border:1.5px solid #b58c43;border-radius:clamp(14px,1.25vw,24px);color:var(--branco-polar);min-height:clamp(240px,21.6vw,415px);}
+.welcome-media > .container::before{content:"";position:absolute;left:calc(38% + clamp(20px,3.2vw,61px));top:8%;height:84%;width:1px;background:#C6830170;pointer-events:none;}
+.welcome-media .video-shell{grid-column:1;grid-row:1/7;width:100%;max-width:none;margin:0;aspect-ratio:16/9;border:0;box-shadow:none;align-self:center;background:#000;}
+.welcome-media .eyebrow{grid-column:2;grid-row:1;color:var(--hb-teste-ambar);margin:0;align-self:end;}
+.welcome-media h1{display:none;}
+.hb-teste-video-heading{display:block;grid-column:2;grid-row:2;color:var(--marfim);font-size:clamp(22px,2.9vw,55px);line-height:1.16;letter-spacing:-.025em;font-weight:500;margin:0;}
+.hb-teste-essence{display:block;grid-column:2;grid-row:3;color:var(--branco-polar);font-size:clamp(14px,1.22vw,23px);line-height:1.5;margin:0;}
+.welcome-media .video-intro{grid-column:2;grid-row:4;color:var(--branco-polar);font-size:clamp(12px,1vw,19px);margin:0;max-width:none;line-height:1.5;}
+.welcome-media .video-after{grid-column:2;grid-row:5;display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:20px;margin:0;min-width:0;}
+.welcome-media .video-after .hb-teste-contact-cta{background:var(--marmore-grego);color:#232323;}
+.welcome-media .welcome-slogan{display:none;}
+.welcome-media .video-message{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.welcome-media .video-after a{color:var(--marfim);border-color:var(--dourado-radar);font-size:clamp(11px,.78vw,14px);}
+.welcome-media .app-install{grid-column:2;grid-row:6;justify-self:start;margin:0;}
+.contact{margin-inline:var(--hb-teste-gutter);padding:20px 0 30px;}
+@media(prefers-reduced-motion:reduce){.hb-teste-card{transition:none;}.hb-teste-card:hover,.hb-teste-card:focus-visible{transform:none;}}
+}
+</style>
+</head>
+
+<body>
+
+  <div class="page-shell" id="inicio">
+
+    <!-- FUNDO INSTITUCIONAL -->
+
+    <div class="site-background"
+         aria-hidden="true"></div>
+
+    <!-- =====================================
+         CABEÇALHO
+         ===================================== -->
+
+    <header class="site-header">
+
+      <div class="container nav-row">
+
+        <a class="brand"
+           href="#inicio"
+           aria-label="HYPERBOREA — início">
+
+          <span class="brand-mark">
+
+            <img src="/assets/img/logo-hyperborea-oficial.svg"
+                 alt=""
+                 width="43"
+                 height="48">
+
+          </span>
+
+          <span class="brand-text">
+
+            HYPERBOREA
+
+            <small>AGÊNCIA CRIATIVA</small>
+
+          </span>
+
+        </a>
+
+        <!-- MENU DESKTOP -->
+
+        <nav class="nav-links"
+             aria-label="Navegação principal">
+
+          <a href="#inicio">Início</a>
+          <a href="#servicos-desktop">Serviços</a>
+          <a href="/sobre">Sobre</a>
+
+          <a class="nav-cta" href="#contato">
+            Contato
+          </a>
+
+        </nav>
+
+        <!-- MENU MOBILE -->
+
+        <details class="mobile-menu hb-menu" data-sector="institucional">
+
+          <summary aria-label="Abrir menu"><span class="hb-menu-fallback" aria-hidden="true" hidden>Menu</span><img draggable="false" class="hb-menu-symbol hb-menu-closed" src="/assets/img/botoes/menu/menu-hamburguer.svg?v=3a497e1" width="48" height="48" alt="" fetchpriority="high" decoding="sync"><img draggable="false" class="hb-menu-symbol hb-menu-open" src="/assets/img/botoes/menu/menu-hyperborea.svg?v=01521c5" width="48" height="48" alt="" decoding="async"></summary>
+
+          <nav aria-label="Navegação móvel">
+
+            <a href="#inicio" aria-current="page"><span class="hb-menu-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span class="hb-menu-link-text">Início</span><span class="hb-menu-chevron" aria-hidden="true"></span></a>
+            <a href="#servicos"><span class="hb-menu-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span><span class="hb-menu-link-text">Serviços</span><span class="hb-menu-chevron" aria-hidden="true"></span></a>
+            <a href="/sobre"><span class="hb-menu-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg></span><span class="hb-menu-link-text">Sobre</span><span class="hb-menu-chevron" aria-hidden="true"></span></a>
+            <a href="#contato" class="hb-menu-contact"><span class="hb-menu-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H9l-6 2 2-6v-4.5a8 8 0 0 1 16 0z"/><path d="M8 11h8m-8 4h5"/></svg></span><span class="hb-menu-link-text">Contato</span><span class="hb-menu-chevron" aria-hidden="true"></span></a>
+
+          </nav>
+
+        </details>
+
+      </div>
+
+    </header>
+
+    <main>
+<section class="hb-teste-galeria" id="servicos-desktop" aria-labelledby="hb-teste-titulo">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true" focusable="false"><defs><clipPath id="1629091c5d"><path d="M 268 304 L 670 304 L 670 354 L 268 354 Z M 268 304 " clip-rule="nonzero"/></clipPath><clipPath id="269401e26b"><path d="M 273.09375 304.890625 L 664.355469 304.890625 C 667.613281 304.890625 669.246094 306.519531 669.246094 309.777344 L 669.246094 322 C 669.246094 343.1875 658.648438 353.78125 637.453125 353.78125 L 299.992188 353.78125 C 278.800781 353.78125 268.203125 343.1875 268.203125 322 L 268.203125 309.777344 C 268.203125 306.519531 269.835938 304.890625 273.09375 304.890625 Z M 273.09375 304.890625 " clip-rule="nonzero"/></clipPath><linearGradient x1="1.037762" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 265.758966, 302.444133)" y1="0.959143" x2="99.45351" gradientUnits="userSpaceOnUse" y2="91.919153" id="8e99cadab1"><stop stop-opacity="1" stop-color="rgb(99.563599%, 97.572327%, 93.580627%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(99.530029%, 97.515869%, 93.470764%)" offset="0.015625"/><stop stop-opacity="1" stop-color="rgb(99.461365%, 97.402954%, 93.251038%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(99.394226%, 97.290039%, 93.029785%)" offset="0.046875"/><stop stop-opacity="1" stop-color="rgb(99.325562%, 97.177124%, 92.810059%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(99.258423%, 97.065735%, 92.590332%)" offset="0.078125"/><stop stop-opacity="1" stop-color="rgb(99.191284%, 96.95282%, 92.370605%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(99.12262%, 96.839905%, 92.150879%)" offset="0.101295"/><stop stop-opacity="1" stop-color="rgb(99.08905%, 96.783447%, 92.041016%)" offset="0.109375"/><stop stop-opacity="1" stop-color="rgb(99.055481%, 96.72699%, 91.929626%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(98.986816%, 96.614075%, 91.7099%)" offset="0.140625"/><stop stop-opacity="1" stop-color="rgb(98.919678%, 96.50116%, 91.490173%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(98.852539%, 96.388245%, 91.270447%)" offset="0.171875"/><stop stop-opacity="1" stop-color="rgb(98.783875%, 96.27533%, 91.05072%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(98.716736%, 96.162415%, 90.829468%)" offset="0.203125"/><stop stop-opacity="1" stop-color="rgb(98.648071%, 96.0495%, 90.609741%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(98.580933%, 95.936584%, 90.390015%)" offset="0.234375"/><stop stop-opacity="1" stop-color="rgb(98.513794%, 95.823669%, 90.170288%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(98.445129%, 95.710754%, 89.949036%)" offset="0.265625"/><stop stop-opacity="1" stop-color="rgb(98.377991%, 95.597839%, 89.729309%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(98.309326%, 95.484924%, 89.509583%)" offset="0.296875"/><stop stop-opacity="1" stop-color="rgb(98.242188%, 95.372009%, 89.289856%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(98.175049%, 95.259094%, 89.070129%)" offset="0.328125"/><stop stop-opacity="1" stop-color="rgb(98.106384%, 95.146179%, 88.848877%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(98.039246%, 95.033264%, 88.62915%)" offset="0.359375"/><stop stop-opacity="1" stop-color="rgb(97.970581%, 94.920349%, 88.409424%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(97.903442%, 94.807434%, 88.189697%)" offset="0.390625"/><stop stop-opacity="1" stop-color="rgb(97.836304%, 94.694519%, 87.969971%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(97.767639%, 94.581604%, 87.748718%)" offset="0.421875"/><stop stop-opacity="1" stop-color="rgb(97.7005%, 94.468689%, 87.528992%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(97.633362%, 94.355774%, 87.309265%)" offset="0.453125"/><stop stop-opacity="1" stop-color="rgb(97.564697%, 94.242859%, 87.089539%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(97.497559%, 94.129944%, 86.869812%)" offset="0.484375"/><stop stop-opacity="1" stop-color="rgb(97.428894%, 94.017029%, 86.64856%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(97.361755%, 93.904114%, 86.428833%)" offset="0.515625"/><stop stop-opacity="1" stop-color="rgb(97.294617%, 93.791199%, 86.209106%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(97.225952%, 93.678284%, 85.98938%)" offset="0.546875"/><stop stop-opacity="1" stop-color="rgb(97.158813%, 93.565369%, 85.768127%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(97.090149%, 93.452454%, 85.548401%)" offset="0.578125"/><stop stop-opacity="1" stop-color="rgb(97.02301%, 93.339539%, 85.328674%)" offset="0.59375"/><stop stop-opacity="1" stop-color="rgb(96.955872%, 93.226624%, 85.108948%)" offset="0.609375"/><stop stop-opacity="1" stop-color="rgb(96.887207%, 93.113708%, 84.889221%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(96.820068%, 93.000793%, 84.667969%)" offset="0.640625"/><stop stop-opacity="1" stop-color="rgb(96.751404%, 92.887878%, 84.448242%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(96.684265%, 92.774963%, 84.228516%)" offset="0.671875"/><stop stop-opacity="1" stop-color="rgb(96.617126%, 92.662048%, 84.008789%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(96.548462%, 92.549133%, 83.789062%)" offset="0.703125"/><stop stop-opacity="1" stop-color="rgb(96.481323%, 92.436218%, 83.56781%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(96.412659%, 92.323303%, 83.348083%)" offset="0.734375"/><stop stop-opacity="1" stop-color="rgb(96.34552%, 92.210388%, 83.128357%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(96.278381%, 92.097473%, 82.90863%)" offset="0.765625"/><stop stop-opacity="1" stop-color="rgb(96.209717%, 91.984558%, 82.688904%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(96.142578%, 91.871643%, 82.467651%)" offset="0.796875"/><stop stop-opacity="1" stop-color="rgb(96.073914%, 91.758728%, 82.247925%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(96.006775%, 91.645813%, 82.028198%)" offset="0.828125"/><stop stop-opacity="1" stop-color="rgb(95.939636%, 91.532898%, 81.808472%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(95.870972%, 91.419983%, 81.587219%)" offset="0.859375"/><stop stop-opacity="1" stop-color="rgb(95.803833%, 91.307068%, 81.367493%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(95.735168%, 91.194153%, 81.147766%)" offset="0.890625"/><stop stop-opacity="1" stop-color="rgb(95.66803%, 91.081238%, 80.92804%)" offset="0.898705"/><stop stop-opacity="1" stop-color="rgb(95.63446%, 91.02478%, 80.818176%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(95.600891%, 90.968323%, 80.708313%)" offset="0.921875"/><stop stop-opacity="1" stop-color="rgb(95.532227%, 90.855408%, 80.487061%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(95.465088%, 90.742493%, 80.267334%)" offset="0.953125"/><stop stop-opacity="1" stop-color="rgb(95.397949%, 90.629578%, 80.047607%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(95.329285%, 90.516663%, 79.827881%)" offset="0.984375"/><stop stop-opacity="1" stop-color="rgb(95.262146%, 90.403748%, 79.608154%)" offset="1"/></linearGradient><clipPath id="6688fd4f4c"><path d="M 304 363 L 633 363 L 633 411 L 304 411 Z M 304 363 " clip-rule="nonzero"/></clipPath><clipPath id="7710df7abf"><path d="M 309.777344 363.5625 L 627.671875 363.5625 C 630.933594 363.5625 632.5625 365.191406 632.5625 368.449219 L 632.5625 375.785156 C 632.5625 398.601562 621.96875 410.007812 600.773438 410.007812 L 336.675781 410.007812 C 315.480469 410.007812 304.886719 398.601562 304.886719 375.785156 L 304.886719 368.449219 C 304.886719 365.191406 306.515625 363.5625 309.777344 363.5625 Z M 309.777344 363.5625 " clip-rule="nonzero"/></clipPath><linearGradient x1="21.090256" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 265.758966, 302.444133)" y1="19.49251" x2="102.828278" gradientUnits="userSpaceOnUse" y2="95.038257" id="176dca8573"><stop stop-opacity="1" stop-color="rgb(98.680115%, 96.101379%, 90.711975%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(98.623657%, 96.006775%, 90.52887%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(98.510742%, 95.819092%, 90.162659%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(98.399353%, 95.631409%, 89.796448%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(98.286438%, 95.443726%, 89.431763%)" offset="0.115865"/><stop stop-opacity="1" stop-color="rgb(98.22998%, 95.350647%, 89.248657%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(98.173523%, 95.256042%, 89.065552%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(98.060608%, 95.068359%, 88.700867%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(97.949219%, 94.880676%, 88.334656%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(97.836304%, 94.692993%, 87.969971%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(97.723389%, 94.50531%, 87.60376%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(97.610474%, 94.319153%, 87.239075%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(97.499084%, 94.13147%, 86.872864%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(97.386169%, 93.943787%, 86.508179%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(97.273254%, 93.756104%, 86.141968%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(97.160339%, 93.56842%, 85.775757%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(97.04895%, 93.380737%, 85.411072%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(96.936035%, 93.193054%, 85.044861%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(96.82312%, 93.005371%, 84.680176%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(96.710205%, 92.817688%, 84.313965%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(96.598816%, 92.630005%, 83.94928%)" offset="0.59375"/><stop stop-opacity="1" stop-color="rgb(96.485901%, 92.443848%, 83.583069%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(96.372986%, 92.256165%, 83.218384%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(96.260071%, 92.068481%, 82.852173%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(96.148682%, 91.880798%, 82.487488%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(96.035767%, 91.693115%, 82.121277%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(95.922852%, 91.505432%, 81.755066%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(95.809937%, 91.317749%, 81.390381%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(95.698547%, 91.130066%, 81.02417%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(95.585632%, 90.942383%, 80.659485%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(95.472717%, 90.7547%, 80.293274%)" offset="0.884135"/><stop stop-opacity="1" stop-color="rgb(95.417786%, 90.661621%, 80.111694%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(95.361328%, 90.568542%, 79.928589%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(95.248413%, 90.380859%, 79.562378%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(95.135498%, 90.193176%, 79.197693%)" offset="1"/></linearGradient><clipPath id="d524f0b84b"><path d="M 336 419 L 601 419 L 601 459 L 336 459 Z M 336 419 " clip-rule="nonzero"/></clipPath><clipPath id="93c8793cb1"><path d="M 341.566406 419.789062 L 595.882812 419.789062 C 599.144531 419.789062 600.773438 421.417969 600.773438 424.675781 L 600.773438 429.566406 C 600.773438 449.125 590.992188 458.902344 571.429688 458.902344 L 366.019531 458.902344 C 346.457031 458.902344 336.675781 449.125 336.675781 429.566406 L 336.675781 424.675781 C 336.675781 421.417969 338.304688 419.789062 341.566406 419.789062 Z M 341.566406 419.789062 " clip-rule="nonzero"/></clipPath><linearGradient x1="39.56568" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 265.758966, 302.444133)" y1="36.56828" x2="105.786307" gradientUnits="userSpaceOnUse" y2="97.772193" id="4278e96f35"><stop stop-opacity="1" stop-color="rgb(97.866821%, 94.744873%, 88.067627%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(97.821045%, 94.668579%, 87.919617%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(97.729492%, 94.515991%, 87.623596%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(97.637939%, 94.364929%, 87.327576%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(97.546387%, 94.212341%, 87.031555%)" offset="0.120434"/><stop stop-opacity="1" stop-color="rgb(97.502136%, 94.136047%, 86.883545%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(97.45636%, 94.059753%, 86.735535%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(97.364807%, 93.908691%, 86.437988%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(97.273254%, 93.756104%, 86.141968%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(97.181702%, 93.605042%, 85.845947%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(97.091675%, 93.452454%, 85.549927%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(97.000122%, 93.301392%, 85.253906%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(96.908569%, 93.148804%, 84.957886%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(96.817017%, 92.996216%, 84.661865%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(96.72699%, 92.845154%, 84.365845%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(96.635437%, 92.692566%, 84.069824%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(96.543884%, 92.541504%, 83.773804%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(96.453857%, 92.388916%, 83.477783%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(96.362305%, 92.237854%, 83.181763%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(96.270752%, 92.085266%, 82.885742%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(96.179199%, 91.932678%, 82.589722%)" offset="0.59375"/><stop stop-opacity="1" stop-color="rgb(96.089172%, 91.781616%, 82.293701%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(95.99762%, 91.629028%, 81.996155%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(95.906067%, 91.477966%, 81.700134%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(95.814514%, 91.325378%, 81.404114%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(95.724487%, 91.174316%, 81.108093%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(95.632935%, 91.021729%, 80.812073%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(95.541382%, 90.869141%, 80.516052%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(95.449829%, 90.718079%, 80.220032%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(95.359802%, 90.565491%, 79.924011%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(95.26825%, 90.414429%, 79.627991%)" offset="0.879566"/><stop stop-opacity="1" stop-color="rgb(95.222473%, 90.338135%, 79.47998%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(95.176697%, 90.261841%, 79.33197%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(95.085144%, 90.110779%, 79.03595%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(94.995117%, 89.958191%, 78.739929%)" offset="1"/></linearGradient><clipPath id="8ce749db9c"><path d="M 830 304 L 1232 304 L 1232 354 L 830 354 Z M 830 304 " clip-rule="nonzero"/></clipPath><clipPath id="fcb1381a0d"><path d="M 835.53125 304.890625 L 1226.789062 304.890625 C 1230.046875 304.890625 1231.679688 306.519531 1231.679688 309.777344 L 1231.679688 322 C 1231.679688 343.1875 1221.082031 353.78125 1199.890625 353.78125 L 862.429688 353.78125 C 841.234375 353.78125 830.636719 343.1875 830.636719 322 L 830.636719 309.777344 C 830.636719 306.519531 832.269531 304.890625 835.53125 304.890625 Z M 835.53125 304.890625 " clip-rule="nonzero"/></clipPath><linearGradient x1="1.037762" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 828.19321, 302.444133)" y1="0.959143" x2="99.45351" gradientUnits="userSpaceOnUse" y2="91.919153" id="8d21e627da"><stop stop-opacity="1" stop-color="rgb(99.563599%, 97.572327%, 93.580627%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(99.530029%, 97.515869%, 93.470764%)" offset="0.015625"/><stop stop-opacity="1" stop-color="rgb(99.461365%, 97.402954%, 93.251038%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(99.394226%, 97.290039%, 93.029785%)" offset="0.046875"/><stop stop-opacity="1" stop-color="rgb(99.325562%, 97.177124%, 92.810059%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(99.258423%, 97.065735%, 92.590332%)" offset="0.078125"/><stop stop-opacity="1" stop-color="rgb(99.191284%, 96.95282%, 92.370605%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(99.12262%, 96.839905%, 92.150879%)" offset="0.101295"/><stop stop-opacity="1" stop-color="rgb(99.08905%, 96.783447%, 92.041016%)" offset="0.109375"/><stop stop-opacity="1" stop-color="rgb(99.055481%, 96.72699%, 91.929626%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(98.986816%, 96.614075%, 91.7099%)" offset="0.140625"/><stop stop-opacity="1" stop-color="rgb(98.919678%, 96.50116%, 91.490173%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(98.852539%, 96.388245%, 91.270447%)" offset="0.171875"/><stop stop-opacity="1" stop-color="rgb(98.783875%, 96.27533%, 91.05072%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(98.716736%, 96.162415%, 90.829468%)" offset="0.203125"/><stop stop-opacity="1" stop-color="rgb(98.648071%, 96.0495%, 90.609741%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(98.580933%, 95.936584%, 90.390015%)" offset="0.234375"/><stop stop-opacity="1" stop-color="rgb(98.513794%, 95.823669%, 90.170288%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(98.445129%, 95.710754%, 89.949036%)" offset="0.265625"/><stop stop-opacity="1" stop-color="rgb(98.377991%, 95.597839%, 89.729309%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(98.309326%, 95.484924%, 89.509583%)" offset="0.296875"/><stop stop-opacity="1" stop-color="rgb(98.242188%, 95.372009%, 89.289856%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(98.175049%, 95.259094%, 89.070129%)" offset="0.328125"/><stop stop-opacity="1" stop-color="rgb(98.106384%, 95.146179%, 88.848877%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(98.039246%, 95.033264%, 88.62915%)" offset="0.359375"/><stop stop-opacity="1" stop-color="rgb(97.970581%, 94.920349%, 88.409424%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(97.903442%, 94.807434%, 88.189697%)" offset="0.390625"/><stop stop-opacity="1" stop-color="rgb(97.836304%, 94.694519%, 87.969971%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(97.767639%, 94.581604%, 87.748718%)" offset="0.421875"/><stop stop-opacity="1" stop-color="rgb(97.7005%, 94.468689%, 87.528992%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(97.633362%, 94.355774%, 87.309265%)" offset="0.453125"/><stop stop-opacity="1" stop-color="rgb(97.564697%, 94.242859%, 87.089539%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(97.497559%, 94.129944%, 86.869812%)" offset="0.484375"/><stop stop-opacity="1" stop-color="rgb(97.428894%, 94.017029%, 86.64856%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(97.361755%, 93.904114%, 86.428833%)" offset="0.515625"/><stop stop-opacity="1" stop-color="rgb(97.294617%, 93.791199%, 86.209106%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(97.225952%, 93.678284%, 85.98938%)" offset="0.546875"/><stop stop-opacity="1" stop-color="rgb(97.158813%, 93.565369%, 85.768127%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(97.090149%, 93.452454%, 85.548401%)" offset="0.578125"/><stop stop-opacity="1" stop-color="rgb(97.02301%, 93.339539%, 85.328674%)" offset="0.59375"/><stop stop-opacity="1" stop-color="rgb(96.955872%, 93.226624%, 85.108948%)" offset="0.609375"/><stop stop-opacity="1" stop-color="rgb(96.887207%, 93.113708%, 84.889221%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(96.820068%, 93.000793%, 84.667969%)" offset="0.640625"/><stop stop-opacity="1" stop-color="rgb(96.751404%, 92.887878%, 84.448242%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(96.684265%, 92.774963%, 84.228516%)" offset="0.671875"/><stop stop-opacity="1" stop-color="rgb(96.617126%, 92.662048%, 84.008789%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(96.548462%, 92.549133%, 83.789062%)" offset="0.703125"/><stop stop-opacity="1" stop-color="rgb(96.481323%, 92.436218%, 83.56781%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(96.412659%, 92.323303%, 83.348083%)" offset="0.734375"/><stop stop-opacity="1" stop-color="rgb(96.34552%, 92.210388%, 83.128357%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(96.278381%, 92.097473%, 82.90863%)" offset="0.765625"/><stop stop-opacity="1" stop-color="rgb(96.209717%, 91.984558%, 82.688904%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(96.142578%, 91.871643%, 82.467651%)" offset="0.796875"/><stop stop-opacity="1" stop-color="rgb(96.073914%, 91.758728%, 82.247925%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(96.006775%, 91.645813%, 82.028198%)" offset="0.828125"/><stop stop-opacity="1" stop-color="rgb(95.939636%, 91.532898%, 81.808472%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(95.870972%, 91.419983%, 81.587219%)" offset="0.859375"/><stop stop-opacity="1" stop-color="rgb(95.803833%, 91.307068%, 81.367493%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(95.735168%, 91.194153%, 81.147766%)" offset="0.890625"/><stop stop-opacity="1" stop-color="rgb(95.66803%, 91.081238%, 80.92804%)" offset="0.898705"/><stop stop-opacity="1" stop-color="rgb(95.63446%, 91.02478%, 80.818176%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(95.600891%, 90.968323%, 80.708313%)" offset="0.921875"/><stop stop-opacity="1" stop-color="rgb(95.532227%, 90.855408%, 80.487061%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(95.465088%, 90.742493%, 80.267334%)" offset="0.953125"/><stop stop-opacity="1" stop-color="rgb(95.397949%, 90.629578%, 80.047607%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(95.329285%, 90.516663%, 79.827881%)" offset="0.984375"/><stop stop-opacity="1" stop-color="rgb(95.262146%, 90.403748%, 79.608154%)" offset="1"/></linearGradient><clipPath id="5b94441439"><path d="M 867 363 L 1195 363 L 1195 411 L 867 411 Z M 867 363 " clip-rule="nonzero"/></clipPath><clipPath id="93868d3ac9"><path d="M 872.210938 363.5625 L 1190.109375 363.5625 C 1193.367188 363.5625 1195 365.191406 1195 368.449219 L 1195 375.785156 C 1195 398.601562 1184.402344 410.007812 1163.207031 410.007812 L 899.109375 410.007812 C 877.914062 410.007812 867.320312 398.601562 867.320312 375.785156 L 867.320312 368.449219 C 867.320312 365.191406 868.949219 363.5625 872.210938 363.5625 Z M 872.210938 363.5625 " clip-rule="nonzero"/></clipPath><linearGradient x1="21.090256" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 828.19321, 302.444133)" y1="19.49251" x2="102.828278" gradientUnits="userSpaceOnUse" y2="95.038257" id="4ae731e0d0"><stop stop-opacity="1" stop-color="rgb(98.680115%, 96.101379%, 90.711975%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(98.623657%, 96.006775%, 90.52887%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(98.510742%, 95.819092%, 90.162659%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(98.399353%, 95.631409%, 89.796448%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(98.286438%, 95.443726%, 89.431763%)" offset="0.115865"/><stop stop-opacity="1" stop-color="rgb(98.22998%, 95.350647%, 89.248657%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(98.173523%, 95.256042%, 89.065552%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(98.060608%, 95.068359%, 88.700867%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(97.949219%, 94.880676%, 88.334656%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(97.836304%, 94.692993%, 87.969971%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(97.723389%, 94.50531%, 87.60376%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(97.610474%, 94.319153%, 87.239075%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(97.499084%, 94.13147%, 86.872864%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(97.386169%, 93.943787%, 86.508179%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(97.273254%, 93.756104%, 86.141968%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(97.160339%, 93.56842%, 85.775757%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(97.04895%, 93.380737%, 85.411072%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(96.936035%, 93.193054%, 85.044861%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(96.82312%, 93.005371%, 84.680176%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(96.710205%, 92.817688%, 84.313965%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(96.598816%, 92.630005%, 83.94928%)" offset="0.59375"/><stop stop-opacity="1" stop-color="rgb(96.485901%, 92.443848%, 83.583069%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(96.372986%, 92.256165%, 83.218384%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(96.260071%, 92.068481%, 82.852173%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(96.148682%, 91.880798%, 82.487488%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(96.035767%, 91.693115%, 82.121277%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(95.922852%, 91.505432%, 81.755066%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(95.809937%, 91.317749%, 81.390381%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(95.698547%, 91.130066%, 81.02417%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(95.585632%, 90.942383%, 80.659485%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(95.472717%, 90.7547%, 80.293274%)" offset="0.884135"/><stop stop-opacity="1" stop-color="rgb(95.417786%, 90.661621%, 80.111694%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(95.361328%, 90.568542%, 79.928589%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(95.248413%, 90.380859%, 79.562378%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(95.135498%, 90.193176%, 79.197693%)" offset="1"/></linearGradient><clipPath id="fa0b0d667a"><path d="M 899 419 L 1164 419 L 1164 459 L 899 459 Z M 899 419 " clip-rule="nonzero"/></clipPath><clipPath id="1a979d45ec"><path d="M 904 419.789062 L 1158.316406 419.789062 C 1161.578125 419.789062 1163.207031 421.417969 1163.207031 424.675781 L 1163.207031 429.566406 C 1163.207031 449.125 1153.425781 458.902344 1133.863281 458.902344 L 928.453125 458.902344 C 908.890625 458.902344 899.109375 449.125 899.109375 429.566406 L 899.109375 424.675781 C 899.109375 421.417969 900.738281 419.789062 904 419.789062 Z M 904 419.789062 " clip-rule="nonzero"/></clipPath><linearGradient x1="39.56568" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 828.19321, 302.444133)" y1="36.56828" x2="105.786307" gradientUnits="userSpaceOnUse" y2="97.772193" id="22b9800f27"><stop stop-opacity="1" stop-color="rgb(97.866821%, 94.744873%, 88.067627%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(97.821045%, 94.668579%, 87.919617%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(97.729492%, 94.515991%, 87.623596%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(97.637939%, 94.364929%, 87.327576%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(97.546387%, 94.212341%, 87.031555%)" offset="0.120434"/><stop stop-opacity="1" stop-color="rgb(97.502136%, 94.136047%, 86.883545%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(97.45636%, 94.059753%, 86.735535%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(97.364807%, 93.908691%, 86.437988%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(97.273254%, 93.756104%, 86.141968%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(97.181702%, 93.605042%, 85.845947%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(97.091675%, 93.452454%, 85.549927%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(97.000122%, 93.301392%, 85.253906%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(96.908569%, 93.148804%, 84.957886%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(96.817017%, 92.996216%, 84.661865%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(96.72699%, 92.845154%, 84.365845%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(96.635437%, 92.692566%, 84.069824%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(96.543884%, 92.541504%, 83.773804%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(96.453857%, 92.388916%, 83.477783%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(96.362305%, 92.237854%, 83.181763%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(96.270752%, 92.085266%, 82.885742%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(96.179199%, 91.932678%, 82.589722%)" offset="0.59375"/><stop stop-opacity="1" stop-color="rgb(96.089172%, 91.781616%, 82.293701%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(95.99762%, 91.629028%, 81.996155%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(95.906067%, 91.477966%, 81.700134%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(95.814514%, 91.325378%, 81.404114%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(95.724487%, 91.174316%, 81.108093%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(95.632935%, 91.021729%, 80.812073%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(95.541382%, 90.869141%, 80.516052%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(95.449829%, 90.718079%, 80.220032%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(95.359802%, 90.565491%, 79.924011%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(95.26825%, 90.414429%, 79.627991%)" offset="0.879566"/><stop stop-opacity="1" stop-color="rgb(95.222473%, 90.338135%, 79.47998%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(95.176697%, 90.261841%, 79.33197%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(95.085144%, 90.110779%, 79.03595%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(94.995117%, 89.958191%, 78.739929%)" offset="1"/></linearGradient><clipPath id="e44674c20e"><path d="M 363 463 L 1137 463 L 1137 1053 L 363 1053 Z M 363 463 " clip-rule="nonzero"/></clipPath><clipPath id="f21f77e95b"><path d="M 363.574219 463.792969 L 573.875 463.792969 L 573.875 710.703125 L 926.007812 710.703125 L 926.007812 463.792969 L 1136.308594 463.792969 L 1136.308594 1052.957031 L 926.007812 1052.957031 L 926.007812 806.046875 L 573.875 806.046875 L 573.875 1052.957031 L 363.574219 1052.957031 Z M 412.480469 495.574219 C 411.839844 495.574219 411.203125 495.636719 410.574219 495.761719 C 409.941406 495.886719 409.332031 496.070312 408.738281 496.316406 C 408.144531 496.5625 407.582031 496.863281 407.046875 497.222656 C 406.511719 497.578125 406.019531 497.984375 405.5625 498.4375 C 405.109375 498.890625 404.703125 499.386719 404.347656 499.917969 C 403.992188 500.453125 403.691406 501.015625 403.445312 501.609375 C 403.199219 502.203125 403.011719 502.8125 402.886719 503.445312 C 402.761719 504.074219 402.699219 504.710938 402.699219 505.351562 L 402.699219 1030.957031 C 402.699219 1031.597656 402.761719 1032.234375 402.886719 1032.863281 C 403.011719 1033.492188 403.199219 1034.105469 403.445312 1034.699219 C 403.691406 1035.292969 403.992188 1035.855469 404.347656 1036.390625 C 404.703125 1036.921875 405.109375 1037.417969 405.5625 1037.871094 C 406.019531 1038.324219 406.511719 1038.730469 407.046875 1039.085938 C 407.582031 1039.445312 408.144531 1039.746094 408.738281 1039.992188 C 409.332031 1040.238281 409.941406 1040.421875 410.574219 1040.546875 C 411.203125 1040.671875 411.839844 1040.734375 412.480469 1040.734375 C 413.125 1040.734375 413.757812 1040.671875 414.390625 1040.546875 C 415.019531 1040.421875 415.628906 1040.238281 416.222656 1039.992188 C 416.816406 1039.746094 417.382812 1039.445312 417.914062 1039.085938 C 418.449219 1038.730469 418.941406 1038.324219 419.398438 1037.871094 C 419.851562 1037.417969 420.257812 1036.921875 420.613281 1036.390625 C 420.972656 1035.855469 421.273438 1035.292969 421.519531 1034.699219 C 421.761719 1034.105469 421.949219 1033.492188 422.074219 1032.863281 C 422.199219 1032.234375 422.261719 1031.597656 422.261719 1030.957031 L 422.261719 505.351562 C 422.261719 504.710938 422.199219 504.074219 422.074219 503.445312 C 421.949219 502.8125 421.761719 502.203125 421.519531 501.609375 C 421.273438 501.015625 420.972656 500.453125 420.613281 499.917969 C 420.257812 499.386719 419.851562 498.890625 419.398438 498.4375 C 418.941406 497.984375 418.449219 497.578125 417.914062 497.222656 C 417.382812 496.863281 416.816406 496.5625 416.222656 496.316406 C 415.628906 496.070312 415.019531 495.886719 414.390625 495.761719 C 413.757812 495.636719 413.125 495.574219 412.480469 495.574219 Z M 468.722656 495.574219 C 468.082031 495.574219 467.445312 495.636719 466.816406 495.761719 C 466.1875 495.886719 465.574219 496.070312 464.980469 496.316406 C 464.386719 496.5625 463.824219 496.863281 463.289062 497.222656 C 462.757812 497.578125 462.261719 497.984375 461.808594 498.4375 C 461.355469 498.890625 460.949219 499.386719 460.589844 499.917969 C 460.234375 500.453125 459.933594 501.015625 459.6875 501.609375 C 459.441406 502.203125 459.257812 502.8125 459.132812 503.445312 C 459.003906 504.074219 458.941406 504.710938 458.941406 505.351562 L 458.941406 1030.957031 C 458.941406 1031.597656 459.003906 1032.234375 459.132812 1032.863281 C 459.257812 1033.492188 459.441406 1034.105469 459.6875 1034.699219 C 459.933594 1035.292969 460.234375 1035.855469 460.589844 1036.390625 C 460.949219 1036.921875 461.355469 1037.417969 461.808594 1037.871094 C 462.261719 1038.324219 462.757812 1038.730469 463.289062 1039.085938 C 463.824219 1039.445312 464.386719 1039.746094 464.980469 1039.992188 C 465.574219 1040.238281 466.1875 1040.421875 466.816406 1040.546875 C 467.445312 1040.671875 468.082031 1040.734375 468.722656 1040.734375 C 469.367188 1040.734375 470.003906 1040.671875 470.632812 1040.546875 C 471.261719 1040.421875 471.875 1040.238281 472.46875 1039.992188 C 473.0625 1039.746094 473.625 1039.445312 474.160156 1039.085938 C 474.691406 1038.730469 475.1875 1038.324219 475.640625 1037.871094 C 476.09375 1037.417969 476.5 1036.921875 476.855469 1036.390625 C 477.214844 1035.855469 477.515625 1035.292969 477.761719 1034.699219 C 478.007812 1034.105469 478.191406 1033.492188 478.316406 1032.863281 C 478.441406 1032.234375 478.503906 1031.597656 478.503906 1030.957031 L 478.503906 505.351562 C 478.503906 504.710938 478.441406 504.074219 478.316406 503.445312 C 478.191406 502.8125 478.007812 502.203125 477.761719 501.609375 C 477.515625 501.015625 477.214844 500.453125 476.855469 499.917969 C 476.5 499.386719 476.09375 498.890625 475.640625 498.4375 C 475.1875 497.984375 474.691406 497.578125 474.160156 497.222656 C 473.625 496.863281 473.0625 496.5625 472.46875 496.316406 C 471.875 496.070312 471.261719 495.886719 470.632812 495.761719 C 470.003906 495.636719 469.367188 495.574219 468.722656 495.574219 Z M 524.96875 495.574219 C 524.324219 495.574219 523.6875 495.636719 523.058594 495.761719 C 522.429688 495.886719 521.816406 496.070312 521.222656 496.316406 C 520.632812 496.5625 520.066406 496.863281 519.535156 497.222656 C 519 497.578125 518.503906 497.984375 518.050781 498.4375 C 517.597656 498.890625 517.191406 499.386719 516.835938 499.917969 C 516.476562 500.453125 516.175781 501.015625 515.929688 501.609375 C 515.683594 502.203125 515.5 502.8125 515.375 503.445312 C 515.25 504.074219 515.1875 504.710938 515.1875 505.351562 L 515.1875 1030.957031 C 515.1875 1031.597656 515.25 1032.234375 515.375 1032.863281 C 515.5 1033.492188 515.683594 1034.105469 515.929688 1034.699219 C 516.175781 1035.292969 516.476562 1035.855469 516.835938 1036.390625 C 517.191406 1036.921875 517.597656 1037.417969 518.050781 1037.871094 C 518.503906 1038.324219 519 1038.730469 519.535156 1039.085938 C 520.066406 1039.445312 520.632812 1039.746094 521.222656 1039.992188 C 521.816406 1040.238281 522.429688 1040.421875 523.058594 1040.546875 C 523.6875 1040.671875 524.324219 1040.734375 524.96875 1040.734375 C 525.609375 1040.734375 526.246094 1040.671875 526.875 1040.546875 C 527.507812 1040.421875 528.117188 1040.238281 528.710938 1039.992188 C 529.304688 1039.746094 529.867188 1039.445312 530.402344 1039.085938 C 530.9375 1038.730469 531.429688 1038.324219 531.882812 1037.871094 C 532.339844 1037.417969 532.742188 1036.921875 533.101562 1036.390625 C 533.457031 1035.855469 533.757812 1035.292969 534.003906 1034.699219 C 534.25 1034.105469 534.4375 1033.492188 534.5625 1032.863281 C 534.6875 1032.234375 534.75 1031.597656 534.75 1030.957031 L 534.75 505.351562 C 534.75 504.710938 534.6875 504.074219 534.5625 503.445312 C 534.4375 502.8125 534.25 502.203125 534.003906 501.609375 C 533.757812 501.015625 533.457031 500.453125 533.101562 499.917969 C 532.742188 499.386719 532.339844 498.890625 531.882812 498.4375 C 531.429688 497.984375 530.9375 497.578125 530.402344 497.222656 C 529.867188 496.863281 529.304688 496.5625 528.710938 496.316406 C 528.117188 496.070312 527.507812 495.886719 526.875 495.761719 C 526.246094 495.636719 525.609375 495.574219 524.96875 495.574219 Z M 974.914062 495.574219 C 974.273438 495.574219 973.636719 495.636719 973.007812 495.761719 C 972.378906 495.886719 971.765625 496.070312 971.171875 496.316406 C 970.578125 496.5625 970.015625 496.863281 969.480469 497.222656 C 968.945312 497.578125 968.453125 497.984375 968 498.4375 C 967.542969 498.890625 967.140625 499.386719 966.78125 499.917969 C 966.425781 500.453125 966.125 501.015625 965.878906 501.609375 C 965.632812 502.203125 965.445312 502.8125 965.320312 503.445312 C 965.195312 504.074219 965.132812 504.710938 965.132812 505.351562 L 965.132812 1030.957031 C 965.132812 1031.597656 965.195312 1032.234375 965.320312 1032.863281 C 965.445312 1033.492188 965.632812 1034.105469 965.878906 1034.699219 C 966.125 1035.292969 966.425781 1035.855469 966.78125 1036.390625 C 967.140625 1036.921875 967.542969 1037.417969 968 1037.871094 C 968.453125 1038.324219 968.945312 1038.730469 969.480469 1039.085938 C 970.015625 1039.445312 970.578125 1039.746094 971.171875 1039.992188 C 971.765625 1040.238281 972.378906 1040.421875 973.007812 1040.546875 C 973.636719 1040.671875 974.273438 1040.734375 974.914062 1040.734375 C 975.558594 1040.734375 976.195312 1040.671875 976.824219 1040.546875 C 977.453125 1040.421875 978.066406 1040.238281 978.660156 1039.992188 C 979.25 1039.746094 979.816406 1039.445312 980.347656 1039.085938 C 980.882812 1038.730469 981.378906 1038.324219 981.832031 1037.871094 C 982.285156 1037.417969 982.691406 1036.921875 983.046875 1036.390625 C 983.40625 1035.855469 983.707031 1035.292969 983.953125 1034.699219 C 984.199219 1034.105469 984.382812 1033.492188 984.507812 1032.863281 C 984.632812 1032.234375 984.695312 1031.597656 984.695312 1030.957031 L 984.695312 505.351562 C 984.695312 504.710938 984.632812 504.074219 984.507812 503.445312 C 984.382812 502.8125 984.199219 502.203125 983.953125 501.609375 C 983.707031 501.015625 983.40625 500.453125 983.046875 499.917969 C 982.691406 499.386719 982.285156 498.890625 981.832031 498.4375 C 981.378906 497.984375 980.882812 497.578125 980.347656 497.222656 C 979.816406 496.863281 979.25 496.5625 978.660156 496.316406 C 978.066406 496.070312 977.453125 495.886719 976.824219 495.761719 C 976.195312 495.636719 975.558594 495.574219 974.914062 495.574219 Z M 1031.160156 495.574219 C 1030.515625 495.574219 1029.878906 495.636719 1029.25 495.761719 C 1028.621094 495.886719 1028.007812 496.070312 1027.414062 496.316406 C 1026.820312 496.5625 1026.257812 496.863281 1025.722656 497.222656 C 1025.191406 497.578125 1024.695312 497.984375 1024.242188 498.4375 C 1023.789062 498.890625 1023.382812 499.386719 1023.027344 499.917969 C 1022.667969 500.453125 1022.367188 501.015625 1022.121094 501.609375 C 1021.875 502.203125 1021.691406 502.8125 1021.566406 503.445312 C 1021.441406 504.074219 1021.378906 504.710938 1021.378906 505.351562 L 1021.378906 1030.957031 C 1021.378906 1031.597656 1021.441406 1032.234375 1021.566406 1032.863281 C 1021.691406 1033.492188 1021.875 1034.105469 1022.121094 1034.699219 C 1022.367188 1035.292969 1022.667969 1035.855469 1023.027344 1036.390625 C 1023.382812 1036.921875 1023.789062 1037.417969 1024.242188 1037.871094 C 1024.695312 1038.324219 1025.191406 1038.730469 1025.722656 1039.085938 C 1026.257812 1039.445312 1026.820312 1039.746094 1027.414062 1039.992188 C 1028.007812 1040.238281 1028.621094 1040.421875 1029.25 1040.546875 C 1029.878906 1040.671875 1030.515625 1040.734375 1031.160156 1040.734375 C 1031.800781 1040.734375 1032.4375 1040.671875 1033.066406 1040.546875 C 1033.695312 1040.421875 1034.308594 1040.238281 1034.902344 1039.992188 C 1035.496094 1039.746094 1036.058594 1039.445312 1036.59375 1039.085938 C 1037.125 1038.730469 1037.621094 1038.324219 1038.074219 1037.871094 C 1038.527344 1037.417969 1038.933594 1036.921875 1039.292969 1036.390625 C 1039.648438 1035.855469 1039.949219 1035.292969 1040.195312 1034.699219 C 1040.441406 1034.105469 1040.625 1033.492188 1040.753906 1032.863281 C 1040.878906 1032.234375 1040.941406 1031.597656 1040.941406 1030.957031 L 1040.941406 505.351562 C 1040.941406 504.710938 1040.878906 504.074219 1040.753906 503.445312 C 1040.625 502.8125 1040.441406 502.203125 1040.195312 501.609375 C 1039.949219 501.015625 1039.648438 500.453125 1039.292969 499.917969 C 1038.933594 499.386719 1038.527344 498.890625 1038.074219 498.4375 C 1037.621094 497.984375 1037.125 497.578125 1036.59375 497.222656 C 1036.058594 496.863281 1035.496094 496.5625 1034.902344 496.316406 C 1034.308594 496.070312 1033.695312 495.886719 1033.066406 495.761719 C 1032.4375 495.636719 1031.800781 495.574219 1031.160156 495.574219 Z M 1087.402344 495.574219 C 1086.761719 495.574219 1086.125 495.636719 1085.492188 495.761719 C 1084.863281 495.886719 1084.253906 496.070312 1083.660156 496.316406 C 1083.066406 496.5625 1082.5 496.863281 1081.96875 497.222656 C 1081.433594 497.578125 1080.941406 497.984375 1080.484375 498.4375 C 1080.03125 498.890625 1079.625 499.386719 1079.269531 499.917969 C 1078.914062 500.453125 1078.609375 501.015625 1078.363281 501.609375 C 1078.121094 502.203125 1077.933594 502.8125 1077.808594 503.445312 C 1077.683594 504.074219 1077.621094 504.710938 1077.621094 505.351562 L 1077.621094 1030.957031 C 1077.621094 1031.597656 1077.683594 1032.234375 1077.808594 1032.863281 C 1077.933594 1033.492188 1078.121094 1034.105469 1078.363281 1034.699219 C 1078.609375 1035.292969 1078.914062 1035.855469 1079.269531 1036.390625 C 1079.625 1036.921875 1080.03125 1037.417969 1080.484375 1037.871094 C 1080.941406 1038.324219 1081.433594 1038.730469 1081.96875 1039.085938 C 1082.5 1039.445312 1083.066406 1039.746094 1083.660156 1039.992188 C 1084.253906 1040.238281 1084.863281 1040.421875 1085.492188 1040.546875 C 1086.125 1040.671875 1086.761719 1040.734375 1087.402344 1040.734375 C 1088.042969 1040.734375 1088.679688 1040.671875 1089.308594 1040.546875 C 1089.941406 1040.421875 1090.550781 1040.238281 1091.144531 1039.992188 C 1091.738281 1039.746094 1092.300781 1039.445312 1092.835938 1039.085938 C 1093.371094 1038.730469 1093.863281 1038.324219 1094.320312 1037.871094 C 1094.773438 1037.417969 1095.179688 1036.921875 1095.535156 1036.390625 C 1095.890625 1035.855469 1096.191406 1035.292969 1096.4375 1034.699219 C 1096.683594 1034.105469 1096.871094 1033.492188 1096.996094 1032.863281 C 1097.121094 1032.234375 1097.183594 1031.597656 1097.183594 1030.957031 L 1097.183594 505.351562 C 1097.183594 504.710938 1097.121094 504.074219 1096.996094 503.445312 C 1096.871094 502.8125 1096.683594 502.203125 1096.4375 501.609375 C 1096.191406 501.015625 1095.890625 500.453125 1095.535156 499.917969 C 1095.179688 499.386719 1094.773438 498.890625 1094.320312 498.4375 C 1093.863281 497.984375 1093.371094 497.578125 1092.835938 497.222656 C 1092.300781 496.863281 1091.738281 496.5625 1091.144531 496.316406 C 1090.550781 496.070312 1089.941406 495.886719 1089.308594 495.761719 C 1088.679688 495.636719 1088.042969 495.574219 1087.402344 495.574219 Z M 1087.402344 495.574219 " clip-rule="evenodd"/></clipPath><linearGradient x1="54.470224" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 265.758966, 302.444133)" y1="50.343692" x2="345.018943" gradientUnits="userSpaceOnUse" y2="318.881144" id="aa7aa83896"><stop stop-opacity="1" stop-color="rgb(97.209167%, 93.650818%, 85.934448%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(97.158813%, 93.566895%, 85.771179%)" offset="0.0078125"/><stop stop-opacity="1" stop-color="rgb(97.059631%, 93.399048%, 85.446167%)" offset="0.015625"/><stop stop-opacity="1" stop-color="rgb(96.958923%, 93.232727%, 85.122681%)" offset="0.0234375"/><stop stop-opacity="1" stop-color="rgb(96.859741%, 93.066406%, 84.797668%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(96.759033%, 92.900085%, 84.472656%)" offset="0.0390625"/><stop stop-opacity="1" stop-color="rgb(96.659851%, 92.732239%, 84.147644%)" offset="0.046875"/><stop stop-opacity="1" stop-color="rgb(96.559143%, 92.565918%, 83.822632%)" offset="0.0546875"/><stop stop-opacity="1" stop-color="rgb(96.459961%, 92.399597%, 83.49762%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(96.359253%, 92.233276%, 83.172607%)" offset="0.0703125"/><stop stop-opacity="1" stop-color="rgb(96.260071%, 92.066956%, 82.847595%)" offset="0.078125"/><stop stop-opacity="1" stop-color="rgb(96.159363%, 91.899109%, 82.524109%)" offset="0.0859375"/><stop stop-opacity="1" stop-color="rgb(96.060181%, 91.732788%, 82.199097%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(95.959473%, 91.566467%, 81.874084%)" offset="0.101562"/><stop stop-opacity="1" stop-color="rgb(95.858765%, 91.400146%, 81.549072%)" offset="0.109375"/><stop stop-opacity="1" stop-color="rgb(95.759583%, 91.2323%, 81.22406%)" offset="0.117188"/><stop stop-opacity="1" stop-color="rgb(95.658875%, 91.065979%, 80.899048%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(95.559692%, 90.899658%, 80.574036%)" offset="0.132812"/><stop stop-opacity="1" stop-color="rgb(95.458984%, 90.733337%, 80.249023%)" offset="0.140625"/><stop stop-opacity="1" stop-color="rgb(95.359802%, 90.567017%, 79.925537%)" offset="0.148437"/><stop stop-opacity="1" stop-color="rgb(95.259094%, 90.39917%, 79.600525%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(95.159912%, 90.232849%, 79.275513%)" offset="0.164062"/><stop stop-opacity="1" stop-color="rgb(95.059204%, 90.066528%, 78.9505%)" offset="0.171875"/><stop stop-opacity="1" stop-color="rgb(95.007324%, 89.967346%, 78.741455%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(95.062256%, 90.037537%, 78.842163%)" offset="0.195312"/><stop stop-opacity="1" stop-color="rgb(95.178223%, 90.208435%, 79.139709%)" offset="0.203125"/><stop stop-opacity="1" stop-color="rgb(95.295715%, 90.379333%, 79.43573%)" offset="0.210937"/><stop stop-opacity="1" stop-color="rgb(95.413208%, 90.550232%, 79.73175%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(95.529175%, 90.72113%, 80.029297%)" offset="0.226562"/><stop stop-opacity="1" stop-color="rgb(95.646667%, 90.892029%, 80.325317%)" offset="0.234375"/><stop stop-opacity="1" stop-color="rgb(95.762634%, 91.061401%, 80.622864%)" offset="0.242188"/><stop stop-opacity="1" stop-color="rgb(95.880127%, 91.2323%, 80.918884%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(95.99762%, 91.403198%, 81.216431%)" offset="0.257812"/><stop stop-opacity="1" stop-color="rgb(96.113586%, 91.574097%, 81.512451%)" offset="0.265625"/><stop stop-opacity="1" stop-color="rgb(96.231079%, 91.744995%, 81.809998%)" offset="0.273438"/><stop stop-opacity="1" stop-color="rgb(96.348572%, 91.915894%, 82.106018%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(96.464539%, 92.086792%, 82.402039%)" offset="0.289062"/><stop stop-opacity="1" stop-color="rgb(96.582031%, 92.25769%, 82.699585%)" offset="0.296875"/><stop stop-opacity="1" stop-color="rgb(96.699524%, 92.428589%, 82.995605%)" offset="0.304688"/><stop stop-opacity="1" stop-color="rgb(96.815491%, 92.599487%, 83.293152%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(96.932983%, 92.770386%, 83.589172%)" offset="0.320313"/><stop stop-opacity="1" stop-color="rgb(97.04895%, 92.941284%, 83.886719%)" offset="0.328125"/><stop stop-opacity="1" stop-color="rgb(97.166443%, 93.112183%, 84.182739%)" offset="0.335938"/><stop stop-opacity="1" stop-color="rgb(97.283936%, 93.283081%, 84.47876%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(97.399902%, 93.453979%, 84.776306%)" offset="0.351563"/><stop stop-opacity="1" stop-color="rgb(97.517395%, 93.624878%, 85.072327%)" offset="0.359375"/><stop stop-opacity="1" stop-color="rgb(97.634888%, 93.795776%, 85.369873%)" offset="0.367188"/><stop stop-opacity="1" stop-color="rgb(97.750854%, 93.966675%, 85.665894%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(97.868347%, 94.137573%, 85.96344%)" offset="0.382812"/><stop stop-opacity="1" stop-color="rgb(97.984314%, 94.306946%, 86.25946%)" offset="0.390625"/><stop stop-opacity="1" stop-color="rgb(98.101807%, 94.477844%, 86.557007%)" offset="0.398437"/><stop stop-opacity="1" stop-color="rgb(98.219299%, 94.648743%, 86.853027%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(98.335266%, 94.819641%, 87.149048%)" offset="0.413449"/><stop stop-opacity="1" stop-color="rgb(98.394775%, 94.90509%, 87.298584%)" offset="0.414062"/><stop stop-opacity="1" stop-color="rgb(98.452759%, 94.99054%, 87.446594%)" offset="0.421875"/><stop stop-opacity="1" stop-color="rgb(98.570251%, 95.161438%, 87.742615%)" offset="0.429687"/><stop stop-opacity="1" stop-color="rgb(98.686218%, 95.332336%, 88.040161%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(98.803711%, 95.503235%, 88.336182%)" offset="0.445312"/><stop stop-opacity="1" stop-color="rgb(98.921204%, 95.674133%, 88.633728%)" offset="0.453125"/><stop stop-opacity="1" stop-color="rgb(99.03717%, 95.845032%, 88.929749%)" offset="0.460938"/><stop stop-opacity="1" stop-color="rgb(99.154663%, 96.01593%, 89.227295%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(99.27063%, 96.186829%, 89.523315%)" offset="0.476562"/><stop stop-opacity="1" stop-color="rgb(99.388123%, 96.357727%, 89.819336%)" offset="0.484375"/><stop stop-opacity="1" stop-color="rgb(99.505615%, 96.528625%, 90.116882%)" offset="0.492188"/><stop stop-opacity="1" stop-color="rgb(99.621582%, 96.699524%, 90.412903%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(99.739075%, 96.870422%, 90.710449%)" offset="0.507812"/><stop stop-opacity="1" stop-color="rgb(99.856567%, 97.041321%, 91.00647%)" offset="0.515625"/><stop stop-opacity="1" stop-color="rgb(99.848938%, 97.044373%, 91.029358%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(99.699402%, 96.84906%, 90.719604%)" offset="0.539062"/><stop stop-opacity="1" stop-color="rgb(99.530029%, 96.624756%, 90.353394%)" offset="0.546875"/><stop stop-opacity="1" stop-color="rgb(99.362183%, 96.398926%, 89.988708%)" offset="0.554687"/><stop stop-opacity="1" stop-color="rgb(99.19281%, 96.174622%, 89.624023%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(99.024963%, 95.950317%, 89.257812%)" offset="0.570312"/><stop stop-opacity="1" stop-color="rgb(98.855591%, 95.724487%, 88.893127%)" offset="0.578125"/><stop stop-opacity="1" stop-color="rgb(98.687744%, 95.500183%, 88.528442%)" offset="0.585937"/><stop stop-opacity="1" stop-color="rgb(98.518372%, 95.275879%, 88.162231%)" offset="0.586551"/><stop stop-opacity="1" stop-color="rgb(98.434448%, 95.162964%, 87.980652%)" offset="0.59375"/><stop stop-opacity="1" stop-color="rgb(98.350525%, 95.050049%, 87.797546%)" offset="0.601562"/><stop stop-opacity="1" stop-color="rgb(98.181152%, 94.825745%, 87.432861%)" offset="0.609375"/><stop stop-opacity="1" stop-color="rgb(98.013306%, 94.60144%, 87.06665%)" offset="0.617187"/><stop stop-opacity="1" stop-color="rgb(97.843933%, 94.377136%, 86.701965%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(97.676086%, 94.151306%, 86.33728%)" offset="0.632812"/><stop stop-opacity="1" stop-color="rgb(97.506714%, 93.927002%, 85.971069%)" offset="0.640625"/><stop stop-opacity="1" stop-color="rgb(97.338867%, 93.702698%, 85.606384%)" offset="0.648437"/><stop stop-opacity="1" stop-color="rgb(97.169495%, 93.476868%, 85.241699%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(97.001648%, 93.252563%, 84.875488%)" offset="0.664062"/><stop stop-opacity="1" stop-color="rgb(96.832275%, 93.028259%, 84.510803%)" offset="0.671875"/><stop stop-opacity="1" stop-color="rgb(96.662903%, 92.803955%, 84.146118%)" offset="0.679687"/><stop stop-opacity="1" stop-color="rgb(96.495056%, 92.578125%, 83.779907%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(96.325684%, 92.353821%, 83.415222%)" offset="0.695312"/><stop stop-opacity="1" stop-color="rgb(96.157837%, 92.129517%, 83.050537%)" offset="0.703125"/><stop stop-opacity="1" stop-color="rgb(95.988464%, 91.903687%, 82.684326%)" offset="0.710937"/><stop stop-opacity="1" stop-color="rgb(95.820618%, 91.679382%, 82.319641%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(95.651245%, 91.455078%, 81.954956%)" offset="0.726563"/><stop stop-opacity="1" stop-color="rgb(95.483398%, 91.230774%, 81.588745%)" offset="0.734375"/><stop stop-opacity="1" stop-color="rgb(95.314026%, 91.004944%, 81.22406%)" offset="0.742187"/><stop stop-opacity="1" stop-color="rgb(95.146179%, 90.78064%, 80.859375%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(94.976807%, 90.556335%, 80.493164%)" offset="0.757813"/><stop stop-opacity="1" stop-color="rgb(94.80896%, 90.330505%, 80.128479%)" offset="0.765625"/><stop stop-opacity="1" stop-color="rgb(94.639587%, 90.106201%, 79.763794%)" offset="0.773437"/><stop stop-opacity="1" stop-color="rgb(94.471741%, 89.881897%, 79.397583%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(94.302368%, 89.657593%, 79.032898%)" offset="0.789063"/><stop stop-opacity="1" stop-color="rgb(94.134521%, 89.431763%, 78.668213%)" offset="0.796875"/><stop stop-opacity="1" stop-color="rgb(93.965149%, 89.207458%, 78.302002%)" offset="0.804688"/><stop stop-opacity="1" stop-color="rgb(93.797302%, 88.983154%, 77.937317%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(93.62793%, 88.757324%, 77.572632%)" offset="0.820313"/><stop stop-opacity="1" stop-color="rgb(93.460083%, 88.53302%, 77.206421%)" offset="0.828125"/><stop stop-opacity="1" stop-color="rgb(93.29071%, 88.308716%, 76.841736%)" offset="0.835938"/><stop stop-opacity="1" stop-color="rgb(93.122864%, 88.084412%, 76.477051%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(93.101501%, 88.056946%, 76.477051%)" offset="0.859375"/><stop stop-opacity="1" stop-color="rgb(93.243408%, 88.250732%, 76.86615%)" offset="0.863281"/><stop stop-opacity="1" stop-color="rgb(93.322754%, 88.35907%, 77.072144%)" offset="0.867188"/><stop stop-opacity="1" stop-color="rgb(93.4021%, 88.465881%, 77.278137%)" offset="0.871094"/><stop stop-opacity="1" stop-color="rgb(93.482971%, 88.574219%, 77.484131%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(93.562317%, 88.68103%, 77.690125%)" offset="0.878906"/><stop stop-opacity="1" stop-color="rgb(93.641663%, 88.789368%, 77.896118%)" offset="0.882813"/><stop stop-opacity="1" stop-color="rgb(93.721008%, 88.896179%, 78.102112%)" offset="0.886719"/><stop stop-opacity="1" stop-color="rgb(93.800354%, 89.004517%, 78.308105%)" offset="0.890625"/><stop stop-opacity="1" stop-color="rgb(93.8797%, 89.111328%, 78.514099%)" offset="0.894531"/><stop stop-opacity="1" stop-color="rgb(93.960571%, 89.219666%, 78.720093%)" offset="0.898438"/><stop stop-opacity="1" stop-color="rgb(94.039917%, 89.328003%, 78.926086%)" offset="0.902344"/><stop stop-opacity="1" stop-color="rgb(94.119263%, 89.43634%, 79.13208%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(94.198608%, 89.543152%, 79.338074%)" offset="0.910156"/><stop stop-opacity="1" stop-color="rgb(94.27948%, 89.651489%, 79.544067%)" offset="0.914063"/><stop stop-opacity="1" stop-color="rgb(94.358826%, 89.758301%, 79.750061%)" offset="0.917969"/><stop stop-opacity="1" stop-color="rgb(94.438171%, 89.866638%, 79.956055%)" offset="0.921875"/><stop stop-opacity="1" stop-color="rgb(94.517517%, 89.97345%, 80.162048%)" offset="0.925781"/><stop stop-opacity="1" stop-color="rgb(94.596863%, 90.081787%, 80.368042%)" offset="0.929688"/><stop stop-opacity="1" stop-color="rgb(94.676208%, 90.188599%, 80.574036%)" offset="0.933594"/><stop stop-opacity="1" stop-color="rgb(94.75708%, 90.296936%, 80.780029%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(94.836426%, 90.403748%, 80.986023%)" offset="0.941406"/><stop stop-opacity="1" stop-color="rgb(94.915771%, 90.512085%, 81.192017%)" offset="0.945313"/><stop stop-opacity="1" stop-color="rgb(94.995117%, 90.620422%, 81.39801%)" offset="0.949219"/><stop stop-opacity="1" stop-color="rgb(95.075989%, 90.72876%, 81.604004%)" offset="0.953125"/><stop stop-opacity="1" stop-color="rgb(95.155334%, 90.835571%, 81.809998%)" offset="0.957031"/><stop stop-opacity="1" stop-color="rgb(95.23468%, 90.943909%, 82.015991%)" offset="0.960938"/><stop stop-opacity="1" stop-color="rgb(95.314026%, 91.05072%, 82.221985%)" offset="0.964844"/><stop stop-opacity="1" stop-color="rgb(95.393372%, 91.159058%, 82.427979%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(95.472717%, 91.265869%, 82.633972%)" offset="0.972656"/><stop stop-opacity="1" stop-color="rgb(95.553589%, 91.374207%, 82.839966%)" offset="0.976563"/><stop stop-opacity="1" stop-color="rgb(95.632935%, 91.481018%, 83.045959%)" offset="0.980469"/><stop stop-opacity="1" stop-color="rgb(95.71228%, 91.589355%, 83.251953%)" offset="0.984375"/><stop stop-opacity="1" stop-color="rgb(95.791626%, 91.697693%, 83.457947%)" offset="0.988281"/><stop stop-opacity="1" stop-color="rgb(95.872498%, 91.80603%, 83.66394%)" offset="0.992188"/><stop stop-opacity="1" stop-color="rgb(95.951843%, 91.912842%, 83.869934%)" offset="0.996094"/><stop stop-opacity="1" stop-color="rgb(96.031189%, 92.021179%, 84.075928%)" offset="1"/></linearGradient><clipPath id="a6fe6f0593"><path d="M 341 1040 L 596 1040 L 596 1083 L 341 1083 Z M 341 1040 " clip-rule="nonzero"/></clipPath><clipPath id="595916be36"><path d="M 368.464844 1040.734375 L 568.984375 1040.734375 C 568.984375 1048.882812 572.246094 1054.589844 578.765625 1057.847656 C 590.175781 1062.738281 595.882812 1070.886719 595.882812 1082.292969 L 341.566406 1082.292969 C 341.566406 1070.886719 347.269531 1062.738281 358.683594 1057.847656 C 365.203125 1054.589844 368.464844 1048.882812 368.464844 1040.734375 Z M 368.464844 1040.734375 " clip-rule="nonzero"/></clipPath><linearGradient x1="167.251207" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 265.758966, 302.444133)" y1="154.580661" x2="231.813049" gradientUnits="userSpaceOnUse" y2="214.251455" id="7c04121dee"><stop stop-opacity="1" stop-color="rgb(98.007202%, 94.338989%, 86.314392%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(98.059082%, 94.415283%, 86.445618%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(98.162842%, 94.566345%, 86.709595%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(98.266602%, 94.718933%, 86.973572%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(98.370361%, 94.869995%, 87.237549%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(98.474121%, 95.022583%, 87.501526%)" offset="0.131249"/><stop stop-opacity="1" stop-color="rgb(98.527527%, 95.098877%, 87.632751%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(98.579407%, 95.173645%, 87.763977%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(98.683167%, 95.326233%, 88.027954%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(98.786926%, 95.477295%, 88.291931%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(98.890686%, 95.629883%, 88.555908%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(98.994446%, 95.780945%, 88.819885%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(99.098206%, 95.933533%, 89.083862%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(99.201965%, 96.084595%, 89.346313%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(99.305725%, 96.237183%, 89.610291%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(99.409485%, 96.388245%, 89.874268%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(99.514771%, 96.540833%, 90.138245%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(99.61853%, 96.691895%, 90.402222%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(99.72229%, 96.844482%, 90.666199%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(99.82605%, 96.995544%, 90.92865%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(99.876404%, 97.076416%, 91.079712%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(99.798584%, 96.981812%, 90.936279%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(99.649048%, 96.781921%, 90.611267%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(99.499512%, 96.582031%, 90.286255%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(99.349976%, 96.382141%, 89.961243%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(99.198914%, 96.183777%, 89.637756%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(99.049377%, 95.983887%, 89.312744%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(98.899841%, 95.783997%, 88.987732%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(98.750305%, 95.584106%, 88.664246%)" offset="0.868751"/><stop stop-opacity="1" stop-color="rgb(98.675537%, 95.484924%, 88.502502%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(98.600769%, 95.384216%, 88.339233%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(98.449707%, 95.184326%, 88.014221%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(98.300171%, 94.984436%, 87.689209%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(98.150635%, 94.784546%, 87.365723%)" offset="1"/></linearGradient><clipPath id="c296d1eeeb"><path d="M 304 1092 L 633 1092 L 633 1134 L 304 1134 Z M 304 1092 " clip-rule="nonzero"/></clipPath><clipPath id="9a739a871f"><path d="M 336.675781 1092.074219 L 600.773438 1092.074219 C 621.96875 1092.074219 632.5625 1103.480469 632.5625 1126.296875 L 632.5625 1133.632812 L 304.886719 1133.632812 L 304.886719 1126.296875 C 304.886719 1103.480469 315.480469 1092.074219 336.675781 1092.074219 Z M 336.675781 1092.074219 " clip-rule="nonzero"/></clipPath><linearGradient x1="169.62907" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 265.758966, 302.444133)" y1="156.778383" x2="250.370187" gradientUnits="userSpaceOnUse" y2="231.402749" id="c5a9cd09e8"><stop stop-opacity="1" stop-color="rgb(98.129272%, 94.517517%, 86.625671%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(98.193359%, 94.612122%, 86.790466%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(98.324585%, 94.802856%, 87.120056%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(98.454285%, 94.992065%, 87.449646%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(98.583984%, 95.1828%, 87.779236%)" offset="0.104949"/><stop stop-opacity="1" stop-color="rgb(98.649597%, 95.277405%, 87.945557%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(98.713684%, 95.372009%, 88.110352%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(98.843384%, 95.562744%, 88.439941%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(98.974609%, 95.751953%, 88.769531%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(99.104309%, 95.942688%, 89.099121%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(99.234009%, 96.131897%, 89.428711%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(99.363708%, 96.321106%, 89.758301%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(99.493408%, 96.511841%, 90.087891%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(99.623108%, 96.70105%, 90.419006%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(99.754333%, 96.891785%, 90.748596%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(99.884033%, 97.080994%, 91.078186%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(99.916077%, 97.135925%, 91.18042%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(99.836731%, 97.032166%, 91.017151%)" offset="0.484375"/><stop stop-opacity="1" stop-color="rgb(99.742126%, 96.907043%, 90.814209%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(99.649048%, 96.783447%, 90.611267%)" offset="0.515625"/><stop stop-opacity="1" stop-color="rgb(99.554443%, 96.658325%, 90.408325%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(99.461365%, 96.533203%, 90.205383%)" offset="0.546875"/><stop stop-opacity="1" stop-color="rgb(99.368286%, 96.408081%, 90.002441%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(99.273682%, 96.282959%, 89.7995%)" offset="0.578125"/><stop stop-opacity="1" stop-color="rgb(99.180603%, 96.157837%, 89.596558%)" offset="0.59375"/><stop stop-opacity="1" stop-color="rgb(99.085999%, 96.032715%, 89.393616%)" offset="0.609375"/><stop stop-opacity="1" stop-color="rgb(98.99292%, 95.909119%, 89.190674%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(98.899841%, 95.783997%, 88.987732%)" offset="0.640625"/><stop stop-opacity="1" stop-color="rgb(98.805237%, 95.658875%, 88.783264%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(98.712158%, 95.533752%, 88.580322%)" offset="0.671875"/><stop stop-opacity="1" stop-color="rgb(98.617554%, 95.40863%, 88.37738%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(98.524475%, 95.283508%, 88.174438%)" offset="0.703125"/><stop stop-opacity="1" stop-color="rgb(98.429871%, 95.158386%, 87.971497%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(98.336792%, 95.033264%, 87.768555%)" offset="0.734375"/><stop stop-opacity="1" stop-color="rgb(98.243713%, 94.909668%, 87.565613%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(98.149109%, 94.784546%, 87.362671%)" offset="0.765625"/><stop stop-opacity="1" stop-color="rgb(98.05603%, 94.659424%, 87.159729%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(97.961426%, 94.534302%, 86.956787%)" offset="0.796875"/><stop stop-opacity="1" stop-color="rgb(97.868347%, 94.40918%, 86.753845%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(97.775269%, 94.284058%, 86.550903%)" offset="0.828125"/><stop stop-opacity="1" stop-color="rgb(97.680664%, 94.158936%, 86.347961%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(97.587585%, 94.035339%, 86.14502%)" offset="0.859375"/><stop stop-opacity="1" stop-color="rgb(97.492981%, 93.910217%, 85.942078%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(97.399902%, 93.785095%, 85.739136%)" offset="0.890625"/><stop stop-opacity="1" stop-color="rgb(97.305298%, 93.659973%, 85.536194%)" offset="0.895051"/><stop stop-opacity="1" stop-color="rgb(97.259521%, 93.597412%, 85.435486%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(97.212219%, 93.534851%, 85.333252%)" offset="0.921875"/><stop stop-opacity="1" stop-color="rgb(97.119141%, 93.409729%, 85.13031%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(97.024536%, 93.284607%, 84.927368%)" offset="0.953125"/><stop stop-opacity="1" stop-color="rgb(96.931458%, 93.161011%, 84.724426%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(96.836853%, 93.035889%, 84.521484%)" offset="0.984375"/><stop stop-opacity="1" stop-color="rgb(96.743774%, 92.910767%, 84.318542%)" offset="1"/></linearGradient><clipPath id="987b4ab01e"><path d="M 265.441406 1143 L 672 1143 L 672 1195 L 265.441406 1195 Z M 265.441406 1143 " clip-rule="nonzero"/></clipPath><clipPath id="26c4f5aaba"><path d="M 290.210938 1143.410156 L 647.234375 1143.410156 C 663.539062 1143.410156 671.691406 1152.375 671.691406 1170.300781 L 671.691406 1189.859375 C 671.691406 1193.121094 670.058594 1194.75 666.800781 1194.75 L 270.648438 1194.75 C 267.390625 1194.75 265.757812 1193.121094 265.757812 1189.859375 L 265.757812 1170.300781 C 265.757812 1152.375 273.910156 1143.410156 290.210938 1143.410156 Z M 290.210938 1143.410156 " clip-rule="nonzero"/></clipPath><linearGradient x1="171.467624" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 265.758966, 302.444133)" y1="158.477653" x2="271.460443" gradientUnits="userSpaceOnUse" y2="250.895258" id="507103deb8"><stop stop-opacity="1" stop-color="rgb(98.223877%, 94.656372%, 86.86676%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(98.26355%, 94.714355%, 86.967468%)" offset="0.015625"/><stop stop-opacity="1" stop-color="rgb(98.344421%, 94.831848%, 87.171936%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(98.425293%, 94.949341%, 87.376404%)" offset="0.046875"/><stop stop-opacity="1" stop-color="rgb(98.506165%, 95.066833%, 87.580872%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(98.58551%, 95.184326%, 87.785339%)" offset="0.078125"/><stop stop-opacity="1" stop-color="rgb(98.666382%, 95.301819%, 87.989807%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(98.747253%, 95.420837%, 88.192749%)" offset="0.104683"/><stop stop-opacity="1" stop-color="rgb(98.788452%, 95.480347%, 88.294983%)" offset="0.109375"/><stop stop-opacity="1" stop-color="rgb(98.828125%, 95.53833%, 88.397217%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(98.907471%, 95.655823%, 88.601685%)" offset="0.140625"/><stop stop-opacity="1" stop-color="rgb(98.988342%, 95.773315%, 88.806152%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(99.069214%, 95.890808%, 89.01062%)" offset="0.171875"/><stop stop-opacity="1" stop-color="rgb(99.150085%, 96.008301%, 89.215088%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(99.229431%, 96.125793%, 89.41803%)" offset="0.203125"/><stop stop-opacity="1" stop-color="rgb(99.310303%, 96.243286%, 89.622498%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(99.391174%, 96.360779%, 89.826965%)" offset="0.234375"/><stop stop-opacity="1" stop-color="rgb(99.472046%, 96.478271%, 90.031433%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(99.551392%, 96.595764%, 90.235901%)" offset="0.265625"/><stop stop-opacity="1" stop-color="rgb(99.632263%, 96.713257%, 90.440369%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(99.713135%, 96.83075%, 90.643311%)" offset="0.296875"/><stop stop-opacity="1" stop-color="rgb(99.794006%, 96.948242%, 90.847778%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(99.873352%, 97.065735%, 91.052246%)" offset="0.328125"/><stop stop-opacity="1" stop-color="rgb(99.954224%, 97.183228%, 91.256714%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(99.942017%, 97.172546%, 91.244507%)" offset="0.359375"/><stop stop-opacity="1" stop-color="rgb(99.830627%, 97.024536%, 91.004944%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(99.714661%, 96.870422%, 90.753174%)" offset="0.390625"/><stop stop-opacity="1" stop-color="rgb(99.598694%, 96.714783%, 90.501404%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(99.482727%, 96.560669%, 90.25116%)" offset="0.421875"/><stop stop-opacity="1" stop-color="rgb(99.36676%, 96.406555%, 89.99939%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(99.250793%, 96.250916%, 89.74762%)" offset="0.453125"/><stop stop-opacity="1" stop-color="rgb(99.134827%, 96.096802%, 89.49585%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(99.01886%, 95.941162%, 89.245605%)" offset="0.484375"/><stop stop-opacity="1" stop-color="rgb(98.902893%, 95.787048%, 88.993835%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(98.786926%, 95.632935%, 88.742065%)" offset="0.515625"/><stop stop-opacity="1" stop-color="rgb(98.670959%, 95.477295%, 88.490295%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(98.554993%, 95.323181%, 88.240051%)" offset="0.546875"/><stop stop-opacity="1" stop-color="rgb(98.439026%, 95.169067%, 87.988281%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(98.321533%, 95.013428%, 87.736511%)" offset="0.578125"/><stop stop-opacity="1" stop-color="rgb(98.205566%, 94.859314%, 87.484741%)" offset="0.59375"/><stop stop-opacity="1" stop-color="rgb(98.0896%, 94.703674%, 87.234497%)" offset="0.609375"/><stop stop-opacity="1" stop-color="rgb(97.973633%, 94.549561%, 86.982727%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(97.857666%, 94.395447%, 86.730957%)" offset="0.640625"/><stop stop-opacity="1" stop-color="rgb(97.741699%, 94.239807%, 86.480713%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(97.625732%, 94.085693%, 86.228943%)" offset="0.671875"/><stop stop-opacity="1" stop-color="rgb(97.509766%, 93.930054%, 85.977173%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(97.393799%, 93.77594%, 85.725403%)" offset="0.703125"/><stop stop-opacity="1" stop-color="rgb(97.277832%, 93.621826%, 85.475159%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(97.161865%, 93.466187%, 85.223389%)" offset="0.734375"/><stop stop-opacity="1" stop-color="rgb(97.045898%, 93.312073%, 84.971619%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(96.929932%, 93.157959%, 84.719849%)" offset="0.765625"/><stop stop-opacity="1" stop-color="rgb(96.813965%, 93.002319%, 84.469604%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(96.697998%, 92.848206%, 84.217834%)" offset="0.796875"/><stop stop-opacity="1" stop-color="rgb(96.582031%, 92.692566%, 83.966064%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(96.464539%, 92.538452%, 83.71582%)" offset="0.828125"/><stop stop-opacity="1" stop-color="rgb(96.348572%, 92.384338%, 83.46405%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(96.232605%, 92.228699%, 83.21228%)" offset="0.859375"/><stop stop-opacity="1" stop-color="rgb(96.116638%, 92.074585%, 82.96051%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(96.000671%, 91.920471%, 82.710266%)" offset="0.890625"/><stop stop-opacity="1" stop-color="rgb(95.884705%, 91.764832%, 82.458496%)" offset="0.895317"/><stop stop-opacity="1" stop-color="rgb(95.826721%, 91.688538%, 82.333374%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(95.768738%, 91.610718%, 82.206726%)" offset="0.921875"/><stop stop-opacity="1" stop-color="rgb(95.652771%, 91.455078%, 81.954956%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(95.536804%, 91.300964%, 81.704712%)" offset="0.953125"/><stop stop-opacity="1" stop-color="rgb(95.420837%, 91.146851%, 81.452942%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(95.304871%, 90.991211%, 81.201172%)" offset="0.984375"/><stop stop-opacity="1" stop-color="rgb(95.188904%, 90.837097%, 80.950928%)" offset="1"/></linearGradient><clipPath id="bcdec6e315"><path d="M 904 1040 L 1159 1040 L 1159 1083 L 904 1083 Z M 904 1040 " clip-rule="nonzero"/></clipPath><clipPath id="ef21c05791"><path d="M 930.898438 1040.734375 L 1131.417969 1040.734375 C 1131.417969 1048.882812 1134.679688 1054.589844 1141.199219 1057.847656 C 1152.613281 1062.738281 1158.316406 1070.886719 1158.316406 1082.292969 L 904 1082.292969 C 904 1070.886719 909.707031 1062.738281 921.117188 1057.847656 C 927.636719 1054.589844 930.898438 1048.882812 930.898438 1040.734375 Z M 930.898438 1040.734375 " clip-rule="nonzero"/></clipPath><linearGradient x1="167.251207" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 828.19321, 302.444133)" y1="154.580661" x2="231.813049" gradientUnits="userSpaceOnUse" y2="214.251455" id="b18dcf66f4"><stop stop-opacity="1" stop-color="rgb(98.007202%, 94.338989%, 86.314392%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(98.059082%, 94.415283%, 86.445618%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(98.162842%, 94.566345%, 86.709595%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(98.266602%, 94.718933%, 86.973572%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(98.370361%, 94.869995%, 87.237549%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(98.474121%, 95.022583%, 87.501526%)" offset="0.131249"/><stop stop-opacity="1" stop-color="rgb(98.527527%, 95.098877%, 87.632751%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(98.579407%, 95.173645%, 87.763977%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(98.683167%, 95.326233%, 88.027954%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(98.786926%, 95.477295%, 88.291931%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(98.890686%, 95.629883%, 88.555908%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(98.994446%, 95.780945%, 88.819885%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(99.098206%, 95.933533%, 89.083862%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(99.201965%, 96.084595%, 89.346313%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(99.305725%, 96.237183%, 89.610291%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(99.409485%, 96.388245%, 89.874268%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(99.514771%, 96.540833%, 90.138245%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(99.61853%, 96.691895%, 90.402222%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(99.72229%, 96.844482%, 90.666199%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(99.82605%, 96.995544%, 90.92865%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(99.876404%, 97.076416%, 91.079712%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(99.798584%, 96.981812%, 90.936279%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(99.649048%, 96.781921%, 90.611267%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(99.499512%, 96.582031%, 90.286255%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(99.349976%, 96.382141%, 89.961243%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(99.198914%, 96.183777%, 89.637756%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(99.049377%, 95.983887%, 89.312744%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(98.899841%, 95.783997%, 88.987732%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(98.750305%, 95.584106%, 88.664246%)" offset="0.868751"/><stop stop-opacity="1" stop-color="rgb(98.675537%, 95.484924%, 88.502502%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(98.600769%, 95.384216%, 88.339233%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(98.449707%, 95.184326%, 88.014221%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(98.300171%, 94.984436%, 87.689209%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(98.150635%, 94.784546%, 87.365723%)" offset="1"/></linearGradient><clipPath id="cd2e9c6f12"><path d="M 867 1092 L 1195 1092 L 1195 1134 L 867 1134 Z M 867 1092 " clip-rule="nonzero"/></clipPath><clipPath id="0911a692cf"><path d="M 899.109375 1092.074219 L 1163.207031 1092.074219 C 1184.402344 1092.074219 1195 1103.480469 1195 1126.296875 L 1195 1133.632812 L 867.320312 1133.632812 L 867.320312 1126.296875 C 867.320312 1103.480469 877.914062 1092.074219 899.109375 1092.074219 Z M 899.109375 1092.074219 " clip-rule="nonzero"/></clipPath><linearGradient x1="169.62907" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 828.19321, 302.444133)" y1="156.778383" x2="250.370187" gradientUnits="userSpaceOnUse" y2="231.402749" id="82b24047f6"><stop stop-opacity="1" stop-color="rgb(98.129272%, 94.517517%, 86.625671%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(98.193359%, 94.612122%, 86.790466%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(98.324585%, 94.802856%, 87.120056%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(98.454285%, 94.992065%, 87.449646%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(98.583984%, 95.1828%, 87.779236%)" offset="0.104949"/><stop stop-opacity="1" stop-color="rgb(98.649597%, 95.277405%, 87.945557%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(98.713684%, 95.372009%, 88.110352%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(98.843384%, 95.562744%, 88.439941%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(98.974609%, 95.751953%, 88.769531%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(99.104309%, 95.942688%, 89.099121%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(99.234009%, 96.131897%, 89.428711%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(99.363708%, 96.321106%, 89.758301%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(99.493408%, 96.511841%, 90.087891%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(99.623108%, 96.70105%, 90.419006%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(99.754333%, 96.891785%, 90.748596%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(99.884033%, 97.080994%, 91.078186%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(99.916077%, 97.135925%, 91.18042%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(99.836731%, 97.032166%, 91.017151%)" offset="0.484375"/><stop stop-opacity="1" stop-color="rgb(99.742126%, 96.907043%, 90.814209%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(99.649048%, 96.783447%, 90.611267%)" offset="0.515625"/><stop stop-opacity="1" stop-color="rgb(99.554443%, 96.658325%, 90.408325%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(99.461365%, 96.533203%, 90.205383%)" offset="0.546875"/><stop stop-opacity="1" stop-color="rgb(99.368286%, 96.408081%, 90.002441%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(99.273682%, 96.282959%, 89.7995%)" offset="0.578125"/><stop stop-opacity="1" stop-color="rgb(99.180603%, 96.157837%, 89.596558%)" offset="0.59375"/><stop stop-opacity="1" stop-color="rgb(99.085999%, 96.032715%, 89.393616%)" offset="0.609375"/><stop stop-opacity="1" stop-color="rgb(98.99292%, 95.909119%, 89.190674%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(98.899841%, 95.783997%, 88.987732%)" offset="0.640625"/><stop stop-opacity="1" stop-color="rgb(98.805237%, 95.658875%, 88.783264%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(98.712158%, 95.533752%, 88.580322%)" offset="0.671875"/><stop stop-opacity="1" stop-color="rgb(98.617554%, 95.40863%, 88.37738%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(98.524475%, 95.283508%, 88.174438%)" offset="0.703125"/><stop stop-opacity="1" stop-color="rgb(98.429871%, 95.158386%, 87.971497%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(98.336792%, 95.033264%, 87.768555%)" offset="0.734375"/><stop stop-opacity="1" stop-color="rgb(98.243713%, 94.909668%, 87.565613%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(98.149109%, 94.784546%, 87.362671%)" offset="0.765625"/><stop stop-opacity="1" stop-color="rgb(98.05603%, 94.659424%, 87.159729%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(97.961426%, 94.534302%, 86.956787%)" offset="0.796875"/><stop stop-opacity="1" stop-color="rgb(97.868347%, 94.40918%, 86.753845%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(97.775269%, 94.284058%, 86.550903%)" offset="0.828125"/><stop stop-opacity="1" stop-color="rgb(97.680664%, 94.158936%, 86.347961%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(97.587585%, 94.035339%, 86.14502%)" offset="0.859375"/><stop stop-opacity="1" stop-color="rgb(97.492981%, 93.910217%, 85.942078%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(97.399902%, 93.785095%, 85.739136%)" offset="0.890625"/><stop stop-opacity="1" stop-color="rgb(97.305298%, 93.659973%, 85.536194%)" offset="0.895051"/><stop stop-opacity="1" stop-color="rgb(97.259521%, 93.597412%, 85.435486%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(97.212219%, 93.534851%, 85.333252%)" offset="0.921875"/><stop stop-opacity="1" stop-color="rgb(97.119141%, 93.409729%, 85.13031%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(97.024536%, 93.284607%, 84.927368%)" offset="0.953125"/><stop stop-opacity="1" stop-color="rgb(96.931458%, 93.161011%, 84.724426%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(96.836853%, 93.035889%, 84.521484%)" offset="0.984375"/><stop stop-opacity="1" stop-color="rgb(96.743774%, 92.910767%, 84.318542%)" offset="1"/></linearGradient><clipPath id="aa3b73f9aa"><path d="M 828 1143 L 1234.441406 1143 L 1234.441406 1195 L 828 1195 Z M 828 1143 " clip-rule="nonzero"/></clipPath><clipPath id="26d2523bed"><path d="M 852.648438 1143.410156 L 1209.671875 1143.410156 C 1225.972656 1143.410156 1234.125 1152.375 1234.125 1170.300781 L 1234.125 1189.859375 C 1234.125 1193.121094 1232.492188 1194.75 1229.234375 1194.75 L 833.082031 1194.75 C 829.824219 1194.75 828.191406 1193.121094 828.191406 1189.859375 L 828.191406 1170.300781 C 828.191406 1152.375 836.34375 1143.410156 852.648438 1143.410156 Z M 852.648438 1143.410156 " clip-rule="nonzero"/></clipPath><linearGradient x1="171.467624" gradientTransform="matrix(2.445366, 0, 0, 2.444672, 828.19321, 302.444133)" y1="158.477653" x2="271.460443" gradientUnits="userSpaceOnUse" y2="250.895258" id="d202b8c261"><stop stop-opacity="1" stop-color="rgb(98.223877%, 94.656372%, 86.86676%)" offset="0"/><stop stop-opacity="1" stop-color="rgb(98.26355%, 94.714355%, 86.967468%)" offset="0.015625"/><stop stop-opacity="1" stop-color="rgb(98.344421%, 94.831848%, 87.171936%)" offset="0.03125"/><stop stop-opacity="1" stop-color="rgb(98.425293%, 94.949341%, 87.376404%)" offset="0.046875"/><stop stop-opacity="1" stop-color="rgb(98.506165%, 95.066833%, 87.580872%)" offset="0.0625"/><stop stop-opacity="1" stop-color="rgb(98.58551%, 95.184326%, 87.785339%)" offset="0.078125"/><stop stop-opacity="1" stop-color="rgb(98.666382%, 95.301819%, 87.989807%)" offset="0.09375"/><stop stop-opacity="1" stop-color="rgb(98.747253%, 95.420837%, 88.192749%)" offset="0.104683"/><stop stop-opacity="1" stop-color="rgb(98.788452%, 95.480347%, 88.294983%)" offset="0.109375"/><stop stop-opacity="1" stop-color="rgb(98.828125%, 95.53833%, 88.397217%)" offset="0.125"/><stop stop-opacity="1" stop-color="rgb(98.907471%, 95.655823%, 88.601685%)" offset="0.140625"/><stop stop-opacity="1" stop-color="rgb(98.988342%, 95.773315%, 88.806152%)" offset="0.15625"/><stop stop-opacity="1" stop-color="rgb(99.069214%, 95.890808%, 89.01062%)" offset="0.171875"/><stop stop-opacity="1" stop-color="rgb(99.150085%, 96.008301%, 89.215088%)" offset="0.1875"/><stop stop-opacity="1" stop-color="rgb(99.229431%, 96.125793%, 89.41803%)" offset="0.203125"/><stop stop-opacity="1" stop-color="rgb(99.310303%, 96.243286%, 89.622498%)" offset="0.21875"/><stop stop-opacity="1" stop-color="rgb(99.391174%, 96.360779%, 89.826965%)" offset="0.234375"/><stop stop-opacity="1" stop-color="rgb(99.472046%, 96.478271%, 90.031433%)" offset="0.25"/><stop stop-opacity="1" stop-color="rgb(99.551392%, 96.595764%, 90.235901%)" offset="0.265625"/><stop stop-opacity="1" stop-color="rgb(99.632263%, 96.713257%, 90.440369%)" offset="0.28125"/><stop stop-opacity="1" stop-color="rgb(99.713135%, 96.83075%, 90.643311%)" offset="0.296875"/><stop stop-opacity="1" stop-color="rgb(99.794006%, 96.948242%, 90.847778%)" offset="0.3125"/><stop stop-opacity="1" stop-color="rgb(99.873352%, 97.065735%, 91.052246%)" offset="0.328125"/><stop stop-opacity="1" stop-color="rgb(99.954224%, 97.183228%, 91.256714%)" offset="0.34375"/><stop stop-opacity="1" stop-color="rgb(99.942017%, 97.172546%, 91.244507%)" offset="0.359375"/><stop stop-opacity="1" stop-color="rgb(99.830627%, 97.024536%, 91.004944%)" offset="0.375"/><stop stop-opacity="1" stop-color="rgb(99.714661%, 96.870422%, 90.753174%)" offset="0.390625"/><stop stop-opacity="1" stop-color="rgb(99.598694%, 96.714783%, 90.501404%)" offset="0.40625"/><stop stop-opacity="1" stop-color="rgb(99.482727%, 96.560669%, 90.25116%)" offset="0.421875"/><stop stop-opacity="1" stop-color="rgb(99.36676%, 96.406555%, 89.99939%)" offset="0.4375"/><stop stop-opacity="1" stop-color="rgb(99.250793%, 96.250916%, 89.74762%)" offset="0.453125"/><stop stop-opacity="1" stop-color="rgb(99.134827%, 96.096802%, 89.49585%)" offset="0.46875"/><stop stop-opacity="1" stop-color="rgb(99.01886%, 95.941162%, 89.245605%)" offset="0.484375"/><stop stop-opacity="1" stop-color="rgb(98.902893%, 95.787048%, 88.993835%)" offset="0.5"/><stop stop-opacity="1" stop-color="rgb(98.786926%, 95.632935%, 88.742065%)" offset="0.515625"/><stop stop-opacity="1" stop-color="rgb(98.670959%, 95.477295%, 88.490295%)" offset="0.53125"/><stop stop-opacity="1" stop-color="rgb(98.554993%, 95.323181%, 88.240051%)" offset="0.546875"/><stop stop-opacity="1" stop-color="rgb(98.439026%, 95.169067%, 87.988281%)" offset="0.5625"/><stop stop-opacity="1" stop-color="rgb(98.321533%, 95.013428%, 87.736511%)" offset="0.578125"/><stop stop-opacity="1" stop-color="rgb(98.205566%, 94.859314%, 87.484741%)" offset="0.59375"/><stop stop-opacity="1" stop-color="rgb(98.0896%, 94.703674%, 87.234497%)" offset="0.609375"/><stop stop-opacity="1" stop-color="rgb(97.973633%, 94.549561%, 86.982727%)" offset="0.625"/><stop stop-opacity="1" stop-color="rgb(97.857666%, 94.395447%, 86.730957%)" offset="0.640625"/><stop stop-opacity="1" stop-color="rgb(97.741699%, 94.239807%, 86.480713%)" offset="0.65625"/><stop stop-opacity="1" stop-color="rgb(97.625732%, 94.085693%, 86.228943%)" offset="0.671875"/><stop stop-opacity="1" stop-color="rgb(97.509766%, 93.930054%, 85.977173%)" offset="0.6875"/><stop stop-opacity="1" stop-color="rgb(97.393799%, 93.77594%, 85.725403%)" offset="0.703125"/><stop stop-opacity="1" stop-color="rgb(97.277832%, 93.621826%, 85.475159%)" offset="0.71875"/><stop stop-opacity="1" stop-color="rgb(97.161865%, 93.466187%, 85.223389%)" offset="0.734375"/><stop stop-opacity="1" stop-color="rgb(97.045898%, 93.312073%, 84.971619%)" offset="0.75"/><stop stop-opacity="1" stop-color="rgb(96.929932%, 93.157959%, 84.719849%)" offset="0.765625"/><stop stop-opacity="1" stop-color="rgb(96.813965%, 93.002319%, 84.469604%)" offset="0.78125"/><stop stop-opacity="1" stop-color="rgb(96.697998%, 92.848206%, 84.217834%)" offset="0.796875"/><stop stop-opacity="1" stop-color="rgb(96.582031%, 92.692566%, 83.966064%)" offset="0.8125"/><stop stop-opacity="1" stop-color="rgb(96.464539%, 92.538452%, 83.71582%)" offset="0.828125"/><stop stop-opacity="1" stop-color="rgb(96.348572%, 92.384338%, 83.46405%)" offset="0.84375"/><stop stop-opacity="1" stop-color="rgb(96.232605%, 92.228699%, 83.21228%)" offset="0.859375"/><stop stop-opacity="1" stop-color="rgb(96.116638%, 92.074585%, 82.96051%)" offset="0.875"/><stop stop-opacity="1" stop-color="rgb(96.000671%, 91.920471%, 82.710266%)" offset="0.890625"/><stop stop-opacity="1" stop-color="rgb(95.884705%, 91.764832%, 82.458496%)" offset="0.895317"/><stop stop-opacity="1" stop-color="rgb(95.826721%, 91.688538%, 82.333374%)" offset="0.90625"/><stop stop-opacity="1" stop-color="rgb(95.768738%, 91.610718%, 82.206726%)" offset="0.921875"/><stop stop-opacity="1" stop-color="rgb(95.652771%, 91.455078%, 81.954956%)" offset="0.9375"/><stop stop-opacity="1" stop-color="rgb(95.536804%, 91.300964%, 81.704712%)" offset="0.953125"/><stop stop-opacity="1" stop-color="rgb(95.420837%, 91.146851%, 81.452942%)" offset="0.96875"/><stop stop-opacity="1" stop-color="rgb(95.304871%, 90.991211%, 81.201172%)" offset="0.984375"/><stop stop-opacity="1" stop-color="rgb(95.188904%, 90.837097%, 80.950928%)" offset="1"/></linearGradient></defs><symbol id="hb-teste-monograma" viewBox="250 290 1000 920"><g clip-path="url(#1629091c5d)"><g clip-path="url(#269401e26b)"><path fill="url(#8e99cadab1)" d="M 268.203125 304.890625 L 268.203125 353.78125 L 669.246094 353.78125 L 669.246094 304.890625 Z M 268.203125 304.890625 " fill-rule="nonzero"/></g></g><g clip-path="url(#6688fd4f4c)"><g clip-path="url(#7710df7abf)"><path fill="url(#176dca8573)" d="M 304.886719 363.5625 L 304.886719 410.007812 L 632.5625 410.007812 L 632.5625 363.5625 Z M 304.886719 363.5625 " fill-rule="nonzero"/></g></g><g clip-path="url(#d524f0b84b)"><g clip-path="url(#93c8793cb1)"><path fill="url(#4278e96f35)" d="M 336.675781 419.789062 L 336.675781 458.902344 L 600.773438 458.902344 L 600.773438 419.789062 Z M 336.675781 419.789062 " fill-rule="nonzero"/></g></g><g clip-path="url(#8ce749db9c)"><g clip-path="url(#fcb1381a0d)"><path fill="url(#8d21e627da)" d="M 830.636719 304.890625 L 830.636719 353.78125 L 1231.679688 353.78125 L 1231.679688 304.890625 Z M 830.636719 304.890625 " fill-rule="nonzero"/></g></g><g clip-path="url(#5b94441439)"><g clip-path="url(#93868d3ac9)"><path fill="url(#4ae731e0d0)" d="M 867.320312 363.5625 L 867.320312 410.007812 L 1195 410.007812 L 1195 363.5625 Z M 867.320312 363.5625 " fill-rule="nonzero"/></g></g><g clip-path="url(#fa0b0d667a)"><g clip-path="url(#1a979d45ec)"><path fill="url(#22b9800f27)" d="M 899.109375 419.789062 L 899.109375 458.902344 L 1163.207031 458.902344 L 1163.207031 419.789062 Z M 899.109375 419.789062 " fill-rule="nonzero"/></g></g><g clip-path="url(#e44674c20e)"><g clip-path="url(#f21f77e95b)"><path fill="url(#aa7aa83896)" d="M 363.574219 463.792969 L 363.574219 1052.957031 L 1136.308594 1052.957031 L 1136.308594 463.792969 Z M 363.574219 463.792969 " fill-rule="nonzero"/></g></g><g clip-path="url(#a6fe6f0593)"><g clip-path="url(#595916be36)"><path fill="url(#7c04121dee)" d="M 341.566406 1040.734375 L 341.566406 1082.292969 L 595.882812 1082.292969 L 595.882812 1040.734375 Z M 341.566406 1040.734375 " fill-rule="nonzero"/></g></g><g clip-path="url(#c296d1eeeb)"><g clip-path="url(#9a739a871f)"><path fill="url(#c5a9cd09e8)" d="M 304.886719 1092.074219 L 304.886719 1133.632812 L 632.5625 1133.632812 L 632.5625 1092.074219 Z M 304.886719 1092.074219 " fill-rule="nonzero"/></g></g><g clip-path="url(#987b4ab01e)"><g clip-path="url(#26c4f5aaba)"><path fill="url(#507103deb8)" d="M 265.757812 1143.410156 L 265.757812 1194.75 L 671.691406 1194.75 L 671.691406 1143.410156 Z M 265.757812 1143.410156 " fill-rule="nonzero"/></g></g><g clip-path="url(#bcdec6e315)"><g clip-path="url(#ef21c05791)"><path fill="url(#b18dcf66f4)" d="M 904 1040.734375 L 904 1082.292969 L 1158.316406 1082.292969 L 1158.316406 1040.734375 Z M 904 1040.734375 " fill-rule="nonzero"/></g></g><g clip-path="url(#cd2e9c6f12)"><g clip-path="url(#0911a692cf)"><path fill="url(#82b24047f6)" d="M 867.320312 1092.074219 L 867.320312 1133.632812 L 1195 1133.632812 L 1195 1092.074219 Z M 867.320312 1092.074219 " fill-rule="nonzero"/></g></g><g clip-path="url(#aa3b73f9aa)"><g clip-path="url(#26d2523bed)"><path fill="url(#d202b8c261)" d="M 828.191406 1143.410156 L 828.191406 1194.75 L 1234.125 1194.75 L 1234.125 1143.410156 Z M 828.191406 1143.410156 " fill-rule="nonzero"/></g></g></symbol></svg>
+<div class="hb-teste-intro"><div><p class="hb-teste-eyebrow">O UNIVERSO HYPERBOREA</p><h1 id="hb-teste-titulo">Um norte para a identidade visual da sua marca.</h1></div><a class="hb-teste-nav" href="#hb-teste-cards">Nossos serviços ↓</a></div>
+<div class="hb-teste-cards" id="hb-teste-cards" aria-label="Três serviços da HYPERBOREA">
+<a class="hb-teste-card hb-teste-card--video" href="/videos01" aria-label="Conhecer o serviço de Vídeos Comerciais">
+<img class="hb-teste-icon hb-teste-icon--top" src="/assets/img/elementos/camera-video.svg" alt="" draggable="false">
+<img class="hb-teste-icon hb-teste-icon--bottom" src="/assets/img/elementos/claquete.svg" alt="" draggable="false">
+<img class="hb-teste-star" src="/assets/img/elementos/rosa-solar.svg" alt="" draggable="false">
+<svg class="hb-teste-monograma" viewBox="250 290 1000 920" aria-hidden="true" focusable="false"><use href="#hb-teste-monograma"></use></svg>
+<span class="hb-teste-wordmark">HYPERBOREA</span><h2>Vídeos<br>Comerciais</h2><span class="hb-teste-subtitle">PRODUÇÃO AUDIOVISUAL</span>
+<span class="hb-teste-rule" aria-hidden="true"><img src="/assets/img/elementos/rosa-solar.svg" alt=""></span><span class="hb-teste-card-button">Conheça o serviço ↗</span></a>
+<a class="hb-teste-card hb-teste-card--design" href="/design01" aria-label="Conhecer o serviço de Design e Identidade Visual">
+<img class="hb-teste-icon hb-teste-icon--top" src="/assets/img/elementos/hyperborea-paleta-boreal.svg" alt="" draggable="false">
+<img class="hb-teste-icon hb-teste-icon--bottom" src="/assets/img/elementos/lapis-solar.svg" alt="" draggable="false">
+<img class="hb-teste-star" src="/assets/img/elementos/rosa-solar.svg" alt="" draggable="false">
+<svg class="hb-teste-monograma" viewBox="250 290 1000 920" aria-hidden="true" focusable="false"><use href="#hb-teste-monograma"></use></svg>
+<span class="hb-teste-wordmark">HYPERBOREA</span><h2>Design e<br>Identidade Visual</h2><span class="hb-teste-subtitle">DESIGN GRÁFICO</span>
+<span class="hb-teste-rule" aria-hidden="true"><img src="/assets/img/elementos/rosa-solar.svg" alt=""></span><span class="hb-teste-card-button">Conheça o serviço ↗</span></a>
+<a class="hb-teste-card hb-teste-card--sites" href="/sites01" aria-label="Conhecer o serviço de Sites e Web Design">
+<img class="hb-teste-icon hb-teste-icon--top" src="/assets/img/elementos/hyperborea-responsividade-boreal.svg" alt="" draggable="false">
+<img class="hb-teste-icon hb-teste-icon--bottom" src="/assets/img/elementos/hyperborea-codigo-solar.svg" alt="" draggable="false">
+<img class="hb-teste-star" src="/assets/img/elementos/rosa-solar.svg" alt="" draggable="false">
+<svg class="hb-teste-monograma" viewBox="250 290 1000 920" aria-hidden="true" focusable="false"><use href="#hb-teste-monograma"></use></svg>
+<span class="hb-teste-wordmark">HYPERBOREA</span><h2>Sites e Web<br>Design</h2><span class="hb-teste-subtitle">SEU ESPAÇO NA INTERNET</span>
+<span class="hb-teste-rule" aria-hidden="true"><img src="/assets/img/elementos/rosa-solar.svg" alt=""></span><span class="hb-teste-card-button">Conheça o serviço ↗</span></a>
+</div></section>
+
+      <!-- =====================================
+           NOVO VÍDEO INSTITUCIONAL
+           HYPERBOREA — 01/12/2026
+           ===================================== -->
+
+      <section class="welcome-media"
+               aria-labelledby="tituloBoasVindas">
+
+        <div class="container">
+
+          <p class="eyebrow">
+            Apresentação institucional
+          </p>
+
+          <h1 id="tituloBoasVindas">
+            Conheça a HYPERBOREA
+          </h1>
+<h2 class="hb-teste-video-heading">Conheça a HYPERBOREA</h2>
+<p class="hb-teste-essence">Assista ao nosso vídeo e conheça nossa essência.</p>
+
+          <p class="video-intro">
+            Atendimento 100% online em todo o Brasil.
+            Aperte o play para assistir.
+          </p>
+
+          <div class="app-install" id="app-install" hidden>
+            <button type="button" aria-controls="app-install-help" aria-expanded="false">
+              Instalar Hyperborea
+            </button>
+            <p id="app-install-help" hidden></p>
+          </div>
+
+          <div class="video-shell"
+               id="welcomeVideoShell">
+
+            <img draggable="false" class="video-poster"
+                 src="/assets/img/capa-video-institucional-identidade-2026.webp"
+                 alt="Capa da apresentação institucional da HYPERBOREA"
+                 decoding="async"
+                 fetchpriority="high">
+
+            <button class="video-trigger"
+                    type="button"
+                    id="playWelcome"
+                    aria-label="Reproduzir apresentação institucional da HYPERBOREA no YouTube">
+
+              <span class="video-play-icon"
+                    aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"
+                     focusable="false">
+
+                  <path d="M8 4.5 20 12 8 19.5Z"/>
+
+                </svg>
+
+              </span>
+
+            </button>
+
+          </div>
+
+          <div class="video-after">
+<a class="hb-teste-contact-cta" href="#contato">Fale conosco ↗</a>
+
+            <p class="video-message"
+               id="welcomeVideoMessage"
+               role="status"
+               aria-live="polite">
+
+              Sejam bem-vindos!
+
+            </p>
+
+            <p class="welcome-slogan">Um norte para a identidade visual da sua marca.</p>
+
+            <a href="https://youtu.be/EW9-NG5u4hA"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              Assistir no YouTube ↗
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           NOSSOS SERVIÇOS
+           ===================================== -->
+
+      <section id="servicos"
+               aria-labelledby="tituloServicos">
+
+        <div class="container services-heading">
+
+          <p class="eyebrow">
+            O universo HYPERBOREA
+          </p>
+
+          <h2 id="tituloServicos">
+
+            Nossos <span class="gold">serviços</span>
+
+          </h2>
+
+          <p>
+            Conheça o que podemos criar para o seu negócio.
+          </p>
+
+        </div>
+
+        <div class="services-grid"
+             aria-label="Três serviços da HYPERBOREA">
+
+          <!-- =================================
+               01 — VÍDEOS COMERCIAIS
+               ================================= -->
+
+          <section class="service-panel"
+                   aria-labelledby="servicoVideos">
+
+            <div class="container">
+
+              <div class="service-layout">
+
+                <div class="card-stage">
+
+                  <div class="motion-card"
+                       data-scroll-card
+                       data-direction="left">
+
+                    <a class="card-link"
+                       href="/videos01"
+                       aria-label="Conhecer o serviço de Vídeos Comerciais"
+                       title="Conhecer Vídeos Comerciais">
+
+                      <div class="card-frame">
+
+                        <div class="card-fallback"
+                             aria-hidden="true">
+
+                          <span class="monogram">H</span>
+                          <span>Vídeos Comerciais</span>
+
+                        </div>
+
+                        <img draggable="false"
+                          src="/assets/img/banners/videos/banner-videos-hyperborea-index-ambar.svg?v=20261217-2"
+                          alt="Arte HYPERBOREA para Vídeos Comerciais"
+                          width="812"
+                          height="1024"
+                          loading="lazy"
+                          decoding="async">
+
+                      </div>
+
+                    </a>
+
+                  </div>
+
+                </div>
+
+                <div class="service-copy copy-reveal">
+
+                  <p class="card-indicator">
+                    01 / 03 · PRODUÇÃO VISUAL
+                  </p>
+
+                  <h3 id="servicoVideos">
+
+                    Vídeos <span class="gold">Comerciais</span>
+
+                  </h3>
+
+                  <p>
+                    Conceitos audiovisuais com roteiro,
+                    produção visual e edição para apresentar
+                    ideias, produtos e serviços de forma marcante.
+                  </p>
+
+                  <div class="small-rule"></div>
+
+                  <div class="service-tags">
+
+                    <span>Roteiro</span>
+                    <span>Visual com IA</span>
+                    <span>Edição</span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- =================================
+               02 — DESIGN E IDENTIDADE VISUAL
+               ================================= -->
+
+          <section class="service-panel"
+                   aria-labelledby="servicoDesign">
+
+            <div class="container">
+
+              <div class="service-layout">
+
+                <div class="card-stage">
+
+                  <div class="motion-card"
+                       data-scroll-card
+                       data-direction="right">
+
+                    <a class="card-link"
+                       href="/design01"
+                       aria-label="Conhecer o serviço de Design e Identidade Visual"
+                       title="Conhecer Design e Identidade Visual">
+
+                      <div class="card-frame">
+
+                        <div class="card-fallback"
+                             aria-hidden="true">
+
+                          <span class="monogram">H</span>
+
+                          <span>
+                            Design e Identidade Visual
+                          </span>
+
+                        </div>
+
+                        <img draggable="false"
+                          src="/assets/img/banners/design/banner-design-hyperborea-index-ambar.svg?v=20261217-2"
+                          alt="Arte HYPERBOREA para Design e Identidade Visual"
+                          width="812"
+                          height="1024"
+                          loading="lazy"
+                          decoding="async">
+
+                      </div>
+
+                    </a>
+
+                  </div>
+
+                </div>
+
+                <div class="service-copy copy-reveal">
+
+                  <p class="card-indicator">
+                    02 / 03 · IDENTIDADE
+                  </p>
+
+                  <h3 id="servicoDesign">
+
+                    Design e
+
+                    <span class="gold">
+                      Identidade Visual
+                    </span>
+
+                  </h3>
+
+                  <p>
+                    Logotipos, cores, tipografia e materiais gráficos
+                    para dar um norte à identidade visual do seu
+                    negócio, com arquivos vetoriais quando adequados.
+                  </p>
+
+                  <div class="small-rule"></div>
+
+                  <div class="service-tags">
+
+                    <span>Logotipos</span>
+                    <span>Paletas</span>
+                    <span>Materiais gráficos</span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- =================================
+               03 — SITES E WEB DESIGN
+               ================================= -->
+
+          <section class="service-panel"
+                   aria-labelledby="servicoSites">
+
+            <div class="container">
+
+              <div class="service-layout">
+
+                <div class="card-stage">
+
+                  <div class="motion-card"
+                       data-scroll-card
+                       data-direction="left">
+
+                    <a class="card-link"
+                       href="/sites01"
+                       aria-label="Conhecer o serviço de Sites e Web Design"
+                       title="Conhecer Sites e Web Design">
+
+                      <div class="card-frame">
+
+                        <div class="card-fallback"
+                             aria-hidden="true">
+
+                          <span class="monogram">H</span>
+
+                          <span>
+                            Sites e Web Design
+                          </span>
+
+                        </div>
+
+                        <img draggable="false"
+                          src="/assets/img/banners/sites/banner-sites-hyperborea-index-ambar.svg?v=20261217-2"
+                          alt="Arte HYPERBOREA para Sites e Web Design"
+                          width="812"
+                          height="1024"
+                          loading="lazy"
+                          decoding="async">
+
+                      </div>
+
+                    </a>
+
+                  </div>
+
+                </div>
+
+                <div class="service-copy copy-reveal">
+
+                  <p class="card-indicator">
+                    03 / 03 · DESENVOLVIMENTO WEB
+                  </p>
+
+                  <h3 id="servicoSites">
+
+                    Sites e <span class="gold">Web Design</span>
+
+                  </h3>
+
+                  <p>
+                    Sites institucionais e páginas de apresentação
+                    responsivas, desenvolvidas para comunicar,
+                    organizar informações e facilitar o contato.
+                  </p>
+
+                  <div class="small-rule"></div>
+
+                  <div class="service-tags">
+
+                    <span>Sites</span>
+                    <span>Landing pages</span>
+                    <span>Responsividade</span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           REDES SOCIAIS E CONTATO
+           ===================================== -->
+
+      <section class="contact"
+               id="contato"
+               aria-label="Contato e redes sociais">
+
+        <div class="container social-links">
+
+          <!-- INSTAGRAM -->
+
+          <a href="https://www.instagram.com/hyperborea.agencia/"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Instagram da HYPERBOREA"
+             title="Instagram">
+
+            <img draggable="false"
+              src="/assets/img/hyperborea-instagram-icon.svg"
+              alt=""
+              width="52"
+              height="52"
+              loading="lazy">
+
+          </a>
+
+          <!-- YOUTUBE — NOVO VÍDEO INSTITUCIONAL -->
+
+          <a href="https://youtu.be/EW9-NG5u4hA"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="HYPERBOREA no YouTube"
+             title="YouTube">
+
+            <img draggable="false"
+              src="/assets/img/hyperborea-youtube-icon.svg"
+              alt=""
+              width="52"
+              height="52"
+              loading="lazy">
+
+          </a>
+
+          <!-- E-MAIL -->
+
+          <a href="mailto:contato@hyperborea.com.br"
+             aria-label="Enviar e-mail à HYPERBOREA"
+             title="E-mail">
+
+            <img
+              src="/assets/img/hyperborea-email-azul-boreal.svg"
+              alt=""
+              width="52"
+              height="52"
+              loading="lazy">
+
+          </a>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+         ===================================== -->
+
+    <footer class="footer">
+
+      <div class="container">
+
+        © <span id="anoAtual">2026</span>
+
+        HYPERBOREA · Um norte para a identidade visual da sua marca.
+
+      </div>
+
+    </footer>
+
+  </div>
+
+  <!-- =====================================
+       WHATSAPP FLUTUANTE
+       ===================================== -->
+
+  <a class="whatsapp-float"
+     href="https://wa.me/message/FHWOVDSQ3AKCO1"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Conversar com a HYPERBOREA pelo WhatsApp">
+
+    <span class="wa-fallback"
+          aria-hidden="true">WA</span>
+
+    <img draggable="false" src="/assets/img/whats-icon.svg"
+         alt=""
+         width="58"
+         height="58"
+         aria-hidden="true">
+
+  </a>
+
+  <!-- =====================================
+       JAVASCRIPT
+       ===================================== -->
+
+  <script>
+
+    (() => {
+
+      "use strict";
+
+      /* =====================================
+         01 — ANO AUTOMÁTICO
+         ===================================== */
+
+      document.getElementById("anoAtual").textContent =
+        new Date().getFullYear();
+
+      /* =====================================
+         02 — FALLBACK DAS IMAGENS
+         ===================================== */
+
+      document.querySelectorAll(
+        ".card-frame img, .whatsapp-float img"
+      ).forEach(image => {
+
+        const fallback =
+          image.parentElement.querySelector(
+            ".card-fallback, .wa-fallback"
+          );
+
+        function imagemCarregada() {
+
+          image.hidden = false;
+
+          if(fallback) {
+            fallback.hidden = true;
+          }
+
+        }
+
+        function imagemIndisponivel() {
+
+          image.hidden = true;
+
+          if(fallback) {
+            fallback.hidden = false;
+          }
+
+        }
+
+        image.addEventListener(
+          "load",
+          imagemCarregada
+        );
+
+        image.addEventListener(
+          "error",
+          imagemIndisponivel
+        );
+
+        if(image.complete) {
+
+          if(image.naturalWidth > 0) {
+
+            imagemCarregada();
+
+          } else {
+
+            imagemIndisponivel();
+
+          }
+
+        }
+
+      });
+
+      /* =====================================
+         03 — MENU MOBILE
+         ===================================== */
+
+      const mobileMenu =
+        document.querySelector(".mobile-menu");
+
+      if(mobileMenu) {
+
+        mobileMenu.querySelectorAll("nav a")
+          .forEach(link => {
+
+            link.addEventListener("click",() => {
+
+              mobileMenu.open = false;
+
+            });
+
+          });
+
+        document.addEventListener("click",event => {
+
+          if(
+            mobileMenu.open &&
+            !mobileMenu.contains(event.target)
+          ) {
+
+            mobileMenu.open = false;
+
+          }
+
+        });
+
+        document.addEventListener("keydown",event => {
+
+          if(
+            event.key === "Escape" &&
+            mobileMenu.open
+          ) {
+
+            mobileMenu.open = false;
+
+            mobileMenu.querySelector("summary").focus();
+
+          }
+
+        });
+
+      }
+
+      /* =====================================
+         04 — NOVO VÍDEO INSTITUCIONAL
+         YOUTUBE: EW9-NG5u4hA
+         ===================================== */
+
+      const playWelcome =
+        document.getElementById("playWelcome");
+
+      const welcomeShell =
+        document.getElementById("welcomeVideoShell");
+
+      const videoMessage =
+        document.getElementById("welcomeVideoMessage");
+
+      playWelcome.addEventListener("click",() => {
+
+        const player =
+          document.createElement("iframe");
+
+        player.title =
+          "HYPERBOREA — Apresentação Institucional";
+
+        player.src =
+          "https://www.youtube.com/embed/EW9-NG5u4hA?autoplay=1&playsinline=1&rel=0";
+
+        player.allow =
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+        player.allowFullscreen = true;
+
+        player.referrerPolicy =
+          "strict-origin-when-cross-origin";
+
+        welcomeShell.replaceChildren(player);
+
+        videoMessage.textContent =
+          "Player do YouTube aberto. Se necessário, toque no play.";
+
+        player.focus();
+
+      });
+
+      /* =====================================
+         06 — ANIMAÇÃO LATERAL DOS CARTÕES
+         ESTRUTURA ORIGINAL PRESERVADA
+         ===================================== */
+
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      if(
+        reduced.matches ||
+        !("requestAnimationFrame" in window)
+      ) return;
+
+      const cards = [
+        ...document.querySelectorAll("[data-scroll-card]")
+      ];
+
+      const copies = [
+        ...document.querySelectorAll(".copy-reveal")
+      ];
+
+      if(!cards.length) return;
+
+      const desktopCards = window.matchMedia("(min-width:851px)");
+      const desktopAnimations = new Map();
+      const seenDesktopCards = new WeakSet();
+      const desktopObserver = "IntersectionObserver" in window && "animate" in Element.prototype
+        ? new IntersectionObserver((entries) => {
+            if(!desktopCards.matches || reduced.matches) return;
+
+            for(const entry of entries) {
+              if(!entry.isIntersecting) continue;
+
+              const card = entry.target;
+              desktopObserver.unobserve(card);
+              if(seenDesktopCards.has(card)) continue;
+              seenDesktopCards.add(card);
+
+              if(card.contains(document.activeElement)) continue;
+
+              const frame = card.querySelector(".card-frame");
+              const distance = card.dataset.direction === "right" ? 42 : -42;
+              const animation = frame.animate([
+                { transform:`translate(${distance}px, 8px) scale(.98)`, opacity:.7 },
+                { transform:"none", opacity:1 }
+              ], { duration:360, easing:"cubic-bezier(.2,.65,.3,1)" });
+
+              desktopAnimations.set(card, animation);
+              animation.finished.then(
+                () => desktopAnimations.delete(card),
+                () => desktopAnimations.delete(card)
+              );
+            }
+          }, { threshold:.22 })
+        : null;
+
+      function updateCardMode() {
+        desktopObserver?.disconnect();
+        desktopAnimations.forEach(animation => animation.cancel());
+        desktopAnimations.clear();
+        document.documentElement.classList.toggle("motion-enabled", !desktopCards.matches);
+
+        for(const card of cards) {
+          card.style.removeProperty("transform");
+          card.style.removeProperty("opacity");
+          states.delete(card);
+
+          if(desktopCards.matches && !seenDesktopCards.has(card)) {
+            desktopObserver?.observe(card);
+          }
+        }
+
+        lastTime = 0;
+        schedule();
+      }
+
+      const clamp = (value,min,max) =>
+        Math.max(min,Math.min(max,value));
+
+      const SMOOTHING_MS = 260;
+
+      const states =
+        new WeakMap();
+
+      let queued = false;
+
+      let lastTime = 0;
+
+      function render(now) {
+
+        queued = false;
+        if(desktopCards.matches) return;
+
+        const dt = lastTime
+          ? Math.min(
+              Math.max(now - lastTime,0),
+              64
+            )
+          : 16;
+
+        lastTime = now;
+
+        const alpha =
+          1 - Math.exp(-dt / SMOOTHING_MS);
+
+        const h =
+          window.innerHeight || 700;
+
+        const travel = Math.max(
+          340,
+          Math.min(780,h * .78)
+        );
+
+        const distance = Math.min(
+          490,
+          Math.max(
+            260,
+            window.innerWidth * .78
+          )
+        );
+
+        let moving = false;
+
+        const targets = cards.map(card => {
+
+          const top =
+            card.parentElement
+              .getBoundingClientRect().top;
+
+          const p = clamp(
+            (h * .96 - top) / travel,
+            0,
+            1
+          );
+
+          return p * p * (3 - 2 * p);
+
+        });
+
+        cards.forEach((card,i) => {
+
+          const target =
+            targets[i];
+
+          let state =
+            states.get(card);
+
+          if(!state) {
+
+            state = {
+              progress:target
+            };
+
+            states.set(card,state);
+
+          }
+
+          state.progress +=
+            (target - state.progress) * alpha;
+
+          if(
+            Math.abs(
+              target - state.progress
+            ) > .001
+          ) {
+
+            moving = true;
+
+          } else {
+
+            state.progress = target;
+
+          }
+
+          const p =
+            state.progress;
+
+          const side =
+            card.dataset.direction === "right"
+              ? 1
+              : -1;
+
+          const x =
+            side * distance * (1 - p);
+
+          const angle =
+            -side * 24 * (1 - p);
+
+          const z =
+            -95 * (1 - p);
+
+          const scale =
+            .87 + .13 * p;
+
+          card.style.transform =
+            `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${angle.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+
+          card.style.opacity = String(
+            clamp(.09 + .91 * p,0,1)
+          );
+
+        });
+
+        copies.forEach(copy => {
+
+          if(
+            copy.getBoundingClientRect().top <
+            h * .85
+          ) {
+
+            copy.classList.add("shown");
+
+          }
+
+        });
+
+        if(moving) {
+
+          schedule();
+
+        }
+
+      }
+
+      function schedule() {
+
+        if(!queued && !desktopCards.matches) {
+
+          queued = true;
+
+          requestAnimationFrame(render);
+
+        }
+
+      }
+
+      window.addEventListener(
+        "scroll",
+        schedule,
+        {passive:true}
+      );
+
+      window.addEventListener(
+        "resize",
+        schedule,
+        {passive:true}
+      );
+
+      window.addEventListener(
+        "pageshow",
+        schedule
+      );
+
+      reduced.addEventListener?.(
+        "change",
+        () => window.location.reload()
+      );
+
+      desktopCards.addEventListener("change", updateCardMode);
+      updateCardMode();
+
+    })();
+
+  </script>
+
+  <script>
+    const installPanel = document.getElementById("app-install");
+    const installButton = installPanel.querySelector("button");
+    const installHelp = document.getElementById("app-install-help");
+    const standalone = window.matchMedia("(display-mode: standalone)");
+    const appleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const android = /Android/i.test(navigator.userAgent);
+    let installed = false;
+
+    function updateInstallPanel() {
+      installPanel.hidden = installed || standalone.matches || navigator.standalone === true ||
+        !(appleMobile || android || installPrompt);
+    }
+
+    function showInstallHelp() {
+      installHelp.textContent = appleMobile
+        ? "No Safari, toque em Compartilhar, depois em Adicionar à Tela de Início. Se aparecer a opção Abrir como App da Web, ative-a e toque em Adicionar."
+        : "No Chrome, abra o menu ⋮ e toque em Instalar app ou Adicionar à tela inicial.";
+      installHelp.hidden = false;
+      installButton.setAttribute("aria-expanded", "true");
+    }
+
+    installButton.addEventListener("click", async () => {
+      if (!installPrompt) {
+        if (installHelp.hidden) showInstallHelp();
+        else {
+          installHelp.hidden = true;
+          installButton.setAttribute("aria-expanded", "false");
+        }
+        return;
+      }
+
+      const prompt = installPrompt;
+      installPrompt = null;
+      installButton.disabled = true;
+      try {
+        const { outcome } = await prompt.prompt();
+        if (outcome === "accepted") installed = true;
+      } catch {
+        showInstallHelp();
+      } finally {
+        installButton.disabled = false;
+        updateInstallPanel();
+      }
+    });
+
+    window.addEventListener("beforeinstallprompt", updateInstallPanel);
+    window.addEventListener("appinstalled", () => {
+      installed = true;
+      installPrompt = null;
+      updateInstallPanel();
+    });
+    standalone.addEventListener("change", updateInstallPanel);
+    updateInstallPanel();
+
+    if ("serviceWorker" in navigator) {
+      const registerAppWorker = () => navigator.serviceWorker
+        .register("/sw.js", { updateViaCache: "none" })
+        .catch(error => console.warn("Hyperborea: não foi possível iniciar o app.", error));
+      if (document.readyState === "complete") registerAppWorker();
+      else window.addEventListener("load", registerAppWorker, { once: true });
+    }
+  </script>
+</body>
+</html>
