@@ -1,36 +1,21 @@
 (() => {
-  const desktop = matchMedia('(min-width: 851px)');
+  const desktop = matchMedia('(min-width: 851px) and (any-pointer: fine)');
   const root = document.documentElement;
   const native = 'input,textarea,select,video,audio,iframe,[contenteditable],:disabled';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = document.getElementById('vento-toggle');
   let optedIn = false;
   let dispose;
-  // Diagnóstico opcional, local e sem coleta de dados.
-  const status = document.getElementById('vento-message') || document.getElementById('vento') ||
-    (new URLSearchParams(location.search).get('diagnostico') === 'vento'
-      ? document.body.appendChild(document.createElement('output')) : null);
-  if (status && !status.id) status.style.cssText = 'position:fixed;bottom:12px;left:12px;background:black;color:white;z-index:2147483647';
-  function report(message) {
-    if (status && status.textContent !== message) status.textContent = message;
-  }
-  function diagnose() {
-    if (innerWidth < 851) report('Janela com ' + innerWidth + ' px. Amplie para 851 px ou mais.');
-    else if (reduced.matches && !optedIn)
-      report('Efeito pausado pela preferência de movimento reduzido do sistema.');
-    else report('Mova o mouse sobre um card.');
-  }
-  if (status) window.addEventListener('resize', diagnose);
+  if (!toggle) return;
 
   function sync() {
     dispose?.();
     dispose = null;
-    diagnose();
-    if (toggle) {
-      toggle.hidden = !desktop.matches || !reduced.matches;
-      toggle.textContent = optedIn ? 'Pausar estrela' : 'Ativar estrela nesta página';
-    }
-    if (!desktop.matches || (reduced.matches && !optedIn)) return;
+    if (!desktop.matches) optedIn = false;
+    toggle.hidden = !desktop.matches;
+    toggle.setAttribute('aria-pressed', String(optedIn));
+    toggle.title = optedIn ? 'Desativar estrela e rastro dourado' : 'Ativar estrela e rastro dourado';
+    if (!optedIn) return;
 
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'hb-vento-rastro');
@@ -149,12 +134,10 @@
 
     function track(e) {
       if (e.pointerType !== 'mouse' || e.target.closest(native)) {
-        report(e.pointerType === 'mouse' ? 'Cursor do sistema nesta área.' : 'Toque ou caneta. Use o mouse.');
         return reset();
       }
       if (!root.classList.contains('hb-vento')) {
         if (getComputedStyle(svg).position !== 'fixed') return;
-        report('Estrela ativa com o mouse.');
         root.classList.add('hb-vento');
       }
       pending = {x: e.clientX, y: e.clientY, t: performance.now()};
@@ -178,7 +161,8 @@
     };
   }
 
-  toggle?.addEventListener('click', () => {
+  toggle.addEventListener('click', event => {
+    if (event.pointerType === 'touch') return;
     optedIn = !optedIn;
     sync();
   });
