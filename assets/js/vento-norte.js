@@ -42,7 +42,9 @@
     document.body.append(svg);
     // O navegador move o cursor SVG. O JavaScript só anima o rastro.
     let points = [], last, pending, flash, frame = 0, nextSpark = 0;
+    const batch = [];
     function reset() {
+      batch.length = 0;
       root.classList.remove('hb-vento');
       cancelAnimationFrame(frame);
       frame = 0;
@@ -52,11 +54,9 @@
       svg.style.display = 'none';
     }
 
-    // Cada quadro mantém no máximo 12 trechos de 32 px. Movimentos rápidos
-    // substituem a cauda antiga em vez de apagar a linha ou cobrir a tela.
+    // Distribui o mesmo orçamento de curvas ao longo da distância percorrida.
     const segments = ribbons.length * 3;
-    const step = 32;
-    function sample(p) {
+    function sample(p, step) {
       const from = last;
       last = p;
       if (!from || p.t - from.t > 240) {
@@ -74,7 +74,7 @@
       for (let i = start || (points.length ? 1 : 0); i <= count; i++) {
         const ratio = i / count;
         const point = {
-          x: from.x + dx * ratio, y: from.y + dy * ratio,
+          x: Math.round((from.x + dx * ratio) * 4) / 4, y: Math.round((from.y + dy * ratio) * 4) / 4,
           t: from.t + (p.t - from.t) * ratio, life
         };
         points.push(point);
@@ -91,7 +91,20 @@
     function draw() {
       frame = 0;
       const now = performance.now();
-      if (pending) sample(pending);
+      if (pending) {
+        // Conserva a curva ou inversão mais pronunciada, sem enfileirar quadros.
+        let turn, deviation = 8;
+        const direct = Math.hypot(pending.x - last.x, pending.y - last.y);
+        for (const p of batch) {
+          const extra = Math.hypot(p.x - last.x, p.y - last.y) +
+            Math.hypot(pending.x - p.x, pending.y - p.y) - direct;
+          if (extra > deviation) { turn = p; deviation = extra; }
+        }
+        const step = Math.max(32, (direct + (turn ? deviation : 0)) / (segments - (turn ? 1 : 0.5)));
+        if (turn) sample(turn, step);
+        sample(pending, step);
+        batch.length = 0;
+      }
       pending = null;
       let active = false;
       // Agrupa os trechos por espessura; não redesenha a geometria em repouso.
@@ -130,8 +143,8 @@
         active = true;
         const x = Math.round(p.x + age * dot.wind);
         const y = Math.round(p.y - age * 19);
-        const r = Math.round(dot.radius * (1 - age) * 10) / 10;
-        const w = r * 0.32;
+        const r = Math.round(dot.radius * (1 - age) * 8) / 8;
+        const w = r * 0.3125;
         stars += 'M' + x + ' ' + (y-r) + 'l' + w + ' ' + (r-w) +
           ' ' + (r-w) + ' ' + w + ' ' + (w-r) + ' ' + w + ' ' + (-w) + ' ' + (r-w) +
           ' ' + (-w) + ' ' + (w-r) + ' ' + (w-r) + ' ' + (-w) + ' ' + (r-w) + ' ' + (-w) + 'Z';
@@ -158,8 +171,19 @@
         if (getComputedStyle(svg).position !== 'fixed') return;
         root.classList.add('hb-vento');
       }
+      // No máximo oito posições intermediárias, inclusive em mouses de alta frequência.
+      if (pending && batch.length < 8) batch.push(pending);
+      const events = e.getCoalescedEvents?.();
+      if (events && events.length > 1) {
+        const stride = Math.ceil(events.length / 8);
+        for (let i = 0; i < events.length - 1 && batch.length < 8; i += stride) {
+          const pos = events[i];
+          batch.push({x:pos.clientX, y:pos.clientY, t:performance.now()});
+        }
+      }
       pending = {x: e.clientX, y: e.clientY, t: performance.now()};
       if (!last || pending.t - last.t > 240) {
+        batch.length = 0;
         points.length = 0;
         last = pending;
       }
