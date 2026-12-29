@@ -8,10 +8,21 @@
   html.hb-vento :is([contenteditable], :disabled) * {
     cursor: auto !important;
   }
-  #vento-toggle {
-    display:block; pointer-events:auto; margin-top:8px; padding:9px 14px;
-    border:0; border-radius:6px; background:#F7AE08; color:#000; font:bold 15px Arial;
+  #vento-toggle:not([hidden]) {
+    position:fixed; bottom:16px; left:16px; z-index:1000;
+    display:inline-flex; align-items:center; gap:7px; min-height:34px;
+    padding:6px 13px 6px 10px; border:1px solid #C6A069; border-radius:20px;
+    background:#161410; color:var(--marfim); font:13px/1.25 Georgia,serif;
+    box-shadow:0 2px 6px #0002; cursor:pointer;
   }
+  #vento-toggle::before {
+    content:""; width:17px; height:17px;
+    background:url('/assets/img/elementos/rosa-solar.svg') center/contain no-repeat;
+  }
+  #vento-toggle:hover, #vento-toggle:focus-visible { border-color:var(--dourado-solar); }
+  #vento-toggle:focus-visible { outline:2px solid var(--dourado-solar); outline-offset:3px; }
+  #vento-toggle[aria-pressed="true"] { background:var(--vinho); color:var(--branco-polar); }
+  #vento-toggle[aria-pressed="true"]::before { filter:brightness(1.4); }
   .hb-vento-rastro {
     position: fixed;
     inset: 0;
