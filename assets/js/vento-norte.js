@@ -41,28 +41,14 @@
       svg.append(el);
       return el;
     }
-    const ribbons = Array.from({length: 14}, () => shape('path'));
-    const sparks = Array.from({length: 12}, () => shape('circle'));
+    const ribbons = Array.from({length: 9}, () => shape('path'));
+    const sparks = Array.from({length: 7}, () => shape('circle'));
     const pulse = shape('circle');
     pulse.setAttribute('class', 'pulso');
     document.body.append(svg);
-    // Geometria original de assets/img/elementos/rosa-solar.svg.
-    // O SVG local dispensa requisição, decode() e sincronização com a imagem dos cards.
-    const star = document.createElementNS(svg.namespaceURI, 'svg');
-    star.setAttribute('viewBox', '0 0 800 800');
-    star.setAttribute('class', 'hb-vento-star');
-    star.setAttribute('aria-hidden', 'true');
-    star.style.display = 'none';
-    const art = document.createElementNS(svg.namespaceURI, 'path');
-    art.setAttribute('fill-rule', 'evenodd');
-    art.setAttribute('fill', '#C6A069');
-    art.setAttribute('d', 'M400 22 453 305 590 210 495 347 778 400 495 453 590 590 453 495 400 778 347 495 210 590 305 453 22 400 305 347 210 210 347 305Z M400 335 465 400 400 465 335 400Z');
-    star.append(art);
-    document.body.append(star);
-
+    // O navegador move o cursor SVG. O JavaScript só anima o rastro.
     let points = [], last, pending, flash, frame = 0, nextSpark = 0;
     function reset() {
-      star.style.display = 'none';
       root.classList.remove('hb-vento');
       cancelAnimationFrame(frame);
       frame = 0;
@@ -82,7 +68,7 @@
         else if (distance > 0) {
           if (!points.length) points.push(last);
           points.push(p);
-          if (points.length > 15) points.shift();
+          if (points.length > ribbons.length + 1) points.shift();
           if (distance > 3 && Math.random() < 0.42) {
             const dot = sparks[nextSpark++ % sparks.length];
             dot.birth = p;
@@ -104,15 +90,18 @@
       ribbons.forEach((line, i) => {
         const b = points[points.length - 1 - i];
         const a = points[points.length - 2 - i];
-        const f = a && b ? (1 - i / 14) * (1 - (now - b.t) / b.life) : 0;
+        const f = a && b ? (1 - i / ribbons.length) * (1 - (now - b.t) / b.life) : 0;
         line.style.opacity = Math.max(0, f * 0.76);
         if (f <= 0) return;
         active = true;
         const c = points[points.length - 3 - i] || a;
         const x = i ? (a.x + b.x) / 2 : b.x;
         const y = i ? (a.y + b.y) / 2 : b.y;
-        line.setAttribute('d', 'M' + (a.x+c.x)/2 + ' ' + (a.y+c.y)/2 +
+        if (line.tip !== b) {
+          line.tip = b;
+          line.setAttribute('d', 'M' + (a.x+c.x)/2 + ' ' + (a.y+c.y)/2 +
           ' Q' + a.x + ' ' + a.y + ' ' + x + ' ' + y);
+        }
         line.setAttribute('stroke-width', 3 * f);
       });
       for (const dot of sparks) {
@@ -142,17 +131,11 @@
         report(e.pointerType === 'mouse' ? 'Cursor do sistema nesta área.' : 'Toque ou caneta. Use o mouse.');
         return reset();
       }
-      if (star.style.display === 'none') {
-        // Reavaliar a cada tentativa se a folha de estilos chegar atrasada.
-        if (getComputedStyle(star).position !== 'fixed') {
-          report('Aguardando o estilo da estrela.');
-          return;
-        }
+      if (!root.classList.contains('hb-vento')) {
+        if (getComputedStyle(svg).position !== 'fixed') return;
         report('Estrela ativa com o mouse.');
-        star.style.display = 'block';
         root.classList.add('hb-vento');
       }
-      star.style.transform = 'translate3d(' + (e.clientX - 17) + 'px,' + (e.clientY - 17) + 'px,0)';
       pending = {x: e.clientX, y: e.clientY, t: performance.now()};
       if (e.type === 'pointerdown' && e.button === 0) flash = pending;
       if (!frame) frame = requestAnimationFrame(draw);
@@ -170,7 +153,6 @@
       reset();
       controller.abort();
       root.classList.remove('hb-vento');
-      star.remove();
       svg.remove();
     };
   }
