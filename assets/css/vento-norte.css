@@ -1,5 +1,5 @@
 
-@media (min-width: 851px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 851px) {
   html.hb-vento, html.hb-vento body, html.hb-vento body * {
     cursor: none !important;
   }
@@ -7,7 +7,11 @@
   html.hb-vento :is([contenteditable], :disabled) * {
     cursor: auto !important;
   }
-   .hb-vento-rastro, .hb-vento-star {
+  #vento-toggle {
+    display:block; pointer-events:auto; margin-top:8px; padding:9px 14px;
+    border:0; border-radius:6px; background:#F7AE08; color:#000; font:bold 15px Arial;
+  }
+  .hb-vento-rastro, .hb-vento-star {
     position: fixed;
     inset: 0;
     width: 100%;
