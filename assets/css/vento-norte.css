@@ -21,6 +21,7 @@
     z-index: 2147483647;
     overflow: hidden;
     contain: strict;
+    will-change: transform;
     fill: var(--dourado-solar);
   }
 
@@ -29,6 +30,14 @@
     stroke: var(--dourado-radar);
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  #vento-frente { stroke: var(--dourado-solar); }
+  .hb-vento-rastro .poeira { fill: var(--hb-teste-ambar, #FAC002); stroke: none; }
+  /* Evita repintar sombras grandes ao cruzar os limites dos cards. */
+  html.hb-vento .hb-teste-card {
+    will-change: transform;
+    transition-property: transform;
+    box-shadow: 0 8px 22px #0004;
   }
   .hb-vento-rastro .pulso {
     fill: none;
