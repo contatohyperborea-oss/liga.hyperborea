@@ -3,10 +3,28 @@
   const root = document.documentElement;
   const native = 'input,textarea,select,video,audio,iframe,[contenteditable],:disabled';
   let dispose;
+  // Diagnóstico opcional, local e sem coleta de dados.
+  const status = new URLSearchParams(location.search).get('diagnostico') === 'vento'
+    ? document.createElement('output') : null;
+  if (status) {
+    status.style.cssText = 'position:fixed;left:12px;bottom:12px;max-width:80vw;padding:8px 12px;background:#000;color:#FEF9EF;font:14px/1.4 sans-serif;pointer-events:none;z-index:2147483647';
+    document.body.append(status);
+  }
+  function report(message) {
+    if (status && status.textContent !== message) status.textContent = message;
+  }
+  function diagnose() {
+    if (innerWidth < 851) report('Janela com ' + innerWidth + ' px. Amplie para 851 px ou mais.');
+    else if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+      report('Efeito pausado pela preferência de movimento reduzido do sistema.');
+    else report('Mova o mouse sobre um card.');
+  }
+  if (status) window.addEventListener('resize', diagnose);
 
   function sync() {
     dispose?.();
     dispose = null;
+    diagnose();
     if (!desktop.matches) return;
 
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -23,17 +41,19 @@
     const pulse = shape('circle');
     pulse.setAttribute('class', 'pulso');
     document.body.append(svg);
-    // Mesma arte dos cards. Só ocultar o cursor depois do carregamento.
-    const star = new Image();
-    star.className = 'hb-vento-star';
-    star.alt = '';
+    // Geometria original de assets/img/elementos/rosa-solar.svg.
+    // O SVG local dispensa requisição, decode() e sincronização com a imagem dos cards.
+    const star = document.createElementNS(svg.namespaceURI, 'svg');
+    star.setAttribute('viewBox', '0 0 800 800');
+    star.setAttribute('class', 'hb-vento-star');
+    star.setAttribute('aria-hidden', 'true');
     star.style.display = 'none';
+    const art = document.createElementNS(svg.namespaceURI, 'path');
+    art.setAttribute('fill-rule', 'evenodd');
+    art.setAttribute('fill', '#C6A069');
+    art.setAttribute('d', 'M400 22 453 305 590 210 495 347 778 400 495 453 590 590 453 495 400 778 347 495 210 590 305 453 22 400 305 347 210 210 347 305Z M400 335 465 400 400 465 335 400Z');
+    star.append(art);
     document.body.append(star);
-    star.src = '/assets/img/elementos/rosa-solar.svg';
-    let ready = false;
-    star.decode().then(() => {
-      ready = getComputedStyle(star).position === 'fixed';
-    }).catch(() => { /* Mantém o cursor do sistema. */ });
 
     let points = [], last, pending, flash, frame = 0, nextSpark = 0;
     function reset() {
@@ -113,10 +133,21 @@
     }
 
     function track(e) {
-      if (!ready || e.pointerType !== 'mouse' || e.target.closest(native)) return reset();
+      if (e.pointerType !== 'mouse' || e.target.closest(native)) {
+        report(e.pointerType === 'mouse' ? 'Cursor do sistema nesta área.' : 'Toque ou caneta. Use o mouse.');
+        return reset();
+      }
+      if (star.style.display === 'none') {
+        // Reavaliar a cada tentativa se a folha de estilos chegar atrasada.
+        if (getComputedStyle(star).position !== 'fixed') {
+          report('Aguardando o estilo da estrela.');
+          return;
+        }
+        report('Estrela ativa com o mouse.');
+        star.style.display = 'block';
+        root.classList.add('hb-vento');
+      }
       star.style.transform = 'translate3d(' + (e.clientX - 17) + 'px,' + (e.clientY - 17) + 'px,0)';
-      star.style.display = 'block';
-      root.classList.add('hb-vento');
       pending = {x: e.clientX, y: e.clientY, t: performance.now()};
       if (e.type === 'pointerdown' && e.button === 0) flash = pending;
       if (!frame) frame = requestAnimationFrame(draw);
