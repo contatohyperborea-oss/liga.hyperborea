@@ -1,10 +1,13 @@
 (() => {
-  const desktop = matchMedia('(min-width: 851px) and (prefers-reduced-motion: no-preference)');
+  const desktop = matchMedia('(min-width: 851px)');
   const root = document.documentElement;
   const native = 'input,textarea,select,video,audio,iframe,[contenteditable],:disabled';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle = document.getElementById('vento-toggle');
+  let optedIn = false;
   let dispose;
   // Diagnóstico opcional, local e sem coleta de dados.
-  const status = document.getElementById('vento') ||
+  const status = document.getElementById('vento-message') || document.getElementById('vento') ||
     (new URLSearchParams(location.search).get('diagnostico') === 'vento'
       ? document.body.appendChild(document.createElement('output')) : null);
   if (status && !status.id) status.style.cssText = 'position:fixed;bottom:12px;left:12px;background:black;color:white;z-index:2147483647';
@@ -13,7 +16,7 @@
   }
   function diagnose() {
     if (innerWidth < 851) report('Janela com ' + innerWidth + ' px. Amplie para 851 px ou mais.');
-    else if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+    else if (reduced.matches && !optedIn)
       report('Efeito pausado pela preferência de movimento reduzido do sistema.');
     else report('Mova o mouse sobre um card.');
   }
@@ -23,7 +26,11 @@
     dispose?.();
     dispose = null;
     diagnose();
-    if (!desktop.matches) return;
+    if (toggle) {
+      toggle.hidden = !desktop.matches || !reduced.matches;
+      toggle.textContent = optedIn ? 'Pausar estrela' : 'Ativar estrela nesta página';
+    }
+    if (!desktop.matches || (reduced.matches && !optedIn)) return;
 
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'hb-vento-rastro');
@@ -168,6 +175,14 @@
     };
   }
 
+  toggle?.addEventListener('click', () => {
+    optedIn = !optedIn;
+    sync();
+  });
+  reduced.addEventListener('change', () => {
+    optedIn = false;
+    sync();
+  });
   desktop.addEventListener('change', sync);
   sync();
 })();
