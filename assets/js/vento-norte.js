@@ -4,12 +4,10 @@
   const native = 'input,textarea,select,video,audio,iframe,[contenteditable],:disabled';
   let dispose;
   // Diagnóstico opcional, local e sem coleta de dados.
-  const status = new URLSearchParams(location.search).get('diagnostico') === 'vento'
-    ? document.createElement('output') : null;
-  if (status) {
-    status.style.cssText = 'position:fixed;left:12px;bottom:12px;max-width:80vw;padding:8px 12px;background:#000;color:#FEF9EF;font:14px/1.4 sans-serif;pointer-events:none;z-index:2147483647';
-    document.body.append(status);
-  }
+  const status = document.getElementById('vento') ||
+    (new URLSearchParams(location.search).get('diagnostico') === 'vento'
+      ? document.body.appendChild(document.createElement('output')) : null);
+  if (status && !status.id) status.style.cssText = 'position:fixed;bottom:12px;left:12px;background:black;color:white;z-index:2147483647';
   function report(message) {
     if (status && status.textContent !== message) status.textContent = message;
   }
