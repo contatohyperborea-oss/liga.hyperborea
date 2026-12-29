@@ -1383,6 +1383,21 @@
 @media(prefers-reduced-motion:reduce){.hb-teste-card{transition:none;}.hb-teste-card:hover,.hb-teste-card:focus-visible{transform:none;}}
 }
 </style>
+  <link rel="stylesheet" href="/assets/css/vento-norte.css?v=9" media="(min-width:851px)">
+  <script defer src="/assets/js/vento-norte.js?v=9"></script>
+  <style>
+    .hb-app-actions { display:contents; }
+    @media (min-width:851px) {
+      .welcome-media .hb-app-actions {
+        grid-column:2; grid-row:6; display:flex; align-items:center;
+        flex-wrap:wrap; gap:10px; min-width:0;
+      }
+      .hb-app-actions #vento-toggle:not([hidden]) {
+        position:static; z-index:auto; border-radius:.4rem;
+        min-height:40px; padding:8px 12px; font-size:14px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -1517,11 +1532,14 @@
             Aperte o play para assistir.
           </p>
 
-          <div class="app-install" id="app-install" hidden>
-            <button type="button" aria-controls="app-install-help" aria-expanded="false">
-              Instalar Hyperborea
-            </button>
-            <p id="app-install-help" hidden></p>
+          <div class="hb-app-actions">
+            <div class="app-install" id="app-install" hidden>
+              <button type="button" aria-controls="app-install-help" aria-expanded="false">
+                Instalar Hyperborea
+              </button>
+              <p id="app-install-help" hidden></p>
+            </div>
+            <button type="button" id="vento-toggle" aria-pressed="false" hidden>Mouse Estrela de Hyperborea</button>
           </div>
 
           <div class="video-shell"
