@@ -1,7 +1,5 @@
-// Apenas na página de testes. O cursor nativo acompanha o mouse mesmo entre quadros.
 (() => {
-  const desktop = matchMedia('(min-width: 851px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const touch = matchMedia('(any-pointer: coarse)');
+  const desktop = matchMedia('(min-width: 851px) and (prefers-reduced-motion: no-preference)');
   const root = document.documentElement;
   const native = 'input,textarea,select,video,audio,iframe,[contenteditable],:disabled';
   let dispose;
@@ -9,7 +7,7 @@
   function sync() {
     dispose?.();
     dispose = null;
-    if (!desktop.matches || touch.matches || navigator.maxTouchPoints) return;
+    if (!desktop.matches) return;
 
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'hb-vento-rastro');
@@ -20,20 +18,27 @@
       svg.append(el);
       return el;
     }
-    const ribbons = Array.from({length: 8}, () => shape('path'));
+    const ribbons = Array.from({length: 14}, () => shape('path'));
     const sparks = Array.from({length: 12}, () => shape('circle'));
     const pulse = shape('circle');
     pulse.setAttribute('class', 'pulso');
     document.body.append(svg);
-    root.classList.add('hb-vento');
-    if (!getComputedStyle(root).getPropertyValue('--hb-estrela')) {
-      root.classList.remove('hb-vento');
-      svg.remove();
-      return;
-    }
+    // Mesma arte dos cards. Só ocultar o cursor depois do carregamento.
+    const star = new Image();
+    star.className = 'hb-vento-star';
+    star.alt = '';
+    star.style.display = 'none';
+    document.body.append(star);
+    star.src = '/assets/img/elementos/rosa-solar.svg';
+    let ready = false;
+    star.decode().then(() => {
+      ready = getComputedStyle(star).position === 'fixed';
+    }).catch(() => { /* Mantém o cursor do sistema. */ });
 
     let points = [], last, pending, flash, frame = 0, nextSpark = 0;
     function reset() {
+      star.style.display = 'none';
+      root.classList.remove('hb-vento');
       cancelAnimationFrame(frame);
       frame = 0;
       points = [];
@@ -52,15 +57,15 @@
         else if (distance > 0) {
           if (!points.length) points.push(last);
           points.push(p);
-          if (points.length > 9) points.shift();
+          if (points.length > 15) points.shift();
           if (distance > 3 && Math.random() < 0.42) {
             const dot = sparks[nextSpark++ % sparks.length];
             dot.birth = p;
             dot.wind = Math.random() * 18 - 9;
-            dot.setAttribute('r', 0.65 + Math.random() * 0.85);
+            dot.setAttribute('r', 1 + Math.random() * 1.2);
           }
         }
-        p.life = 100 + Math.min(140, speed * 60);
+        p.life = 180 + Math.min(180, speed * 60);
       }
       last = p;
     }
@@ -74,7 +79,7 @@
       ribbons.forEach((line, i) => {
         const b = points[points.length - 1 - i];
         const a = points[points.length - 2 - i];
-        const f = a && b ? (1 - i / 8) * (1 - (now - b.t) / b.life) : 0;
+        const f = a && b ? (1 - i / 14) * (1 - (now - b.t) / b.life) : 0;
         line.style.opacity = Math.max(0, f * 0.76);
         if (f <= 0) return;
         active = true;
@@ -83,7 +88,7 @@
         const y = i ? (a.y + b.y) / 2 : b.y;
         line.setAttribute('d', 'M' + (a.x+c.x)/2 + ' ' + (a.y+c.y)/2 +
           ' Q' + a.x + ' ' + a.y + ' ' + x + ' ' + y);
-        line.setAttribute('stroke-width', 2.2 * f);
+        line.setAttribute('stroke-width', 3 * f);
       });
       for (const dot of sparks) {
         const p = dot.birth;
@@ -108,7 +113,10 @@
     }
 
     function track(e) {
-      if (e.pointerType !== 'mouse' || e.target.closest(native)) return reset();
+      if (!ready || e.pointerType !== 'mouse' || e.target.closest(native)) return reset();
+      star.style.transform = 'translate3d(' + (e.clientX - 17) + 'px,' + (e.clientY - 17) + 'px,0)';
+      star.style.display = 'block';
+      root.classList.add('hb-vento');
       pending = {x: e.clientX, y: e.clientY, t: performance.now()};
       if (e.type === 'pointerdown' && e.button === 0) flash = pending;
       if (!frame) frame = requestAnimationFrame(draw);
@@ -126,11 +134,11 @@
       reset();
       controller.abort();
       root.classList.remove('hb-vento');
+      star.remove();
       svg.remove();
     };
   }
 
   desktop.addEventListener('change', sync);
-  touch.addEventListener('change', sync);
   sync();
 })();
