@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="340" viewBox="0 0 300 340">
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE6A0"/><stop offset=".2" stop-color="#8C691F"/><stop offset=".4" stop-color="#D4AF37"/><stop offset=".6" stop-color="#FFE6A0"/><stop offset=".8" stop-color="#8C691F"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
+<path fill="none" stroke="#F7AE08" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M48 113 C20 113 20 77 48 77 H66 C91 77 91 104 83 133 L40 228 C13 291 90 317 150 317 C210 317 287 291 260 228 L217 133 C209 104 209 77 234 77 H252 C280 77 280 113 252 113 M66 77 C80 90 75 119 67 149 L45 218 C32 260 96 279 150 279 C204 279 268 260 255 218 L233 149 C225 119 220 90 234 77 M65 101 H235 M90 293 Q150 318 210 293"/>
+<path fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round" d="M102 96V297 M114 91V301 M126 86V304 M138 81V306 M150 77V307 M162 81V306 M174 86V304 M186 91V301 M198 96V297"/>
+<path fill="url(#gold)" d="M150 8 L154 28 L167 19 L160 34 L180 38 L160 42 L167 57 L154 48 L150 68 L146 48 L133 57 L140 42 L120 38 L140 34 L133 19 L146 28 Z"/>
+</svg>
